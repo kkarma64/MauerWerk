@@ -1,0 +1,23 @@
+# Build
+*.apk
+*.aab
+app/build/
+app/release/
+build/
+.gradle/
+# IDE
+.idea/
+*.iml
+# Signing - niemals committen
+*.jks
+*.keystore
+Keystore_MauerWerk
+key.properties
+# Lokal
+local.properties
+# Projektreste / Exporte
+.artifacts/
+AGENTS.ms
+Quellcode_*.zip
+MauerWerk_fuer_KI_*.txt
+MauerWerk-Pruefung-automatisch.txt

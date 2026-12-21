@@ -1,0 +1,293 @@
+<resources>
+    <string name="app_name">MauerWerk</string>
+    <string name="back">Zurück</string>
+    <string name="next">Weiter</string>
+    <string name="calculate">Berechnen</string>
+    <string name="change">Ändern</string>
+    <string name="new_calc">Neu</string>
+    <string name="close">Schließen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="open">Öffnen</string>
+    <string name="share">Teilen</string>
+    <string name="save_locally">Lokal speichern</string>
+    <string name="export_label">Exportieren</string>
+    <string name="export_and_save">Exportieren &amp; Speichern</string>
+    <string name="attention">Achtung</string>
+    <string name="note">Hinweis</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_start">Rechner</string>
+    <string name="nav_projekte">Projekte</string>
+    <string name="nav_einstellungen">Einstellungen</string>
+    <string name="nav_hilfe">Hilfe</string>
+
+    <!-- Start Screen -->
+    <string name="start_title">MauerWerk Start</string>
+    <string name="start_button">Neue Berechnung starten</string>
+
+    <!-- WandstaerkeScreen -->
+    <string name="wandstaerke_title">Wandstärke (1/4)</string>
+    <string name="wandstaerke_question">Welche Wandstärke hast du?</string>
+    <string name="possible_formats">Mögliche Formate: </string>
+
+    <!-- SteinformatScreen -->
+    <string name="steinformat_title">Steinformat (2/4)</string>
+    <string name="steinformat_question">Welches Steinformat?</string>
+    <string name="steinformat_subtitle">Nur kompatible Steinformate für deine Wandstärke werden angezeigt.</string>
+    <string name="stone_height">Steinhöhe</string>
+    <string name="norm_joint">Normfuge</string>
+    <string name="module_dimension">Modulmaß</string>
+    <string name="format_duennformat">Dünnformat</string>
+    <string name="format_normalformat">Normalformat</string>
+    <string name="format_doppel_duennformat">Doppel-Dünnformat</string>
+    <string name="format_dreifach_duennformat">Dreifach-Dünnformat</string>
+    <string name="format_vierfach_duennformat">Vierfach-Dünnformat</string>
+    <string name="format_fuenffach_duennformat">Fünffach-Dünnformat</string>
+
+    <!-- HoehenartScreen -->
+    <string name="hoehenart_title">Höhenart (3/4)</string>
+    <string name="hoehenart_question">Was möchtest du ausmauern?</string>
+    <string name="understand_wall_dimension">Wandmaß &amp; Höhenarten verstehen</string>
+    <string name="bruestung_card_title">BRÜSTUNG</string>
+    <string name="bruestung_card_desc">Keine obere Fuge.\nDie unterste Lagerfuge wird mitgezählt.</string>
+    <string name="oeffnung_card_title">ÖFFNUNG</string>
+    <string name="oeffnung_card_desc">Mit oberer Anschlussfuge.\nDie unterste Fuge und die obere Fuge werden mitgezählt.</string>
+    <string name="dialog_wall_dim_title">Wandmaß verstehen</string>
+    <string name="oeffnungsmass_title">Öffnungsmaß (Lichte Höhe)</string>
+    <string name="oeffnungsmass_desc">Wandhöhe bis Oberkante Fuge (mit oberer Anschlussfuge).</string>
+    <string name="bruestungsmass_title">Brüstungsmaß (Pfeilerhöhe)</string>
+    <string name="bruestungsmass_desc">Wandhöhe bis Oberkante Stein (keine Fuge oben).</string>
+    <string name="deep_explanation_din">Vertiefte Erklärung (DIN 4172)</string>
+    <string name="dialog_din_title">Höhenmaße nach DIN 4172</string>
+    <string name="din_text_oeffnung">Bereich: OK Rohfußboden bis UK Decke oder UK Sturz.\nDu mauerst in eine bestehende Begrenzung hinein. Damit der oberste Stein noch darunter passt, braucht er oben Platz für die letzte Mörtelfuge (Anschlussfuge).</string>
+    <string name="din_text_bruestung">Bereich: OK Rohfußboden bis OK freier Wandabschluss.\nDie Wand endet oben frei (z. B. Brüstung, Gartenmauer). Obenauf kommt keine weitere Schicht mehr – die Wand schließt direkt mit dem obersten Stein ab.</string>
+    <string name="din_examples_header">📏 Rechenbeispiele (Richtmaß = 1,00 m / 8 Schichten à 12,5 cm):</string>
+    <string name="din_example_oeffnung_title">• Öffnungsmaß (Lichte Höhe):</string>
+    <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm Normalmörtelfuge)\n  98,8 cm / 8 Schichten ergibt ein Schichtenmaß von 12,35 cm</string>
+    <string name="din_example_bruestung_title">• Brüstungsmaß (Pfeilerhöhe):</string>
+    <string name="din_example_bruestung_text">  100,0 cm (Richtmaß / frei stehend)\n  100 cm / 8 Schichten ergibt ein Schichtenmaß von 12,5 cm</string>
+
+    <!-- EingabeScreen -->
+    <string name="eingabe_title">Maßeingabe (4/4)</string>
+    <string name="oeffnungshoehe">Öffnungshöhe</string>
+    <string name="bruestungshoehe">Brüstungshöhe</string>
+    <string name="height_in_cm">Höhe in cm</string>
+    <string name="masonry_type">Mauerwerksart</string>
+    <string name="sichtmauerwerk_btn">Sichtmauerwerk</string>
+    <string name="hintermauerwerk_btn">Hintermauerwerk</string>
+    <string name="upper_joint_label">Obere Fuge (Standard 1,2 cm)</string>
+    <string name="cm_unit">cm</string>
+
+    <!-- ErgebnisScreen -->
+    <string name="ergebnis_title">Ergebnis</string>
+    <string name="tab_overview">Übersicht</string>
+    <string name="tab_layer_list">Schichtliste</string>
+    <string name="tab_sketch">Skizze</string>
+    <string name="tab_pdf_preview">PDF-Vorschau</string>
+    <string name="layers_count_format">%d Schichten</string>
+    <string name="layer_height_label">Schichthöhe: %s</string>
+    <string name="bed_joint_label">Lagerfuge: %s</string>
+    <string name="upper_joint_separate">Obere Fuge (separat): %s</string>
+    <string name="joint_info_header">📐 Fugen-Info</string>
+    <string name="no_deviation">Keine Abweichung zur Normfuge</string>
+    <string name="deviation_to_norm">Abweichung zur Normfuge: %s</string>
+    <string name="calc_formula_header">🧮 Berechnungsformel</string>
+    <string name="formula_info_oeffnung">ℹ️ Die obere Fuge bei einer Öffnung wird zusätzlich gerechnet und ist nicht Teil der letzten Schicht.</string>
+    <string name="cut_required">Schnitt erforderlich</string>
+    <string name="no_cut_required">Kein Schnitt erforderlich</string>
+    <string name="cut_height_label">Schnitthöhe: %s</string>
+    <string name="cut_position_label">Schnittposition:</string>
+    <string name="cut_top">Schnitt Oben</string>
+    <string name="cut_bottom">Schnitt Unten</string>
+    <string name="no_cut_needed_text">Alle Schichten können in voller Höhe gemauert werden.</string>
+    <string name="share_report">Baustellen-Report teilen</string>
+    <string name="table_nr">Nr.</string>
+    <string name="table_stone">Stein</string>
+    <string name="table_layer_height">Schichthöhe</string>
+    <string name="table_cumulative_height">Schichtenmaß</string>
+    <string name="upper_joint_row">Obere Fuge</string>
+    <string name="stone_cut">✂ Geschnitten</string>
+    <string name="stone_full">Voll</string>
+    <string name="layer_type_cut">Geschnittener Stein</string>
+    <string name="layer_type_full">Voller Stein</string>
+    <string name="joint_adjustment_note_title">HINWEIS: Fugenanpassung durchgeführt</string>
+    <string name="layer_list_footer">0 = Unterkante der untersten Lagerfuge. Das Schichtenmaß zeigt die absolute Höhe bis zur Oberkante jeder Schicht (gerundet auf 1 Dezimalstelle).</string>
+    <string name="export_dialog_title">Exportieren &amp; Speichern</string>
+    <string name="export_dialog_text">Wähle die gewünschten Formate aus:</string>
+    <string name="export_pdf">📄 PDF-Report (Schichtliste &amp; Daten)</string>
+    <string name="export_svg">🎨 SVG-Skizze (Vektorgrafik)</string>
+    <string name="export_csv">📊 CSV-Schichtliste (Tabelle)</string>
+    <string name="toast_saved_downloads">Erfolgreich in Downloads gespeichert!</string>
+    <string name="toast_saved_dir">Gespeichert in: %s</string>
+    <string name="toast_save_error">Fehler beim Speichern: %s</string>
+    <string name="toast_share_title">MauerWerk Export</string>
+    <string name="toast_share_multiple">MauerWerk Exporte teilen</string>
+
+    <!-- ProjekteScreen -->
+    <string name="projekte_title">Gespeicherte Projekte</string>
+    <string name="projekte_empty">Noch keine Projekte gespeichert.\nFühre eine Berechnung durch, um sie zu speichern.</string>
+    <string name="delete_projekt_title">Projekt löschen?</string>
+    <string name="delete_projekt_msg">Möchtest du das Projekt „%s“ wirklich unwiderruflich löschen?</string>
+
+    <!-- EinstellungenScreen -->
+    <string name="einstellungen_title">Einstellungen</string>
+    <string name="fugenregeln_title">Fugenregeln</string>
+    <string name="fugenregeln_text">Sichtmauerwerk Toleranz: ±1,5 mm\nHintermauerwerk Toleranz: ±4,0 mm\nMindestschnitt: 30 mm (3 cm)</string>
+    <string name="language_title">Sprache</string>
+    <string name="export_folder_title">Exportordner</string>
+    <string name="export_folder_path">Pfad: %s</string>
+    <string name="go_to_help">Zur Hilfe &amp; Anleitung</string>
+    <string name="lang_system">Systemsprache</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_en">English</string>
+    <string name="lang_pl">Polski</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="lang_ro">Română</string>
+    <string name="lang_sr">Српски</string>
+    <string name="lang_hr">Hrvatski</string>
+    <string name="lang_bs">Bosanski</string>
+    <string name="lang_uk">Українська</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_mk">Македонски</string>
+    <string name="lang_sl">Slovenščina</string>
+
+    <!-- HilfeScreen -->
+    <string name="hilfe_title">Hilfe &amp; Dokumentation</string>
+    <string name="hilfe_header">Hilfe &amp; Handbuch</string>
+    <string name="hilfe_sec1_title">1. Bedienungsanleitung</string>
+    <string name="hilfe_sec1_text">Wähle im Startbildschirm die Wandstärke, das passende Steinformat und die Höhenart (Brüstungsmaß oder Öffnungsmaß). Gib anschließend die gewünschte Zielhöhe und Mauerwerksart ein. Die App berechnet sofort die optimale Schichtanzahl und Lagerfuge.</string>
+    <string name="hilfe_sec2_title">2. Fugenregeln &amp; Toleranzen</string>
+    <string name="hilfe_sec2_text">Die Berechnung priorisiert volle Schichten mit Standardfuge. Falls ein Schnitt erforderlich ist, liegt der Mindestschnitt bei 3,0 cm (30 mm). Die Fugenabweichung bewegt sich im vorgegebenen Toleranzrahmen nach DIN 4172.</string>
+    <string name="hilfe_sec3_title">3. Berechnungsbeispiele</string>
+    <string name="hilfe_sec3_text">• Öffnungsmaß (Lichte Höhe): 98,8 cm / 8 Schichten = 12,35 cm Schichtenmaß.\n• Brüstungsmaß (Pfeilerhöhe): 100 cm / 8 Schichten = 12,5 cm Schichtenmaß.</string>
+
+    <!-- WandSkizzeView & PdfVorschauView -->
+    <string name="interactive_wall_cross_section">Interaktiver Wand-Querschnitt</string>
+    <string name="tap_for_details">Tippe auf eine Schicht für Details (Gesamthöhe: %s)</string>
+    <string name="layer_selected_title">Schicht %s ausgewählt</string>
+    <string name="ok_rohfussboden">OK Rohfußboden (0,0 cm)</string>
+    <string name="legend_full_stone">Voller Stein</string>
+    <string name="legend_cut_stone">Geschnittener Stein</string>
+    <string name="legend_bed_joint">Lagerfuge</string>
+    <string name="legend_upper_joint">Obere Fuge</string>
+    <string name="pdf_preview_title">PDF-Vorschau</string>
+    <string name="open_external_reader">Mit externem Reader öffnen</string>
+    <string name="toast_no_pdf_reader">Kein PDF-Reader (z.B. Acrobat Reader) gefunden</string>
+    <string name="pdf_preview_page_1">PDF Vorschau Seite 1</string>
+    <string name="pdf_preview_error">Vorschau konnte nicht geladen werden.</string>
+    <string name="export_folder_default">Standard (App-Cache)</string>
+    <string name="svg_info_content_desc">Steinformat-Grafik anzeigen</string>
+    <string name="svg_dialog_title">Steinformat-Übersicht</string>
+
+    <!-- New Strings -->
+    <string name="rename_projekt_title">Projekt umbenennen</string>
+    <string name="rename_projekt_msg">Neuen Namen für das Projekt eingeben:</string>
+    <string name="rename">Umbenennen</string>
+    <string name="settings_tolerances_title">Fugen-Toleranzen &amp; Mindestschnitt</string>
+    <string name="sichtmauerwerk_toleranz_label">Sichtmauerwerk Toleranz (mm)</string>
+    <string name="hintermauerwerk_toleranz_label">Hintermauerwerk Toleranz (mm)</string>
+    <string name="mindest_schnitt_label">Mindestschnitt (mm)</string>
+    <string name="warning_tolerance_exceeded_title">Toleranz über Standard</string>
+    <string name="warning_tolerance_exceeded_msg">Die gewählte Toleranz überschreitet den Standardwert. Möchtest du fortfahren?</string>
+    <string name="warning_min_cut_low_title">Mindestschnitt unter 3 cm</string>
+    <string name="warning_min_cut_low_msg">Der gewählte Mindestschnitt liegt unter dem empfohlenen Standard von 3 cm (30 mm). Möchtest du fortfahren?</string>
+    <string name="hint_custom_tolerance">Hinweis: Abweichende Toleranz aktiv (%s mm)</string>
+    <string name="hint_custom_cut">Maß selbst gewählt</string>
+    <string name="toast_saved_documents">Erfolgreich in Documents/MauerWerk gespeichert!</string>
+    <string name="export_folder_path_documents">Documents/MauerWerk</string>
+    <string name="apply">Übernehmen</string>
+    <string name="error_invalid_number">Bitte gib eine gültige Zahl ein.</string>
+    <string name="error_min_cut_range">Der Mindestschnitt muss zwischen 10 mm (1 cm) und 70 mm (7 cm) liegen.</string>
+    <string name="sichtmauerwerk_standard">Standard: ±1,5 mm</string>
+    <string name="hintermauerwerk_standard">Standard: ±4,0 mm</string>
+    <string name="current_tolerance">Aktuell: ±%s mm</string>
+    <string name="hint_custom_tolerance_intro">Folgende Toleranzen wurden angepasst:</string>
+    <string name="hint_sicht_custom">• Sichtmauerwerk: ±%s mm</string>
+    <string name="hint_hinter_custom">• Hintermauerwerk: ±%s mm</string>
+    <string name="hint_active_masonry_note">(Aktiv für aktuelle Berechnung: %s)</string>
+
+    <string name="layer_list_format_info">Format: %1$s (Schnitt: %2$s)</string>
+    <string name="joint_adjustment_note_text">Die Berechnung hat eine leichte Anpassung der Fuge um %1$s mm gegenüber der Standardfuge gewählt (%2$s statt %3$s), um das Zielmaß %4$s genau zu erreichen.</string>
+    <string name="projekt_meta">Gespeichert: %1$s | Wandstärke: %2$s cm | Format: %3$s</string>
+    <string name="layer_type_label">Typ: %1$s · Schichthöhe: %2$s</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="save_projekt_btn">Projekt speichern</string>
+    <string name="save_projekt_title">Projekt speichern</string>
+    <string name="save_projekt_msg">Bitte gib einen Namen für dieses Projekt ein:</string>
+    <string name="project_saved_toast">Projekt erfolgreich gespeichert</string>
+    <string name="current_setting_indicator">(Aktueller Einstellungswert)</string>
+    <string name="project_duplicate_toast">Dieses Projekt existiert bereits.</string>
+    <string name="project_save_error_toast">Fehler beim Speichern des Projekts.</string>
+    <string name="discard_calculation_title">Berechnung verwerfen?</string>
+    <string name="discard_calculation_msg">Möchtest du den aktuellen Berechnungs- oder Bearbeitungsablauf wirklich verlassen? Nicht gespeicherte Eingaben gehen verloren.</string>
+    <string name="discard">Verwerfen</string>
+    <string name="load_error_banner">Achtung: Beim Laden der Projektdatei ist ein Fehler aufgetreten. Schreibvorgänge sind zum Schutz der Daten gesperrt.</string>
+    <string name="rename_error_toast">Fehler beim Umbenennen des Projekts.</string>
+    <string name="delete_error_toast">Fehler beim Löschen des Projekts.</string>
+    <string name="export_success_msg">Erfolgreich in Documents/MauerWerk gespeichert: %s</string>
+    <string name="export_partial_success_msg">Teilweise gespeichert. Erfolgreich: %1$s, Fehlgeschlagen: %2$s</string>
+    <string name="export_error_msg">Fehler beim Speichern von: %s</string>
+    <string name="export_permission_denied">Speichern fehlgeschlagen: Speicherberechtigung wurde verweigert.</string>
+    <string name="export_cleanup_warning">Achtung: Bei der Bereinigung konnte möglicherweise eine unvollständige Datei zurückbleiben.</string>
+
+    <!-- Erscheinungsbild und Toleranzanzeige -->
+    <string name="start_subtitle">Präzise Mauerwerksberechnung\nnach DIN 4172</string>
+    <string name="tolerance_instruction">Max. Toleranz der Fugenabweichung auswählen:</string>
+    <string name="tolerance_standard">Standard</string>
+    <string name="tolerance_custom">Selbst gewählt</string>
+    <string name="appearance_title">Erscheinungsbild</string>
+    <string name="appearance_current">Modus wählen (Aktuell: %s)</string>
+    <string name="appearance_dialog_title">Erscheinungsbild wählen</string>
+    <string name="appearance_system">Systemstandard (Automatisch)</string>
+    <string name="appearance_system_desc">Folgt den Systemeinstellungen</string>
+    <string name="appearance_light">Hell (Light Mode)</string>
+    <string name="appearance_light_desc">Immer heller Modus</string>
+    <string name="appearance_dark">Dunkel (Dark Mode)</string>
+    <string name="appearance_dark_desc">Immer dunkler Modus</string>
+
+    <!-- Prüfhinweise zur Berechnung -->
+    <string name="validation_height">Höhe: größer als 0 bis 3000,0 cm; nur ganze Millimeter (0,1 cm).</string>
+    <string name="validation_upper_joint">Obere Fuge: mindestens 0 und kleiner als die Zielhöhe; nur ganze Millimeter (0,1 cm).</string>
+    <string name="validation_cut_limit">Der Mindestschnitt ist mindestens so groß wie die Steinhöhe. Nur volle Steine sind möglich.</string>
+    <string name="calc_error_format">Das Steinformat passt nicht zur Wandstärke. Bitte zurückgehen und ein gültiges Format wählen.</string>
+    <string name="calc_error_tolerance">Die Toleranz ist ungültig. Bitte die Einstellungen prüfen.</string>
+    <string name="calc_error_cut_setting">Der Mindestschnitt ist ungültig. Bitte die Einstellungen prüfen.</string>
+    <string name="calc_error_cut_limit">Keine volle Schicht möglich; der Mindestschnitt ist für dieses Format zu groß. Bitte Einstellungen ändern.</string>
+    <string name="calc_error_no_solution">Keine maßhaltige Lösung innerhalb der gewählten Toleranz gefunden. Bitte Eingaben oder Einstellungen ändern.</string>
+    <string name="calc_error_snapshot">Das gespeicherte Ergebnis ist unvollständig oder nicht maßhaltig. Es wird nicht exportiert; bitte das Projekt bearbeiten.</string>
+    <string name="snapshot_cut_read_only">Gespeichertes Ergebnis: Die Schnittposition ist unveränderlich. Zum Ändern das Projekt bearbeiten.</string>
+    <string name="project_snapshot_unavailable">Dieses Projekt oder sein historisches Ergebnis ist nicht verfügbar.</string>
+    <string name="project_snapshot_missing">Historisches Ergebnis fehlt oder ist ungültig. Die Eingabe kann bearbeitet werden.</string>
+    <string name="recovery_action">Sicherung wiederherstellen</string>
+    <string name="recovery_confirm">Die neueste lesbare Sicherung wird wiederhergestellt. Vorhandene Dateien werden vorher als Kopie gesichert. Fortfahren?</string>
+    <string name="recovery_failed">Keine lesbare Sicherung gefunden oder Wiederherstellung fehlgeschlagen.</string>
+    <string name="recovery_success">Sicherung wurde wiederhergestellt.</string>
+    <string name="export_progress">Export wird erstellt …</string>
+    <string name="project_update_confirm">Das bestehende Projekt wird mit diesen Eingaben und dem neuen Ergebnis aktualisiert.</string>
+    <string name="update_available_title">Update verfügbar (Version %1$s)</string>
+    <string name="update_available_message">Eine neue Version von MauerWerk ist verfügbar.</string>
+    <string name="update_now">Jetzt aktualisieren</string>
+    <string name="update_later">Später</string>
+    <string name="update_open_error">Der Update-Link konnte nicht geöffnet werden.</string>
+    <string name="sketch_measure">Maß: %1$s</string>
+    <string name="value_instead">(%1$s statt %2$s)</string>
+    <string name="sketch_layer">Schicht %1$s</string>
+    <string name="formula_rounding_detail">Summe der gerundet angezeigten Einzelwerte: %1$s cm. Kontrollsumme aus internen Werten: %2$s mm. Rundungen können sich aufsummieren.</string>
+    <string name="export_cache_hint">Geteilte Dateien liegen im temporären Cache und können von Android gelöscht werden. Für eine dauerhafte Kopie bitte lokal speichern.</string>
+    <string name="recovery_manage">Sicherungen verwalten</string>
+    <string name="recovery_choose">Wählen Sie eine Datei. Eine Wiederherstellung ersetzt die gesamte aktuelle Projektliste.</string>
+    <string name="recovery_empty">Keine Sicherungsdateien vorhanden.</string>
+    <string name="recovery_unreadable">Datei nicht lesbar</string>
+    <string name="recovery_counts">%1$d Projekte; %2$d ohne gültigen Snapshot</string>
+    <string name="recovery_selected_confirm">Ausgewählte Datei: %1$s
+Die aktuelle Projektliste wird ersetzt. Vorhandene Dateien werden vorher gesichert. Fortfahren?</string>
+    <string name="recovery_delete_confirm">Archivkopie %1$s löschen? Nur identische Kopien dürfen gelöscht werden; mindestens eine bleibt erhalten.</string>
+    <string name="recovery_delete_failed">Löschen fehlgeschlagen oder diese Datei ist die letzte identische Kopie.</string>
+    <string name="pdf_previous">Zurück</string>
+    <string name="pdf_next">Weiter</string>
+    <string name="pdf_page_count">Seite %1$d von %2$d</string>
+    <string name="asset_missing">Die Formatübersicht ist nicht verfügbar. Das Asset KS-Formate.svg fehlt oder kann nicht gelesen werden.</string>
+    <string name="wall_with_unit">%1$s cm Wand</string>
+</resources>

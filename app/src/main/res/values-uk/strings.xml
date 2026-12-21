@@ -1,0 +1,292 @@
+<resources>
+    <string name="app_name">MauerWerk</string>
+    <string name="back">Назад</string>
+    <string name="next">Далі</string>
+    <string name="calculate">Розрахувати</string>
+    <string name="change">Змінити</string>
+    <string name="new_calc">Новий</string>
+    <string name="close">Закрити</string>
+    <string name="cancel">Скасувати</string>
+    <string name="delete">Видалити</string>
+    <string name="edit">Редагувати</string>
+    <string name="open">Відкрити</string>
+    <string name="share">Поділитися</string>
+    <string name="save_locally">Зберегти локально</string>
+    <string name="export_label">Експорт</string>
+    <string name="export_and_save">Експортувати та зберегти</string>
+    <string name="attention">Увага</string>
+    <string name="note">Примітка</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_start">Калькулятор</string>
+    <string name="nav_projekte">Проєкти</string>
+    <string name="nav_einstellungen">Налаштування</string>
+    <string name="nav_hilfe">Довідка</string>
+
+    <!-- Start Screen -->
+    <string name="start_title">MauerWerk — початок</string>
+    <string name="start_button">Почати новий розрахунок</string>
+
+    <!-- WandstaerkeScreen -->
+    <string name="wandstaerke_title">Товщина стіни (1/4)</string>
+    <string name="wandstaerke_question">Яка товщина стіни?</string>
+    <string name="possible_formats">Можливі формати: </string>
+
+    <!-- SteinformatScreen -->
+    <string name="steinformat_title">Формат цегли (2/4)</string>
+    <string name="steinformat_question">Який формат цегли?</string>
+    <string name="steinformat_subtitle">Показано лише формати, сумісні з товщиною стіни.</string>
+    <string name="stone_height">Висота цегли</string>
+    <string name="norm_joint">Нормативний шов</string>
+    <string name="module_dimension">Модульний розмір</string>
+    <string name="format_duennformat">Тонкий формат</string>
+    <string name="format_normalformat">Звичайний формат</string>
+    <string name="format_doppel_duennformat">Подвійний тонкий формат</string>
+    <string name="format_dreifach_duennformat">Потрійний тонкий формат</string>
+    <string name="format_vierfach_duennformat">Чотирикратний тонкий формат</string>
+    <string name="format_fuenffach_duennformat">П’ятикратний тонкий формат</string>
+
+    <!-- HoehenartScreen -->
+    <string name="hoehenart_title">Тип висоти (3/4)</string>
+    <string name="hoehenart_question">Що потрібно замурувати?</string>
+    <string name="understand_wall_dimension">Розміри стін і типи висоти</string>
+    <string name="bruestung_card_title">ПАРАПЕТ</string>
+    <string name="bruestung_card_desc">Без верхнього шва.\nНижній горизонтальний шов враховується.</string>
+    <string name="oeffnung_card_title">ПРОРІЗ</string>
+    <string name="oeffnung_card_desc">З верхнім примикальним швом.\nНижній і верхній шви враховуються.</string>
+    <string name="dialog_wall_dim_title">Розмір стіни</string>
+    <string name="oeffnungsmass_title">Розмір прорізу (чиста висота)</string>
+    <string name="oeffnungsmass_desc">Висота стіни до верхнього краю шва (з верхнім примикальним швом).</string>
+    <string name="bruestungsmass_title">Розмір парапету (висота стовпа)</string>
+    <string name="bruestungsmass_desc">Висота стіни до верхнього краю цегли (без верхнього шва).</string>
+    <string name="deep_explanation_din">Докладне пояснення (DIN 4172)</string>
+    <string name="dialog_din_title">Розміри висоти за DIN 4172</string>
+    <string name="din_text_oeffnung">Від верхнього рівня чорнової підлоги до нижнього краю перекриття або перемички.\nМурування виконується в наявному обмеженому просторі. Над верхньою цеглою потрібен простір для останнього розчинного шва.</string>
+    <string name="din_text_bruestung">Від верхнього рівня чорнової підлоги до верхнього краю вільної стіни.\nСтіна завершується зверху вільно, наприклад парапет або садовий мур. Верхнього шва немає.</string>
+    <string name="din_examples_header">📏 Приклади розрахунку (базовий розмір = 1,00 м / 8 шарів по 12,5 см):</string>
+    <string name="din_example_oeffnung_title">• Розмір прорізу (чиста висота):</string>
+    <string name="din_example_oeffnung_text">  98,8 см (100,0 см − 1,2 см звичайного шва)\n  98,8 см / 8 шарів = висота шару 12,35 см</string>
+    <string name="din_example_bruestung_title">• Розмір парапету (висота стовпа):</string>
+    <string name="din_example_bruestung_text">  100,0 см (базовий розмір / окрема стіна)\n  100 см / 8 шарів = висота шару 12,5 см</string>
+
+    <!-- EingabeScreen -->
+    <string name="eingabe_title">Введення розмірів (4/4)</string>
+    <string name="oeffnungshoehe">Висота прорізу</string>
+    <string name="bruestungshoehe">Висота парапету</string>
+    <string name="height_in_cm">Висота в см</string>
+    <string name="masonry_type">Тип мурування</string>
+    <string name="sichtmauerwerk_btn">Лицьова кладка</string>
+    <string name="hintermauerwerk_btn">Несуча кладка</string>
+    <string name="upper_joint_label">Верхній шов (стандарт 1,2 см)</string>
+    <string name="cm_unit">cm</string>
+
+    <!-- ErgebnisScreen -->
+    <string name="ergebnis_title">Результат</string>
+    <string name="tab_overview">Огляд</string>
+    <string name="tab_layer_list">Список шарів</string>
+    <string name="tab_sketch">Ескіз</string>
+    <string name="tab_pdf_preview">Перегляд PDF</string>
+    <string name="layers_count_format">%d шарів</string>
+    <string name="layer_height_label">Висота шару: %s</string>
+    <string name="bed_joint_label">Горизонтальний шов: %s</string>
+    <string name="upper_joint_separate">Верхній шов (окремо): %s</string>
+    <string name="joint_info_header">📐 Інформація про шви</string>
+    <string name="no_deviation">Відхилення від нормативного шва немає</string>
+    <string name="deviation_to_norm">Відхилення від нормативного шва: %s</string>
+    <string name="calc_formula_header">🧮 Формула розрахунку</string>
+    <string name="formula_info_oeffnung">ℹ️ Верхній шов прорізу додається окремо і не входить до останнього шару.</string>
+    <string name="cut_required">Потрібне різання</string>
+    <string name="no_cut_required">Різання не потрібне</string>
+    <string name="cut_height_label">Висота обрізання: %s</string>
+    <string name="cut_position_label">Розташування обрізання:</string>
+    <string name="cut_top">Обрізання зверху</string>
+    <string name="cut_bottom">Обрізання знизу</string>
+    <string name="no_cut_needed_text">Усі шари можна викласти повною висотою.</string>
+    <string name="share_report">Поділитися звітом</string>
+    <string name="table_nr">№</string>
+    <string name="table_stone">Цегла</string>
+    <string name="table_layer_height">Висота шару</string>
+    <string name="table_cumulative_height">Сумарна висота</string>
+    <string name="upper_joint_row">Верхній шов</string>
+    <string name="stone_cut">✂ Обрізана</string>
+    <string name="stone_full">Ціла</string>
+    <string name="layer_type_cut">Обрізана цегла</string>
+    <string name="layer_type_full">Ціла цегла</string>
+    <string name="joint_adjustment_note_title">ПРИМІТКА: товщину шва скориговано</string>
+    <string name="layer_list_footer">0 = нижній край найнижчого горизонтального шва. Сумарна висота показує висоту до верхнього краю кожного шару, округлену до одного десяткового знака.</string>
+    <string name="export_dialog_title">Експорт і збереження</string>
+    <string name="export_dialog_text">Виберіть потрібні формати:</string>
+    <string name="export_pdf">📄 Звіт PDF (шари й дані)</string>
+    <string name="export_svg">🎨 Ескіз SVG (векторна графіка)</string>
+    <string name="export_csv">📊 Список шарів CSV (таблиця)</string>
+    <string name="toast_saved_downloads">Успішно збережено в завантаженнях!</string>
+    <string name="toast_saved_dir">Збережено в: %s</string>
+    <string name="toast_save_error">Помилка збереження: %s</string>
+    <string name="toast_share_title">Експорт MauerWerk</string>
+    <string name="toast_share_multiple">Поділитися експортованими файлами</string>
+
+    <!-- ProjekteScreen -->
+    <string name="projekte_title">Збережені проєкти</string>
+    <string name="projekte_empty">Збережених проєктів ще немає.\nВиконайте розрахунок, щоб зберегти проєкт.</string>
+    <string name="delete_projekt_title">Видалити проєкт?</string>
+    <string name="delete_projekt_msg">Назавжди видалити проєкт «%s»?</string>
+
+    <!-- EinstellungenScreen -->
+    <string name="einstellungen_title">Налаштування</string>
+    <string name="fugenregeln_title">Правила для швів</string>
+    <string name="fugenregeln_text">Допуск лицьової кладки: ±1,5 мм\nДопуск несучої кладки: ±4,0 мм\nМінімальний зріз: 30 мм (3 см)</string>
+    <string name="language_title">Мова</string>
+    <string name="export_folder_title">Папка експорту</string>
+    <string name="export_folder_path">Шлях: %s</string>
+    <string name="go_to_help">Довідка та інструкція</string>
+    <string name="lang_system">Мова системи</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_en">English</string>
+    <string name="lang_pl">Polski</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="lang_ro">Română</string>
+    <string name="lang_sr">Српски</string>
+    <string name="lang_hr">Hrvatski</string>
+    <string name="lang_bs">Bosanski</string>
+    <string name="lang_uk">Українська</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_mk">Македонски</string>
+    <string name="lang_sl">Slovenščina</string>
+
+    <!-- HilfeScreen -->
+    <string name="hilfe_title">Довідка й документація</string>
+    <string name="hilfe_header">Довідка та посібник</string>
+    <string name="hilfe_sec1_title">1. Інструкція</string>
+    <string name="hilfe_sec1_text">На початковому екрані виберіть товщину стіни, відповідний формат цегли та тип висоти. Потім введіть потрібну висоту і тип кладки. Застосунок розрахує кількість шарів і горизонтальний шов.</string>
+    <string name="hilfe_sec2_title">2. Правила та допуски швів</string>
+    <string name="hilfe_sec2_text">Розрахунок надає перевагу повним шарам зі стандартним швом. Якщо потрібне різання, стандартний мінімальний зріз становить 3,0 см (30 мм). Допуск шва задається в налаштуваннях.</string>
+    <string name="hilfe_sec3_title">3. Приклади розрахунку</string>
+    <string name="hilfe_sec3_text">• Проріз: 98,8 см / 8 шарів = 12,35 см.\n• Парапет: 100 см / 8 шарів = 12,5 см.</string>
+
+    <!-- WandSkizzeView & PdfVorschauView -->
+    <string name="interactive_wall_cross_section">Інтерактивний переріз стіни</string>
+    <string name="tap_for_details">Торкніться шару для деталей (загальна висота: %s)</string>
+    <string name="layer_selected_title">Вибрано шар %s</string>
+    <string name="ok_rohfussboden">Верх чорнової підлоги (0,0 см)</string>
+    <string name="legend_full_stone">Ціла цегла</string>
+    <string name="legend_cut_stone">Обрізана цегла</string>
+    <string name="legend_bed_joint">Горизонтальний шов</string>
+    <string name="legend_upper_joint">Верхній шов</string>
+    <string name="pdf_preview_title">Перегляд PDF</string>
+    <string name="open_external_reader">Відкрити у зовнішній програмі</string>
+    <string name="toast_no_pdf_reader">Програму для перегляду PDF не знайдено</string>
+    <string name="pdf_preview_page_1">Перша сторінка PDF</string>
+    <string name="pdf_preview_error">Не вдалося завантажити перегляд.</string>
+    <string name="export_folder_default">Типово (кеш застосунку)</string>
+    <string name="svg_info_content_desc">Показати формати цегли</string>
+    <string name="svg_dialog_title">Огляд форматів цегли</string>
+
+    <!-- New Strings -->
+    <string name="rename_projekt_title">Перейменувати проєкт</string>
+    <string name="rename_projekt_msg">Введіть нову назву проєкту:</string>
+    <string name="rename">Перейменувати</string>
+    <string name="settings_tolerances_title">Допуски швів і мінімальний зріз</string>
+    <string name="sichtmauerwerk_toleranz_label">Допуск лицьової кладки (мм)</string>
+    <string name="hintermauerwerk_toleranz_label">Допуск несучої кладки (мм)</string>
+    <string name="mindest_schnitt_label">Мінімальний зріз (мм)</string>
+    <string name="warning_tolerance_exceeded_title">Допуск перевищує стандарт</string>
+    <string name="warning_tolerance_exceeded_msg">Вибраний допуск перевищує стандартне значення. Продовжити?</string>
+    <string name="warning_min_cut_low_title">Мінімальний зріз менший за 3 см</string>
+    <string name="warning_min_cut_low_msg">Вибраний мінімальний зріз менший за рекомендовані 3 см (30 мм). Продовжити?</string>
+    <string name="hint_custom_tolerance">Примітка: задано інший допуск (%s мм)</string>
+    <string name="hint_custom_cut">Розмір задано вручну</string>
+    <string name="toast_saved_documents">Успішно збережено в Documents/MauerWerk!</string>
+    <string name="export_folder_path_documents">Documents/MauerWerk</string>
+    <string name="apply">Застосувати</string>
+    <string name="error_invalid_number">Введіть дійсне число.</string>
+    <string name="error_min_cut_range">Мінімальний розріз має бути від 10 мм до 70 мм.</string>
+    <string name="sichtmauerwerk_standard">Стандарт: ±1,5 мм</string>
+    <string name="hintermauerwerk_standard">Стандарт: ±4,0 мм</string>
+    <string name="current_tolerance">Поточний: ±%s мм</string>
+    <string name="hint_custom_tolerance_intro">Наступні допуски скориговано:</string>
+    <string name="hint_sicht_custom">• Облицювання: ±%s mm</string>
+    <string name="hint_hinter_custom">• Внутрішня стіна: ±%s mm</string>
+    <string name="hint_active_masonry_note">(Активно для поточного розрахунку: %s)</string>
+    <string name="more_options">Більше опцій</string>
+    <string name="save_projekt_btn">Зберегти проєкт</string>
+    <string name="save_projekt_title">Зберегти проєкт</string>
+    <string name="save_projekt_msg">Введіть назву для цього проєкту:</string>
+    <string name="project_saved_toast">Проєкт успішно збережено</string>
+    <string name="current_setting_indicator">(Поточне значення налаштування)</string>
+    <string name="project_duplicate_toast">Цей проєкт вже існує.</string>
+    <string name="project_save_error_toast">Помилка збереження проєкту.</string>
+    <string name="discard_calculation_title">Відкинути розрахунок?</string>
+    <string name="discard_calculation_msg">Ви дійсно хочете залишити поточний процес розрахунку чи редагування? Незбережені дані будуть втрачені.</string>
+    <string name="discard">Відкинути</string>
+    <string name="load_error_banner">Попередження: Сталася помилка під час завантаження файлу проекту. Операції запису заблоковано для захисту даних.</string>
+    <string name="rename_error_toast">Помилка перейменування проекту.</string>
+    <string name="delete_error_toast">Помилка видалення проекту.</string>
+    <string name="export_success_msg">Успішно збережено в Documents/MauerWerk: %s</string>
+    <string name="export_partial_success_msg">Частково збережено. Успішно: %1$s, Помилка: %2$s</string>
+    <string name="export_error_msg">Помилка збереження: %s</string>
+    <string name="export_permission_denied">Не вдалося зберегти: Дозвіл на сховище відхилено.</string>
+    <string name="export_cleanup_warning">Попередження: Під час очищення експорту міг залишитися неповний файл.</string>
+
+    <!-- Erscheinungsbild und Toleranzanzeige -->
+    <string name="start_subtitle">Точний розрахунок кладки\nза DIN 4172</string>
+    <string name="tolerance_instruction">Оберіть максимальний допуск відхилення шва:</string>
+    <string name="tolerance_standard">Стандарт</string>
+    <string name="tolerance_custom">Власне значення</string>
+    <string name="appearance_title">Вигляд</string>
+    <string name="appearance_current">Оберіть режим (зараз: %s)</string>
+    <string name="appearance_dialog_title">Оберіть вигляд</string>
+    <string name="appearance_system">Системний (автоматично)</string>
+    <string name="appearance_system_desc">Відповідає налаштуванням системи</string>
+    <string name="appearance_light">Світлий режим</string>
+    <string name="appearance_light_desc">Завжди світлий режим</string>
+    <string name="appearance_dark">Темний режим</string>
+    <string name="appearance_dark_desc">Завжди темний режим</string>
+
+    <!-- Prüfhinweise zur Berechnung -->
+    <string name="validation_height">Висота: понад 0 до 3000,0 см; лише цілі міліметри (0,1 см).</string>
+    <string name="validation_upper_joint">Верхній шов: від 0 і менше заданої висоти; лише цілі міліметри (0,1 см).</string>
+    <string name="validation_cut_limit">Мінімальна висота різання не менша за висоту цегли. Можливі лише цілі цеглини.</string>
+    <string name="calc_error_format">Формат цегли не відповідає товщині стіни. Поверніться та виберіть правильний формат.</string>
+    <string name="calc_error_tolerance">Недопустимий допуск. Перевірте налаштування.</string>
+    <string name="calc_error_cut_setting">Недопустима мінімальна висота різання. Перевірте налаштування.</string>
+    <string name="calc_error_cut_limit">Цілий ряд неможливий, а мінімальна висота різання завелика. Змініть налаштування.</string>
+    <string name="calc_error_no_solution">Не знайдено рішення із заданою висотою в межах допуску. Змініть дані або налаштування.</string>
+    <string name="calc_error_snapshot">Збережений результат неповний або не відповідає заданій висоті. Експорт неможливий; відредагуйте проєкт.</string>
+    <string name="snapshot_cut_read_only">Збережений результат: положення різання незмінне. Для зміни відредагуйте проєкт.</string>
+    <string name="project_snapshot_unavailable">Проєкт або збережений результат недоступний.</string>
+    <string name="project_snapshot_missing">Збережений результат відсутній або пошкоджений. Дані можна змінити.</string>
+    <string name="recovery_action">Відновити копію</string>
+    <string name="recovery_confirm">Відновити останню придатну копію? Наявні файли спочатку буде збережено.</string>
+    <string name="recovery_failed">Придатну копію не знайдено або відновлення не вдалося.</string>
+    <string name="recovery_success">Резервну копію відновлено.</string>
+    <string name="export_progress">Підготовка експорту …</string>
+    <string name="project_update_confirm">Наявний проєкт буде оновлено цими даними та новим результатом.</string>
+    <string name="update_available_title">Доступне оновлення (версія %1$s)</string>
+    <string name="update_available_message">Доступна нова версія MauerWerk.</string>
+    <string name="update_now">Оновити</string>
+    <string name="update_later">Пізніше</string>
+    <string name="update_open_error">Не вдалося відкрити посилання на оновлення.</string>
+    <string name="sketch_measure">Розмір: %1$s</string>
+    <string name="value_instead">(%1$s замість %2$s)</string>
+    <string name="layer_type_label">Тип: %1$s · Висота шару: %2$s</string>
+    <string name="sketch_layer">Шар %1$s</string>
+    <string name="layer_list_format_info">Формат: %1$s (обрізання: %2$s)</string>
+    <string name="joint_adjustment_note_text">Для досягнення розміру %4$s шов скориговано на %1$s мм відносно стандартного (%2$s замість %3$s).</string>
+    <string name="projekt_meta">Збережено: %1$s | Товщина стіни: %2$s см | Формат: %3$s</string>
+    <string name="formula_rounding_detail">Сума відображених округлених значень: %1$s cm. Контрольна сума внутрішніх значень: %2$s mm. Похибки округлення можуть накопичуватися.</string>
+    <string name="export_cache_hint">Спільні файли зберігаються в тимчасовому кеші, і Android може їх видалити. Для постійної копії збережіть файл локально.</string>
+    <string name="recovery_manage">Керування копіями</string>
+    <string name="recovery_choose">Виберіть файл. Відновлення замінить увесь поточний список проєктів.</string>
+    <string name="recovery_empty">Резервних копій немає.</string>
+    <string name="recovery_unreadable">Файл неможливо прочитати</string>
+    <string name="recovery_counts">%1$d проєктів; %2$d без дійсного знімка</string>
+    <string name="recovery_selected_confirm">Вибраний файл: %1$s
+Поточний список проєктів буде замінено. Наявні файли спочатку буде збережено. Продовжити?</string>
+    <string name="recovery_delete_confirm">Видалити архівну копію %1$s? Можна видаляти лише ідентичні копії; принаймні одна залишиться.</string>
+    <string name="recovery_delete_failed">Не вдалося видалити або це остання ідентична копія.</string>
+    <string name="pdf_previous">Назад</string>
+    <string name="pdf_next">Далі</string>
+    <string name="pdf_page_count">Сторінка %1$d з %2$d</string>
+    <string name="asset_missing">Огляд форматів недоступний. Файл KS-Formate.svg відсутній або не читається.</string>
+    <string name="wall_with_unit">Стіна %1$s см</string>
+</resources>

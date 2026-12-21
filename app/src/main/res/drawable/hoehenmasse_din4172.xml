@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="460dp"
+    android:height="210dp"
+    android:viewportWidth="920"
+    android:viewportHeight="420">
+
+    <!-- Hintergrund -->
+    <path android:fillColor="#FFFFFF" android:pathData="M 8,0 h 904 a 8,8 0 0,1 8,8 v 404 a 8,8 0 0,1 -8,8 H 8 a 8,8 0 0,1 -8,-8 V 8 a 8,8 0 0,1 8,-8 z" />
+
+    <!-- Trenner Mitte -->
+    <path android:strokeColor="#CBD5E1" android:strokeWidth="1.5" android:pathData="M 465,65 V 405" />
+
+    <!-- LINKE SEITE (Lichte Höhe / Öffnungshöhe) -->
+    <!-- Beton oben (UK Decke / UK Sturz) -->
+    <path android:fillColor="#E2E8F0" android:strokeColor="#334155" android:strokeWidth="1.5" android:pathData="M 110,112 h 210 v 24 h -210 z" />
+    <!-- Rote Anschlussfuge -->
+    <path android:fillColor="#DC2626" android:pathData="M 125,136 h 180 v 8 h -180 z" />
+    <!-- Schicht 4 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 125,144 h 180 v 44 h -180 z" />
+    <!-- Schicht 3 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 125,188 h 180 v 50 h -180 z" />
+    <!-- Schicht 2 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 125,238 h 180 v 50 h -180 z" />
+    <!-- Schicht 1 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 125,288 h 180 v 50 h -180 z" />
+    <!-- Beton unten (OK Rohfußboden) -->
+    <path android:fillColor="#E2E8F0" android:strokeColor="#334155" android:strokeWidth="1.5" android:pathData="M 110,338 h 210 v 24 h -210 z" />
+
+    <!-- Maßlinie links -->
+    <path android:strokeColor="#334155" android:strokeWidth="1" android:pathData="M 78,136 h 44 M 78,338 h 34" />
+    <path android:strokeColor="#1E293B" android:strokeWidth="1.5" android:pathData="M 86,128 v 218" />
+    <path android:strokeColor="#1E293B" android:strokeWidth="2" android:pathData="M 80,142 l 12,-12 M 80,344 l 12,-12" />
+
+
+    <!-- RECHTE SEITE (Pfeilerhöhe / freies Maß) -->
+    <!-- Grüne Abschlusslinie oben (OK Wandabschluss frei) -->
+    <path android:strokeColor="#16A34A" android:strokeWidth="3" android:pathData="M 550,143 h 184" />
+    <!-- Schicht 4 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 550,144 h 180 v 44 h -180 z" />
+    <!-- Schicht 3 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 550,188 h 180 v 50 h -180 z" />
+    <!-- Schicht 2 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 550,238 h 180 v 50 h -180 z" />
+    <!-- Schicht 1 -->
+    <path android:fillColor="#CBD5E1" android:strokeColor="#334155" android:strokeWidth="1.2" android:pathData="M 550,288 h 180 v 50 h -180 z" />
+    <!-- Beton unten (OK Rohfußboden) - gleicher Überstand (535 bis 745, width 210) -->
+    <path android:fillColor="#E2E8F0" android:strokeColor="#334155" android:strokeWidth="1.5" android:pathData="M 535,338 h 210 v 24 h -210 z" />
+
+    <!-- Maßlinie rechts -->
+    <path android:strokeColor="#334155" android:strokeWidth="1" android:pathData="M 733,144 h 44 M 765,338 h 12" />
+    <path android:strokeColor="#1E293B" android:strokeWidth="1.5" android:pathData="M 769,136 v 210" />
+    <path android:strokeColor="#1E293B" android:strokeWidth="2" android:pathData="M 763,150 l 12,-12 M 763,344 l 12,-12" />
+</vector>
