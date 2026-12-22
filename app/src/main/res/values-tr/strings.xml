@@ -277,4 +277,11 @@ Mevcut proje listesi değiştirilecek. Mevcut dosyalar önce yedeklenir. Devam e
     <string name="pdf_page_count">Sayfa %1$d / %2$d</string>
     <string name="asset_missing">Biçim özeti kullanılamıyor. KS-Formate.svg eksik veya okunamıyor.</string>
     <string name="wall_with_unit">%1$s cm duvar</string>
+    <string name="export_scope_title">Kapsamı seçin:</string>
+    <string name="export_scope_report">Rapor</string>
+    <string name="export_scope_drawing">Çizim</string>
+    <string name="export_scope_data">Veriler</string>
+    <string name="export_format_title">Formatı seçin:</string>
+    <string name="export_png">🖼️ PNG taslağı (resim)</string>
+    <string name="export_xlsx">📗 XLSX tablosu (Excel)</string>
 </resources>

@@ -277,4 +277,11 @@ Trenutni seznam projektov bo zamenjan. Obstoječe datoteke se prej shranijo. Nad
     <string name="pdf_page_count">Stran %1$d od %2$d</string>
     <string name="asset_missing">Pregled formatov ni na voljo. Datoteka KS-Formate.svg manjka ali ni berljiva.</string>
     <string name="wall_with_unit">Stena %1$s cm</string>
+    <string name="export_scope_title">Izberite obseg:</string>
+    <string name="export_scope_report">Poročilo</string>
+    <string name="export_scope_drawing">Risba</string>
+    <string name="export_scope_data">Podatki</string>
+    <string name="export_format_title">Izberite format:</string>
+    <string name="export_png">🖼️ Skica PNG (slika)</string>
+    <string name="export_xlsx">📗 Razpredelnica XLSX (Excel)</string>
 </resources>

@@ -167,6 +167,30 @@ object MauerWerkExporter {
         @Suppress("UNUSED_PARAMETER") context: Context? = null): String =
         SvgExport.generiere(eingabe, ergebnis)
 
+    fun generierePng(context: Context, eingabe: BerechnungsEingabe, ergebnis: BerechnungsErgebnis): File {
+        val bytes = PngExport.generiere(eingabe, ergebnis)
+        val datei = ExportDateien.neueDatei(context, "MauerWerk_Skizze.png")
+        try {
+            datei.writeBytes(bytes)
+            return datei
+        } catch (e: Exception) {
+            datei.delete()
+            throw e
+        }
+    }
+
+    fun generiereXlsx(context: Context, eingabe: BerechnungsEingabe, ergebnis: BerechnungsErgebnis): File {
+        val bytes = XlsxExport.generiere(eingabe, ergebnis)
+        val datei = ExportDateien.neueDatei(context, "MauerWerk_Daten.xlsx")
+        try {
+            datei.writeBytes(bytes)
+            return datei
+        } catch (e: Exception) {
+            datei.delete()
+            throw e
+        }
+    }
+
     private fun drawHeaderBlock(
         canvas: Canvas,
         eingabe: BerechnungsEingabe,

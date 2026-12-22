@@ -277,4 +277,11 @@ Bieżąca lista projektów zostanie zastąpiona. Najpierw zostaną zabezpieczone
     <string name="pdf_page_count">Strona %1$d z %2$d</string>
     <string name="asset_missing">Przegląd formatów jest niedostępny. Brak pliku KS-Formate.svg lub nie można go odczytać.</string>
     <string name="wall_with_unit">Ściana %1$s cm</string>
+    <string name="export_scope_title">Wybierz zakres:</string>
+    <string name="export_scope_report">Raport</string>
+    <string name="export_scope_drawing">Rysunek</string>
+    <string name="export_scope_data">Dane</string>
+    <string name="export_format_title">Wybierz format:</string>
+    <string name="export_png">🖼️ Szkic PNG (obraz)</string>
+    <string name="export_xlsx">📗 Tabela XLSX (Excel)</string>
 </resources>

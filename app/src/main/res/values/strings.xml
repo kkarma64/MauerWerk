@@ -290,4 +290,11 @@ Die aktuelle Projektliste wird ersetzt. Vorhandene Dateien werden vorher gesiche
     <string name="pdf_page_count">Seite %1$d von %2$d</string>
     <string name="asset_missing">Die Formatübersicht ist nicht verfügbar. Das Asset KS-Formate.svg fehlt oder kann nicht gelesen werden.</string>
     <string name="wall_with_unit">%1$s cm Wand</string>
+    <string name="export_scope_title">Umfang wählen:</string>
+    <string name="export_scope_report">Bericht</string>
+    <string name="export_scope_drawing">Zeichnung</string>
+    <string name="export_scope_data">Daten</string>
+    <string name="export_format_title">Format wählen:</string>
+    <string name="export_png">🖼️ PNG-Skizze (Bild)</string>
+    <string name="export_xlsx">📗 XLSX-Tabelle (Excel)</string>
 </resources>

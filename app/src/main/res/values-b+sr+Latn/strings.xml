@@ -277,4 +277,11 @@ Trenutni spisak projekata biće zamenjen. Postojeće datoteke se prvo čuvaju. N
     <string name="pdf_page_count">Strana %1$d od %2$d</string>
     <string name="asset_missing">Pregled formata nije dostupan. Datoteka KS-Formate.svg nedostaje ili nije čitljiva.</string>
     <string name="wall_with_unit">Zid %1$s cm</string>
+    <string name="export_scope_title">Izaberite obim:</string>
+    <string name="export_scope_report">Izveštaj</string>
+    <string name="export_scope_drawing">Crtež</string>
+    <string name="export_scope_data">Podaci</string>
+    <string name="export_format_title">Izaberite format:</string>
+    <string name="export_png">🖼️ PNG skica (slika)</string>
+    <string name="export_xlsx">📗 XLSX tabela (Excel)</string>
 </resources>

@@ -277,4 +277,11 @@
     <string name="pdf_page_count">Страница %1$d од %2$d</string>
     <string name="asset_missing">Прегледот на форматите не е достапен. KS-Formate.svg недостига или не може да се прочита.</string>
     <string name="wall_with_unit">Ѕид %1$s cm</string>
+    <string name="export_scope_title">Изберете опсег:</string>
+    <string name="export_scope_report">Извештај</string>
+    <string name="export_scope_drawing">Цртеж</string>
+    <string name="export_scope_data">Податоци</string>
+    <string name="export_format_title">Изберете формат:</string>
+    <string name="export_png">🖼️ PNG скица (слика)</string>
+    <string name="export_xlsx">📗 XLSX табела (Excel)</string>
 </resources>

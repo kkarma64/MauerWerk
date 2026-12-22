@@ -277,4 +277,11 @@ Lista actuală de proiecte va fi înlocuită. Fișierele existente sunt salvate 
     <string name="pdf_page_count">Pagina %1$d din %2$d</string>
     <string name="asset_missing">Prezentarea formatelor nu este disponibilă. KS-Formate.svg lipsește sau nu poate fi citit.</string>
     <string name="wall_with_unit">Zid de %1$s cm</string>
+    <string name="export_scope_title">Selectați domeniul:</string>
+    <string name="export_scope_report">Raport</string>
+    <string name="export_scope_drawing">Desen</string>
+    <string name="export_scope_data">Date</string>
+    <string name="export_format_title">Selectați formatul:</string>
+    <string name="export_png">🖼️ Schiță PNG (imagine)</string>
+    <string name="export_xlsx">📗 Tabel XLSX (Excel)</string>
 </resources>

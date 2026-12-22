@@ -289,4 +289,11 @@
     <string name="pdf_page_count">Сторінка %1$d з %2$d</string>
     <string name="asset_missing">Огляд форматів недоступний. Файл KS-Formate.svg відсутній або не читається.</string>
     <string name="wall_with_unit">Стіна %1$s см</string>
+    <string name="export_scope_title">Виберіть склад:</string>
+    <string name="export_scope_report">Звіт</string>
+    <string name="export_scope_drawing">Креслення</string>
+    <string name="export_scope_data">Дані</string>
+    <string name="export_format_title">Виберіть формат:</string>
+    <string name="export_png">🖼️ Ескіз PNG (зображення)</string>
+    <string name="export_xlsx">📗 Таблиця XLSX (Excel)</string>
 </resources>
