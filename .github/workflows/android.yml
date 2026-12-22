@@ -19,7 +19,25 @@ jobs:
         run: python3 tools/check_resources.py
       - name: Install SDK
         run: sdkmanager 'platforms;android-37' 'build-tools;36.0.0'
-      - name: Build, unit tests, lint and unsigned optimized release
+      - name: Prepare release signing (optional, via secrets)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No KEYSTORE_BASE64 secret set - release build will be unsigned."
+            exit 0
+          fi
+          printf %s "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mauerwerk-release.p12"
+          {
+            echo "storeFile=$RUNNER_TEMP/mauerwerk-release.p12"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=key_mauerwerk"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > key.properties
+          sed 's/=.*/=***/' key.properties
+      - name: Build, unit tests, lint and optimized release
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lint :app:assembleRelease
