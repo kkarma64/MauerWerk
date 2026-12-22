@@ -305,28 +305,28 @@ fun speichereDateienLokalLegacy(
     }
 }
 
-// Gruppenloesung (Phase 3): Umfang 0=Bericht, 1=Zeichnung, 2=Daten;
-// Format je Umfang: Bericht nur PDF, Zeichnung SVG/PNG, Daten XLSX/CSV.
-private fun exportDateiErzeugen(context: Context, eingabe: BerechnungsEingabe, ergebnis: BerechnungsErgebnis,
-    umfang: Int, format: Int, projektName: String?): Pair<List<File>, List<String>> {
+// Kombi-Auswahl (Phase 3b): Jede Datei ist unabhaengig waehlbar, z. B.
+// PDF + SVG + XLSX in einem Durchgang. Reihenfolge: Bericht, Zeichnung, Daten.
+private fun exportDateienErzeugen(context: Context, eingabe: BerechnungsEingabe, ergebnis: BerechnungsErgebnis,
+    pdf: Boolean, svg: Boolean, png: Boolean, xlsx: Boolean, csv: Boolean,
+    projektName: String?): Pair<List<File>, List<String>> {
     val files = mutableListOf<File>()
     val failed = mutableListOf<String>()
     fun erzeugen(name: String, action: () -> File) {
         try { files.add(action()) } catch (_: Exception) { failed.add(name) }
     }
-    when (umfang) {
-        0 -> erzeugen("MauerWerk_Report.pdf") { MauerWerkExporter.generierePdf(context, eingabe, ergebnis, projektName = projektName) }
-        1 -> if (format == 0) erzeugen("MauerWerk_Skizze.svg") {
-            val text = MauerWerkExporter.generiereSvgSkizze(eingabe, ergebnis, context)
-            val datei = ExportDateien.neueDatei(context, "MauerWerk_Skizze.svg")
-            try { datei.writeText(text); datei } catch (e: Exception) { datei.delete(); throw e }
-        } else erzeugen("MauerWerk_Skizze.png") { MauerWerkExporter.generierePng(context, eingabe, ergebnis) }
-        else -> if (format == 0) erzeugen("MauerWerk_Daten.xlsx") { MauerWerkExporter.generiereXlsx(context, eingabe, ergebnis) }
-            else erzeugen("MauerWerk_Schichtliste.csv") {
-                val text = MauerWerkExporter.generiereCsv(eingabe, ergebnis)
-                val datei = ExportDateien.neueDatei(context, "MauerWerk_Schichtliste.csv")
-                try { datei.writeText(text, Charsets.UTF_8); datei } catch (e: Exception) { datei.delete(); throw e }
-            }
+    if (pdf) erzeugen("MauerWerk_Report.pdf") { MauerWerkExporter.generierePdf(context, eingabe, ergebnis, projektName = projektName) }
+    if (svg) erzeugen("MauerWerk_Skizze.svg") {
+        val text = MauerWerkExporter.generiereSvgSkizze(eingabe, ergebnis, context)
+        val datei = ExportDateien.neueDatei(context, "MauerWerk_Skizze.svg")
+        try { datei.writeText(text); datei } catch (e: Exception) { datei.delete(); throw e }
+    }
+    if (png) erzeugen("MauerWerk_Skizze.png") { MauerWerkExporter.generierePng(context, eingabe, ergebnis) }
+    if (xlsx) erzeugen("MauerWerk_Daten.xlsx") { MauerWerkExporter.generiereXlsx(context, eingabe, ergebnis) }
+    if (csv) erzeugen("MauerWerk_Schichtliste.csv") {
+        val text = MauerWerkExporter.generiereCsv(eingabe, ergebnis)
+        val datei = ExportDateien.neueDatei(context, "MauerWerk_Schichtliste.csv")
+        try { datei.writeText(text, Charsets.UTF_8); datei } catch (e: Exception) { datei.delete(); throw e }
     }
     return files to failed
 }
@@ -891,9 +891,14 @@ fun ErgebnisScreen(
             text = { CircularProgressIndicator() }, confirmButton = {})
     }
     if (zeigeExportDialog && !exportLaeuft) {
-        // Gruppenloesung (Phase 3): erst Umfang, dann Format.
-        var exportUmfang by rememberSaveable { mutableStateOf(0) }
-        var exportFormat by rememberSaveable { mutableStateOf(0) }
+        // Kombi-Auswahl (Phase 3b): Bericht/Zeichnung/Daten sind nur
+        // Ueberschriften; jede Datei ist einzeln waehlbar (Default: PDF).
+        var exportPdf by rememberSaveable { mutableStateOf(true) }
+        var exportSvg by rememberSaveable { mutableStateOf(false) }
+        var exportPng by rememberSaveable { mutableStateOf(false) }
+        var exportXlsx by rememberSaveable { mutableStateOf(false) }
+        var exportCsv by rememberSaveable { mutableStateOf(false) }
+        val exportAuswahlVorhanden = exportPdf || exportSvg || exportPng || exportXlsx || exportCsv
 
         val toastSavedDirPattern = stringResource(R.string.toast_saved_dir)
         val toastSaveErrorPattern = stringResource(R.string.toast_save_error)
@@ -904,89 +909,58 @@ fun ErgebnisScreen(
             onDismissRequest = { zeigeExportDialog = false },
             title = { Text(stringResource(R.string.export_dialog_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.export_scope_title), style = MaterialTheme.typography.titleSmall)
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(stringResource(R.string.export_dialog_text), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.export_scope_report), style = MaterialTheme.typography.titleSmall)
                     Row(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportUmfang = 0; exportFormat = 0 },
+                            .clickable { exportPdf = !exportPdf },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = exportUmfang == 0, onClick = { exportUmfang = 0; exportFormat = 0 })
+                        Checkbox(checked = exportPdf, onCheckedChange = { v -> exportPdf = v })
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.export_scope_report))
+                        Text(stringResource(R.string.export_pdf))
                     }
+                    Text(stringResource(R.string.export_scope_drawing), style = MaterialTheme.typography.titleSmall)
                     Row(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportUmfang = 1; exportFormat = 0 },
+                            .clickable { exportSvg = !exportSvg },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = exportUmfang == 1, onClick = { exportUmfang = 1; exportFormat = 0 })
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.export_scope_drawing))
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportUmfang = 2; exportFormat = 0 },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(selected = exportUmfang == 2, onClick = { exportUmfang = 2; exportFormat = 0 })
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.export_scope_data))
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.export_format_title), style = MaterialTheme.typography.titleSmall)
-                    when (exportUmfang) {
-                        1 -> {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportFormat = 0 },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(selected = exportFormat == 0, onClick = { exportFormat = 0 })
+                        Checkbox(checked = exportSvg, onCheckedChange = { v -> exportSvg = v })
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.export_svg))
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportFormat = 1 },
+                            .clickable { exportPng = !exportPng },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = exportFormat == 1, onClick = { exportFormat = 1 })
+                        Checkbox(checked = exportPng, onCheckedChange = { v -> exportPng = v })
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.export_png))
                     }
-                        }
-                        2 -> {
+                    Text(stringResource(R.string.export_scope_data), style = MaterialTheme.typography.titleSmall)
                     Row(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportFormat = 0 },
+                            .clickable { exportXlsx = !exportXlsx },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = exportFormat == 0, onClick = { exportFormat = 0 })
+                        Checkbox(checked = exportXlsx, onCheckedChange = { v -> exportXlsx = v })
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.export_xlsx))
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportFormat = 1 },
+                            .clickable { exportCsv = !exportCsv },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = exportFormat == 1, onClick = { exportFormat = 1 })
+                        Checkbox(checked = exportCsv, onCheckedChange = { v -> exportCsv = v })
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.export_csv))
-                    }
-                        }
-                        else -> {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .clickable { exportFormat = 0 },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(selected = true, onClick = { exportFormat = 0 })
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.export_pdf))
-                    }
-                        }
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(stringResource(R.string.export_cache_hint), style = MaterialTheme.typography.bodySmall)
@@ -996,14 +970,17 @@ fun ErgebnisScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(
                         onClick = {
-                            val umfang = exportUmfang
-                            val format = exportFormat
+                            val pdf = exportPdf
+                            val svg = exportSvg
+                            val png = exportPng
+                            val xlsx = exportXlsx
+                            val csv = exportCsv
                             zeigeExportDialog = false
                             exportLaeuft = true
                             exportScope.launch {
                                 try {
                                     val (files, failed) = withContext(Dispatchers.IO) {
-                                        exportDateiErzeugen(context, aktuelleEingabe, ergebnis, umfang, format, reportProjektName)
+                                        exportDateienErzeugen(context, aktuelleEingabe, ergebnis, pdf, svg, png, xlsx, csv, reportProjektName)
                                     }
                                     if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P &&
                                         ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED && files.isNotEmpty()) {
@@ -1020,18 +997,21 @@ fun ErgebnisScreen(
                                 } finally { exportLaeuft = false }
                             }
                         },
-                        enabled = !exportLaeuft
+                        enabled = !exportLaeuft && exportAuswahlVorhanden
                     ) { Text(stringResource(R.string.save_locally)) }
                     Button(
                         onClick = {
-                            val umfang = exportUmfang
-                            val format = exportFormat
+                            val pdf = exportPdf
+                            val svg = exportSvg
+                            val png = exportPng
+                            val xlsx = exportXlsx
+                            val csv = exportCsv
                             zeigeExportDialog = false
                             exportLaeuft = true
                             exportScope.launch {
                                 try {
                                     val (files, failed) = withContext(Dispatchers.IO) {
-                                        exportDateiErzeugen(context, aktuelleEingabe, ergebnis, umfang, format, reportProjektName)
+                                        exportDateienErzeugen(context, aktuelleEingabe, ergebnis, pdf, svg, png, xlsx, csv, reportProjektName)
                                     }
                                     if (failed.isNotEmpty()) {
                                         Toast.makeText(context, errorMsgFmt(failed.joinToString(", ")), Toast.LENGTH_LONG).show()
@@ -1044,7 +1024,7 @@ fun ErgebnisScreen(
                                 } finally { exportLaeuft = false }
                             }
                         },
-                        enabled = !exportLaeuft
+                        enabled = !exportLaeuft && exportAuswahlVorhanden
                     ) { Text(stringResource(R.string.share)) }
                 }
             },

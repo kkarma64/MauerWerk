@@ -33,4 +33,35 @@ class XlsxExportTest {
         assertTrue(blatt.contains("Granit &amp; &lt;Stein&gt; &quot;roh&quot;"))
         assertFalse(blatt.contains("\uFEFF"))
     }
+
+    @Test
+    fun xlsxIstOptischGestaltet() {
+        val csv = "Format;3DF (240 x 175)\nWandst\u00e4rke;24,0 cm\n" +
+            "Zeilentyp;Schicht-Nr.;Schnittstatus;Schichth\u00f6he [cm];Kumulativh\u00f6he [cm];Obere Fuge [cm]\n" +
+            "Schicht;1;voll;1,20;1,2;\nSchicht;2;geschnitten;0,80;2,0;\n"
+        val bytes = XlsxExport.generiereAusCsv(csv)
+
+        val eintraege = mutableMapOf<String, String>()
+        ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
+            var eintrag = zip.nextEntry
+            while (eintrag != null) {
+                eintraege[eintrag.name] = zip.readBytes().toString(Charsets.UTF_8)
+                eintrag = zip.nextEntry
+            }
+        }
+
+        // Styles mit Vorlage-Farben sind enthalten und verdrahtet.
+        val styles = eintraege.getValue("xl/styles.xml")
+        assertTrue(styles.contains("FF8B5C00")) // Primaerocher (Kopfzeile)
+        assertTrue(styles.contains("FFF0E4CF")) // Sand (Schluessel-Beschriftungen)
+        assertTrue(eintraege.getValue("[Content_Types].xml").contains("/xl/styles.xml"))
+        assertTrue(eintraege.getValue("xl/_rels/workbook.xml.rels").contains("styles.xml"))
+
+        val blatt = eintraege.getValue("xl/worksheets/sheet1.xml")
+        assertTrue(blatt.contains("<cols>")) // Spaltenbreiten
+        assertTrue(blatt.contains("s=\"1\"")) // Kopfzeilen-Format
+        assertTrue(blatt.contains("s=\"2\"")) // Beschriftungs-Format
+        assertTrue(blatt.contains("<autoFilter ref=\"A3:F5\"/>"))
+        assertTrue(blatt.contains("orientation=\"landscape\""))
+    }
 }
