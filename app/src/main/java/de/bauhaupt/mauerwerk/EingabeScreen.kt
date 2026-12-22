@@ -6,7 +6,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -65,10 +64,8 @@ fun EingabeScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.eingabe_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onZurueckClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
+                actions = {
+                    ZurueckTextAktion(onClick = onZurueckClick)
                 }
             )
         },
@@ -86,15 +83,6 @@ fun EingabeScreen(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    OutlinedButton(
-                        onClick = onZurueckClick,
-                        modifier = Modifier.weight(1f).height(56.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.back), fontSize = 16.sp)
-                    }
-
                     Button(
                         onClick = {
                             if (hoeheMm != null && obereFugeMm != null && istGueltig) {

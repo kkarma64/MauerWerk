@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
@@ -50,10 +49,8 @@ fun SteinformatScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.steinformat_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onZurueckClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
+                actions = {
+                    ZurueckTextAktion(onClick = onZurueckClick)
                 }
             )
         },
@@ -71,15 +68,6 @@ fun SteinformatScreen(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    OutlinedButton(
-                        onClick = onZurueckClick,
-                        modifier = Modifier.weight(1f).height(56.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.back), fontSize = 16.sp)
-                    }
-
                     Button(
                         onClick = {
                             ausgewaehltesFormat?.takeIf { it in verfuegbareFormate }?.let {

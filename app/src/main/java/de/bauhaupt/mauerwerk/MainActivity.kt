@@ -11,6 +11,9 @@ import androidx.core.view.WindowCompat
 import de.bauhaupt.mauerwerk.ui.theme.MauerWerkTheme
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -180,13 +183,24 @@ fun MauerWerkApp() {
         }
     }
 
+    // Adaptive Shell (Phase 1b-2): ab 600 dp verfuegbarer Breite NavigationRail
+    // statt NavigationBar unten. Auswahl-Logik (checkAndNavigate) bleibt gleich.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val useRail = maxWidth >= 600.dp
+        val railItemColors = NavigationRailItemDefaults.colors(
+            indicatorColor = MaterialTheme.colorScheme.primary,
+            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+            selectedTextColor = MaterialTheme.colorScheme.primary,
+            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     Scaffold(
         // IME-Inset nur hier anwenden, damit der gesamte Screen 4 oberhalb
         // der Tastatur liegt und das Inset nicht doppelt berücksichtigt wird.
         modifier = if (currentRoute == AppRoutes.EINGABE) Modifier.imePadding() else Modifier,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (showBar) {
+            if (showBar && !useRail) {
                 val navItemColors = NavigationBarItemDefaults.colors(
                     indicatorColor = MaterialTheme.colorScheme.primary,
                     selectedIconColor = MaterialTheme.colorScheme.onPrimary,
@@ -247,11 +261,65 @@ fun MauerWerkApp() {
             }
         }
     ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(if (showBar) Modifier.padding(bottom = paddingValues.calculateBottomPadding()) else Modifier)
-        ) {
+        Row(Modifier.fillMaxSize()) {
+            if (useRail && showBar) {
+                NavigationRail(
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                ) {
+                    Spacer(Modifier.height(8.dp))
+                    NavigationRailItem(
+                        icon = { Icon(Icons.Default.Calculate, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_start)) },
+                        selected = AppRoutes.matchesRoute(AppRoutes.START, currentRoute) || AppRoutes.isCalculationFlow(currentRoute) || currentRoute == AppRoutes.ERGEBNIS,
+                        onClick = {
+                            if (!AppRoutes.matchesRoute(AppRoutes.START, currentRoute)) {
+                                checkAndNavigate(AppRoutes.START)
+                            }
+                        },
+                        colors = railItemColors
+                    )
+                    NavigationRailItem(
+                        icon = { Icon(Icons.AutoMirrored.Filled.List, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_projekte)) },
+                        selected = AppRoutes.matchesRoute(AppRoutes.PROJEKTE, currentRoute) || currentRoute == AppRoutes.ERGEBNIS_SNAPSHOT,
+                        onClick = {
+                            if (!AppRoutes.matchesRoute(AppRoutes.PROJEKTE, currentRoute)) {
+                                checkAndNavigate(AppRoutes.PROJEKTE)
+                            }
+                        },
+                        colors = railItemColors
+                    )
+                    NavigationRailItem(
+                        icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_einstellungen)) },
+                        selected = AppRoutes.matchesRoute(AppRoutes.EINSTELLUNGEN, currentRoute),
+                        onClick = {
+                            if (!AppRoutes.matchesRoute(AppRoutes.EINSTELLUNGEN, currentRoute)) {
+                                checkAndNavigate(AppRoutes.EINSTELLUNGEN)
+                            }
+                        },
+                        colors = railItemColors
+                    )
+                    NavigationRailItem(
+                        icon = { Icon(Icons.Default.Info, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_hilfe)) },
+                        selected = AppRoutes.matchesRoute(AppRoutes.HILFE, currentRoute),
+                        onClick = {
+                            if (!AppRoutes.matchesRoute(AppRoutes.HILFE, currentRoute)) {
+                                checkAndNavigate(AppRoutes.HILFE)
+                            }
+                        },
+                        colors = railItemColors
+                    )
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .then(if (showBar && !useRail) Modifier.padding(bottom = paddingValues.calculateBottomPadding()) else Modifier)
+            ) {
             NavHost(navController = navController, startDestination = AppRoutes.START) {
                 composable(AppRoutes.START) {
                     StartScreen(
@@ -437,7 +505,9 @@ fun MauerWerkApp() {
                     )
                 }
             }
+            }
         }
+    }
     }
 
     if (showDiscardDialog) {
