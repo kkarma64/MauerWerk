@@ -108,7 +108,7 @@ class MainActivity : AppCompatActivity() {
         WindowCompat.enableEdgeToEdge(window)
         UpdateChecker.checkForUpdate(this)
         setContent {
-            MauerWerkTheme(dynamicColor = false) {
+            MauerWerkTheme {
                 val darkTheme = isSystemInDarkTheme()
                 SideEffect {
                     WindowCompat.getInsetsController(window, window.decorView).apply {
