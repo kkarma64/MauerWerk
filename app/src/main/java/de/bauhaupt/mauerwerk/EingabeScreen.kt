@@ -14,9 +14,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
+
+/** Zweispaltig ab 680 dp (Phase 1b-2b); Grenze per Test gesichert (Phase 4). */
+internal fun istZweispaltig(breite: Dp): Boolean = breite >= 680.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -124,7 +128,7 @@ fun EingabeScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            if (maxWidth < 680.dp) {
+            if (!istZweispaltig(maxWidth)) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()

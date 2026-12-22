@@ -10,3 +10,12 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# Phase 4 (B08): Die Projekt-JSON persistiert Enum-Konstantennamen
+# (SteinFormat, Hoehenart, Mauerwerksart, SchnittPosition via .name/valueOf).
+# Ohne diese Regeln wuerde R8 die Namen im Release-Build umbenennen und
+# alte Projektdateien liessen sich nicht mehr oeffnen.
+-keepclassmembers enum de.bauhaupt.mauerwerk.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+    <fields>;
+}

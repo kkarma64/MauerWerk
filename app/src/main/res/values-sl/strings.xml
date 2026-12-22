@@ -13,16 +13,13 @@
     <string name="share">Deli</string>
     <string name="save_locally">Shrani lokalno</string>
     <string name="export_label">Izvoz</string>
-    <string name="export_and_save">Izvozi in shrani</string>
     <string name="attention">Pozor</string>
-    <string name="note">Opomba</string>
 
     <string name="nav_start">Kalkulator</string>
     <string name="nav_projekte">Projekti</string>
     <string name="nav_einstellungen">Nastavitve</string>
     <string name="nav_hilfe">Pomoč</string>
 
-    <string name="start_title">MauerWerk Začetek</string>
     <string name="start_button">Zaženi nov izračun</string>
 
     <string name="wandstaerke_title">Debelina zidu (1/4)</string>
@@ -96,7 +93,6 @@
     <string name="cut_bottom">Rez spodaj</string>
     <string name="no_cut_needed_text">Vsi sloji se lahko zazidajo v polni višini.</string>
     <string name="share_report">Deli poročilo o gradbišču</string>
-    <string name="layer_list_format_info">Format: %1$s (Rez: %2$s)</string>
     <string name="table_nr">Št.</string>
     <string name="table_stone">Opeka</string>
     <string name="table_layer_height">Viš. sloja</string>
@@ -115,18 +111,15 @@
     <string name="toast_saved_downloads">Uspešno shranjeno v Prenose!</string>
     <string name="toast_saved_dir">Shranjeno v: %s</string>
     <string name="toast_save_error">Napaka pri shranjevanju: %s</string>
-    <string name="toast_share_title">MauerWerk izvoz</string>
     <string name="toast_share_multiple">Deli izvoze MauerWerk</string>
 
     <string name="projekte_title">Shranjeni projekti</string>
     <string name="projekte_empty">Ni še shranjenih projektov.\nZa shranjevanje izvedite izračun.</string>
-    <string name="projekt_meta">Shranjeno: %1$s | Debelina zidu: %2$s cm | Format: %3$s</string>
     <string name="delete_projekt_title">Izbrisati projekt?</string>
     <string name="delete_projekt_msg">Ali res želite nepovratno izbrisati projekt „%s“?</string>
 
     <string name="einstellungen_title">Nastavitve</string>
     <string name="fugenregeln_title">Pravila za fuge</string>
-    <string name="fugenregeln_text">Toleranca vidne zidave: ±1,5 mm\nToleranca nosilne zidave: ±4,0 mm\nMinimalni rez: 30 mm (3 cm)</string>
     <string name="language_title">Jezik</string>
     <string name="export_folder_title">Mapa izvoza</string>
     <string name="export_folder_path">Pot: %s</string>
@@ -168,7 +161,6 @@
     <string name="pdf_preview_title">Predogled PDF</string>
     <string name="open_external_reader">Odpri z zunanjim bralnikom</string>
     <string name="toast_no_pdf_reader">Ni najdenega bralnika PDF (npr. Acrobat Reader)</string>
-    <string name="pdf_preview_page_1">Predogled PDF Stran 1</string>
     <string name="pdf_preview_error">Predogleda ni bilo mogoče naložiti.</string>
     <string name="svg_info_content_desc">Prikaži grafiko formata opeke</string>
     <string name="svg_dialog_title">Pregled formatov opek</string>
@@ -176,7 +168,6 @@
     <string name="rename_projekt_title">Preimenuj projekt</string>
     <string name="rename_projekt_msg">Vnesite novo ime projekta:</string>
     <string name="rename">Preimenuj</string>
-    <string name="settings_tolerances_title">Tolerance fug in minimalni rez</string>
     <string name="sichtmauerwerk_toleranz_label">Toleranca vidne zidave (mm)</string>
     <string name="hintermauerwerk_toleranz_label">Toleranca nosilne zidave (mm)</string>
     <string name="mindest_schnitt_label">Minimalni rez (mm)</string>
@@ -184,20 +175,11 @@
     <string name="warning_tolerance_exceeded_msg">Izbrana toleranca presega standardno vrednost. Ali želite nadaljevati?</string>
     <string name="warning_min_cut_low_title">Minimalni rez pod 3 cm</string>
     <string name="warning_min_cut_low_msg">Izbrani minimalni rez je pod priporočenim standardom 3 cm (30 mm). Ali želite nadaljevati?</string>
-    <string name="hint_custom_tolerance">Opomba: Aktivna toleranca po meri (%s mm)</string>
     <string name="hint_custom_cut">Mera izbrana ročno</string>
-    <string name="toast_saved_documents">Uspešno shranjeno v Documents/MauerWerk!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Uporabi</string>
     <string name="error_invalid_number">Vnesite veljavno število.</string>
     <string name="error_min_cut_range">Minimalni rez mora biti med 10 mm in 70 mm.</string>
-    <string name="sichtmauerwerk_standard">Standard: ±1,5 mm</string>
-    <string name="hintermauerwerk_standard">Standard: ±4,0 mm</string>
-    <string name="current_tolerance">Trenutno: ±%s mm</string>
-    <string name="hint_custom_tolerance_intro">Naslednje tolerance so bile prilagojene:</string>
-    <string name="hint_sicht_custom">• Zunanji zid: ±%s mm</string>
-    <string name="hint_hinter_custom">• Notranji zid: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Aktivno za trenutni izračun: %s)</string>
     <string name="more_options">Več možnosti</string>
     <string name="save_projekt_btn">Shrani projekt</string>
     <string name="save_projekt_title">Shrani projekt</string>
@@ -247,7 +229,6 @@
     <string name="project_snapshot_unavailable">Projekt ali shranjeni rezultat ni na voljo.</string>
     <string name="project_snapshot_missing">Shranjeni rezultat manjka ali je neveljaven. Vnos lahko uredite.</string>
     <string name="recovery_action">Obnovi varnostno kopijo</string>
-    <string name="recovery_confirm">Obnovim najnovejšo berljivo kopijo? Obstoječe datoteke bodo najprej varnostno kopirane.</string>
     <string name="recovery_failed">Berljive kopije ni ali obnovitev ni uspela.</string>
     <string name="recovery_success">Varnostna kopija je obnovljena.</string>
     <string name="export_progress">Priprava izvoza …</string>
@@ -260,7 +241,6 @@
     <string name="sketch_measure">Mera: %1$s</string>
     <string name="value_instead">(%1$s namesto %2$s)</string>
     <string name="sketch_layer">Sloj %1$s</string>
-    <string name="export_folder_default">Privzeto (predpomnilnik aplikacije)</string>
     <string name="formula_rounding_detail">Vsota prikazanih zaokroženih vrednosti: %1$s cm. Kontrolna vsota notranjih vrednosti: %2$s mm. Razlike zaradi zaokroževanja se lahko seštevajo.</string>
     <string name="export_cache_hint">Datoteke v skupni rabi so v začasnem predpomnilniku in Android jih lahko izbriše. Za trajno kopijo shranite lokalno.</string>
     <string name="recovery_manage">Upravljanje kopij</string>
@@ -277,11 +257,9 @@ Trenutni seznam projektov bo zamenjan. Obstoječe datoteke se prej shranijo. Nad
     <string name="pdf_page_count">Stran %1$d od %2$d</string>
     <string name="asset_missing">Pregled formatov ni na voljo. Datoteka KS-Formate.svg manjka ali ni berljiva.</string>
     <string name="wall_with_unit">Stena %1$s cm</string>
-    <string name="export_scope_title">Izberite obseg:</string>
     <string name="export_scope_report">Poročilo</string>
     <string name="export_scope_drawing">Risba</string>
     <string name="export_scope_data">Podatki</string>
-    <string name="export_format_title">Izberite format:</string>
     <string name="export_png">🖼️ Skica PNG (slika)</string>
     <string name="export_xlsx">📗 Razpredelnica XLSX (Excel)</string>
 </resources>

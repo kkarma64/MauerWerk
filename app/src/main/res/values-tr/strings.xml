@@ -13,16 +13,13 @@
     <string name="share">Paylaş</string>
     <string name="save_locally">Yerel olarak kaydet</string>
     <string name="export_label">Dışa Aktar</string>
-    <string name="export_and_save">Dışa Aktar ve Kaydet</string>
     <string name="attention">Dikkat</string>
-    <string name="note">Not</string>
 
     <string name="nav_start">Hesap Makinesi</string>
     <string name="nav_projekte">Projeler</string>
     <string name="nav_einstellungen">Ayarlar</string>
     <string name="nav_hilfe">Yardım</string>
 
-    <string name="start_title">MauerWerk Başlangıç</string>
     <string name="start_button">Yeni hesaplama başlat</string>
 
     <string name="wandstaerke_title">Duvar kalınlığı (1/4)</string>
@@ -115,7 +112,6 @@
     <string name="toast_saved_downloads">İndirilenler klasörüne başarıyla kaydedildi!</string>
     <string name="toast_saved_dir">Kaydedilen yer: %s</string>
     <string name="toast_save_error">Kaydetme hatası: %s</string>
-    <string name="toast_share_title">MauerWerk Dışa Aktarım</string>
     <string name="toast_share_multiple">MauerWerk dışa aktarımlarını paylaş</string>
 
     <string name="projekte_title">Kaydedilen projeler</string>
@@ -125,7 +121,6 @@
 
     <string name="einstellungen_title">Ayarlar</string>
     <string name="fugenregeln_title">Derz kuralları</string>
-    <string name="fugenregeln_text">Yüzey tuğlası toleransı: ±1,5 mm\nİç duvar toleransı: ±4,0 mm\nMinimum kesim: 30 mm (3 cm)</string>
     <string name="language_title">Dil</string>
     <string name="export_folder_title">Dışa aktarım klasörü</string>
     <string name="export_folder_path">Yol: %s</string>
@@ -164,7 +159,6 @@
     <string name="pdf_preview_title">PDF Önizleme</string>
     <string name="open_external_reader">Harici okuyucu ile aç</string>
     <string name="toast_no_pdf_reader">PDF okuyucu bulunamadı</string>
-    <string name="pdf_preview_page_1">PDF Önizleme Sayfa 1</string>
     <string name="pdf_preview_error">Önizleme yüklenemedi.</string>
     <string name="svg_info_content_desc">Tuğla formatı grafiğini göster</string>
     <string name="svg_dialog_title">Tuğla Formatı Genel Bakış</string>
@@ -172,7 +166,6 @@
     <string name="rename_projekt_title">Projeyi yeniden adlandır</string>
     <string name="rename_projekt_msg">Proje için yeni ad girin:</string>
     <string name="rename">Yeniden adlandır</string>
-    <string name="settings_tolerances_title">Derz toleransları ve minimum kesim</string>
     <string name="sichtmauerwerk_toleranz_label">Yüzey tuğlası toleransı (mm)</string>
     <string name="hintermauerwerk_toleranz_label">İç duvar toleransı (mm)</string>
     <string name="mindest_schnitt_label">Minimum kesim (mm)</string>
@@ -180,20 +173,11 @@
     <string name="warning_tolerance_exceeded_msg">Seçilen tolerans standart değeri aşıyor. Devam etmek istiyor musunuz?</string>
     <string name="warning_min_cut_low_title">Minimum kesim 3 cm altında</string>
     <string name="warning_min_cut_low_msg">Seçilen minimum kesim, önerilen 3 cm (30 mm) standardının altındadır. Devam etmek istiyor musunuz?</string>
-    <string name="hint_custom_tolerance">Not: Özel tolerans aktif (%s mm)</string>
     <string name="hint_custom_cut">Özel ölçü</string>
-    <string name="toast_saved_documents">Documents/MauerWerk içine başarıyla kaydedildi!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Uygula</string>
     <string name="error_invalid_number">Geçerli bir sayı girin.</string>
     <string name="error_min_cut_range">Minimum kesim 10 mm ile 70 mm arasında olmalıdır.</string>
-    <string name="sichtmauerwerk_standard">Standart: ±1,5 mm</string>
-    <string name="hintermauerwerk_standard">Standart: ±4,0 mm</string>
-    <string name="current_tolerance">Güncel: ±%s mm</string>
-    <string name="hint_custom_tolerance_intro">Aşağıdaki toleranslar ayarlandı:</string>
-    <string name="hint_sicht_custom">• Yüzey tuğlası: ±%s mm</string>
-    <string name="hint_hinter_custom">• Arka duvar: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Mevcut hesaplama için aktif: %s)</string>
     <string name="more_options">Daha fazla seçenek</string>
     <string name="save_projekt_btn">Projeyi kaydet</string>
     <string name="save_projekt_title">Projeyi kaydet</string>
@@ -243,7 +227,6 @@
     <string name="project_snapshot_unavailable">Proje veya kayıtlı sonuç kullanılamıyor.</string>
     <string name="project_snapshot_missing">Kayıtlı sonuç eksik veya geçersiz. Giriş düzenlenebilir.</string>
     <string name="recovery_action">Yedeği geri yükle</string>
-    <string name="recovery_confirm">En son okunabilir yedek geri yüklensin mi? Mevcut dosyalar önce kopyalanır.</string>
     <string name="recovery_failed">Okunabilir yedek bulunamadı veya geri yükleme başarısız oldu.</string>
     <string name="recovery_success">Yedek geri yüklendi.</string>
     <string name="export_progress">Dışa aktarma hazırlanıyor …</string>
@@ -256,10 +239,7 @@
     <string name="sketch_measure">Ölçü: %1$s</string>
     <string name="value_instead">(%2$s yerine %1$s)</string>
     <string name="sketch_layer">Katman %1$s</string>
-    <string name="export_folder_default">Varsayılan (uygulama önbelleği)</string>
-    <string name="layer_list_format_info">Biçim: %1$s (kesim: %2$s)</string>
     <string name="joint_adjustment_note_text">Hedef ölçüye %4$s ulaşmak için derz, standarda göre %1$s mm ayarlandı (%3$s yerine %2$s).</string>
-    <string name="projekt_meta">Kaydedildi: %1$s | Duvar kalınlığı: %2$s cm | Biçim: %3$s</string>
     <string name="layer_type_label">Tür: %1$s · Katman yüksekliği: %2$s</string>
     <string name="formula_rounding_detail">Gösterilen yuvarlanmış değerlerin toplamı: %1$s cm. İç değerlerin kontrol toplamı: %2$s mm. Yuvarlama farkları birikebilir.</string>
     <string name="export_cache_hint">Paylaşılan dosyalar geçici önbellekte tutulur ve Android tarafından silinebilir. Kalıcı bir kopya için yerel olarak kaydedin.</string>
@@ -277,11 +257,9 @@ Mevcut proje listesi değiştirilecek. Mevcut dosyalar önce yedeklenir. Devam e
     <string name="pdf_page_count">Sayfa %1$d / %2$d</string>
     <string name="asset_missing">Biçim özeti kullanılamıyor. KS-Formate.svg eksik veya okunamıyor.</string>
     <string name="wall_with_unit">%1$s cm duvar</string>
-    <string name="export_scope_title">Kapsamı seçin:</string>
     <string name="export_scope_report">Rapor</string>
     <string name="export_scope_drawing">Çizim</string>
     <string name="export_scope_data">Veriler</string>
-    <string name="export_format_title">Formatı seçin:</string>
     <string name="export_png">🖼️ PNG taslağı (resim)</string>
     <string name="export_xlsx">📗 XLSX tablosu (Excel)</string>
 </resources>

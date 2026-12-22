@@ -65,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -142,6 +143,10 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
+/** Adaptiv (Phase 1b-2): ab 600 dp Breite Navigations-Rail statt
+ * Navigationsleiste unten. Grenze per Unit-Test gesichert (Phase 4). */
+internal fun sollNavigationRail(breite: Dp): Boolean = breite >= 600.dp
+
 @Composable
 fun MauerWerkApp() {
     val navController = rememberNavController()
@@ -186,7 +191,7 @@ fun MauerWerkApp() {
     // Adaptive Shell (Phase 1b-2): ab 600 dp verfuegbarer Breite NavigationRail
     // statt NavigationBar unten. Auswahl-Logik (checkAndNavigate) bleibt gleich.
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val useRail = maxWidth >= 600.dp
+        val useRail = sollNavigationRail(maxWidth)
         val railItemColors = NavigationRailItemDefaults.colors(
             indicatorColor = MaterialTheme.colorScheme.primary,
             selectedIconColor = MaterialTheme.colorScheme.onPrimary,

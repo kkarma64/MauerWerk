@@ -13,9 +13,7 @@
     <string name="share">Teilen</string>
     <string name="save_locally">Lokal speichern</string>
     <string name="export_label">Exportieren</string>
-    <string name="export_and_save">Exportieren &amp; Speichern</string>
     <string name="attention">Achtung</string>
-    <string name="note">Hinweis</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_start">Rechner</string>
@@ -24,7 +22,6 @@
     <string name="nav_hilfe">Hilfe</string>
 
     <!-- Start Screen -->
-    <string name="start_title">MauerWerk Start</string>
     <string name="start_button">Neue Berechnung starten</string>
 
     <!-- WandstaerkeScreen -->
@@ -122,7 +119,6 @@
     <string name="toast_saved_downloads">Erfolgreich in Downloads gespeichert!</string>
     <string name="toast_saved_dir">Gespeichert in: %s</string>
     <string name="toast_save_error">Fehler beim Speichern: %s</string>
-    <string name="toast_share_title">MauerWerk Export</string>
     <string name="toast_share_multiple">MauerWerk Exporte teilen</string>
 
     <!-- ProjekteScreen -->
@@ -134,7 +130,6 @@
     <!-- EinstellungenScreen -->
     <string name="einstellungen_title">Einstellungen</string>
     <string name="fugenregeln_title">Fugenregeln</string>
-    <string name="fugenregeln_text">Sichtmauerwerk Toleranz: ±1,5 mm\nHintermauerwerk Toleranz: ±4,0 mm\nMindestschnitt: 30 mm (3 cm)</string>
     <string name="language_title">Sprache</string>
     <string name="export_folder_title">Exportordner</string>
     <string name="export_folder_path">Pfad: %s</string>
@@ -175,9 +170,7 @@
     <string name="pdf_preview_title">PDF-Vorschau</string>
     <string name="open_external_reader">Mit externem Reader öffnen</string>
     <string name="toast_no_pdf_reader">Kein PDF-Reader (z.B. Acrobat Reader) gefunden</string>
-    <string name="pdf_preview_page_1">PDF Vorschau Seite 1</string>
     <string name="pdf_preview_error">Vorschau konnte nicht geladen werden.</string>
-    <string name="export_folder_default">Standard (App-Cache)</string>
     <string name="svg_info_content_desc">Steinformat-Grafik anzeigen</string>
     <string name="svg_dialog_title">Steinformat-Übersicht</string>
 
@@ -185,7 +178,6 @@
     <string name="rename_projekt_title">Projekt umbenennen</string>
     <string name="rename_projekt_msg">Neuen Namen für das Projekt eingeben:</string>
     <string name="rename">Umbenennen</string>
-    <string name="settings_tolerances_title">Fugen-Toleranzen &amp; Mindestschnitt</string>
     <string name="sichtmauerwerk_toleranz_label">Sichtmauerwerk Toleranz (mm)</string>
     <string name="hintermauerwerk_toleranz_label">Hintermauerwerk Toleranz (mm)</string>
     <string name="mindest_schnitt_label">Mindestschnitt (mm)</string>
@@ -193,24 +185,13 @@
     <string name="warning_tolerance_exceeded_msg">Die gewählte Toleranz überschreitet den Standardwert. Möchtest du fortfahren?</string>
     <string name="warning_min_cut_low_title">Mindestschnitt unter 3 cm</string>
     <string name="warning_min_cut_low_msg">Der gewählte Mindestschnitt liegt unter dem empfohlenen Standard von 3 cm (30 mm). Möchtest du fortfahren?</string>
-    <string name="hint_custom_tolerance">Hinweis: Abweichende Toleranz aktiv (%s mm)</string>
     <string name="hint_custom_cut">Maß selbst gewählt</string>
-    <string name="toast_saved_documents">Erfolgreich in Documents/MauerWerk gespeichert!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Übernehmen</string>
     <string name="error_invalid_number">Bitte gib eine gültige Zahl ein.</string>
     <string name="error_min_cut_range">Der Mindestschnitt muss zwischen 10 mm (1 cm) und 70 mm (7 cm) liegen.</string>
-    <string name="sichtmauerwerk_standard">Standard: ±1,5 mm</string>
-    <string name="hintermauerwerk_standard">Standard: ±4,0 mm</string>
-    <string name="current_tolerance">Aktuell: ±%s mm</string>
-    <string name="hint_custom_tolerance_intro">Folgende Toleranzen wurden angepasst:</string>
-    <string name="hint_sicht_custom">• Sichtmauerwerk: ±%s mm</string>
-    <string name="hint_hinter_custom">• Hintermauerwerk: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Aktiv für aktuelle Berechnung: %s)</string>
 
-    <string name="layer_list_format_info">Format: %1$s (Schnitt: %2$s)</string>
     <string name="joint_adjustment_note_text">Die Berechnung hat eine leichte Anpassung der Fuge um %1$s mm gegenüber der Standardfuge gewählt (%2$s statt %3$s), um das Zielmaß %4$s genau zu erreichen.</string>
-    <string name="projekt_meta">Gespeichert: %1$s | Wandstärke: %2$s cm | Format: %3$s</string>
     <string name="layer_type_label">Typ: %1$s · Schichthöhe: %2$s</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="save_projekt_btn">Projekt speichern</string>
@@ -261,7 +242,6 @@
     <string name="project_snapshot_unavailable">Dieses Projekt oder sein historisches Ergebnis ist nicht verfügbar.</string>
     <string name="project_snapshot_missing">Historisches Ergebnis fehlt oder ist ungültig. Die Eingabe kann bearbeitet werden.</string>
     <string name="recovery_action">Sicherung wiederherstellen</string>
-    <string name="recovery_confirm">Die neueste lesbare Sicherung wird wiederhergestellt. Vorhandene Dateien werden vorher als Kopie gesichert. Fortfahren?</string>
     <string name="recovery_failed">Keine lesbare Sicherung gefunden oder Wiederherstellung fehlgeschlagen.</string>
     <string name="recovery_success">Sicherung wurde wiederhergestellt.</string>
     <string name="export_progress">Export wird erstellt …</string>
@@ -290,11 +270,9 @@ Die aktuelle Projektliste wird ersetzt. Vorhandene Dateien werden vorher gesiche
     <string name="pdf_page_count">Seite %1$d von %2$d</string>
     <string name="asset_missing">Die Formatübersicht ist nicht verfügbar. Das Asset KS-Formate.svg fehlt oder kann nicht gelesen werden.</string>
     <string name="wall_with_unit">%1$s cm Wand</string>
-    <string name="export_scope_title">Umfang wählen:</string>
     <string name="export_scope_report">Bericht</string>
     <string name="export_scope_drawing">Zeichnung</string>
     <string name="export_scope_data">Daten</string>
-    <string name="export_format_title">Format wählen:</string>
     <string name="export_png">🖼️ PNG-Skizze (Bild)</string>
     <string name="export_xlsx">📗 XLSX-Tabelle (Excel)</string>
 </resources>

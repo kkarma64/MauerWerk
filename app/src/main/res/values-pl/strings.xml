@@ -13,16 +13,13 @@
     <string name="share">Udostępnij</string>
     <string name="save_locally">Zapisz lokalnie</string>
     <string name="export_label">Eksport</string>
-    <string name="export_and_save">Eksportuj i zapisz</string>
     <string name="attention">Uwaga</string>
-    <string name="note">Wskazówka</string>
 
     <string name="nav_start">Kalkulator</string>
     <string name="nav_projekte">Projekty</string>
     <string name="nav_einstellungen">Ustawienia</string>
     <string name="nav_hilfe">Pomoc</string>
 
-    <string name="start_title">MauerWerk Start</string>
     <string name="start_button">Rozpocznij nowe obliczenie</string>
 
     <string name="wandstaerke_title">Grubość ściany (1/4)</string>
@@ -115,7 +112,6 @@
     <string name="toast_saved_downloads">Pomyślnie zapisano w Documents/MauerWerk!</string>
     <string name="toast_saved_dir">Zapisano w: %s</string>
     <string name="toast_save_error">Błąd podczas zapisu: %s</string>
-    <string name="toast_share_title">Eksport MauerWerk</string>
     <string name="toast_share_multiple">Udostępnij eksporty MauerWerk</string>
 
     <string name="projekte_title">Zapisane projekty</string>
@@ -125,7 +121,6 @@
 
     <string name="einstellungen_title">Ustawienia</string>
     <string name="fugenregeln_title">Zasady fugowania</string>
-    <string name="fugenregeln_text">Tolerancja muru licowego: ±1,5 mm\nTolerancja muru wewnętrznego: ±4,0 mm\nMinimalne cięcie: 30 mm (3 cm)</string>
     <string name="language_title">Język</string>
     <string name="export_folder_title">Folder eksportu</string>
     <string name="export_folder_path">Ścieżka: %s</string>
@@ -164,7 +159,6 @@
     <string name="pdf_preview_title">Podgląd PDF</string>
     <string name="open_external_reader">Otwórz w zewnętrznym czytniku</string>
     <string name="toast_no_pdf_reader">Nie znaleziono czytnika PDF (np. Acrobat Reader)</string>
-    <string name="pdf_preview_page_1">Podgląd PDF Strona 1</string>
     <string name="pdf_preview_error">Nie można załadować podglądu.</string>
     <string name="svg_info_content_desc">Pokaż grafikę formatu cegły</string>
     <string name="svg_dialog_title">Przegląd formatów cegieł</string>
@@ -172,7 +166,6 @@
     <string name="rename_projekt_title">Zmień nazwę projektu</string>
     <string name="rename_projekt_msg">Wprowadź nową nazwę projektu:</string>
     <string name="rename">Zmień nazwę</string>
-    <string name="settings_tolerances_title">Tolerancje fug i minimalne cięcie</string>
     <string name="sichtmauerwerk_toleranz_label">Tolerancja muru licowego (mm)</string>
     <string name="hintermauerwerk_toleranz_label">Tolerancja muru wewnętrznego (mm)</string>
     <string name="mindest_schnitt_label">Minimalne cięcie (mm)</string>
@@ -180,20 +173,11 @@
     <string name="warning_tolerance_exceeded_msg">Wybrana tolerancja przekracza wartość standardową. Czy chcesz kontynuować?</string>
     <string name="warning_min_cut_low_title">Minimalne cięcie poniżej 3 cm</string>
     <string name="warning_min_cut_low_msg">Wybrane minimalne cięcie jest poniżej zalecanego standardu 3 cm (30 mm). Czy chcesz kontynuować?</string>
-    <string name="hint_custom_tolerance">Uwaga: Niestandardowa tolerancja aktywna (%s mm)</string>
     <string name="hint_custom_cut">Wymiar wybrany ręcznie</string>
-    <string name="toast_saved_documents">Pomyślnie zapisano w Documents/MauerWerk!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Zastosuj</string>
     <string name="error_invalid_number">Wprowadź poprawną liczbę.</string>
     <string name="error_min_cut_range">Minimalne cięcie musi wynosić od 10 mm do 70 mm.</string>
-    <string name="sichtmauerwerk_standard">Standard: ±1,5 mm</string>
-    <string name="hintermauerwerk_standard">Standard: ±4,0 mm</string>
-    <string name="current_tolerance">Aktualnie: ±%s mm</string>
-    <string name="hint_custom_tolerance_intro">Dostosowano następujące tolerancje:</string>
-    <string name="hint_sicht_custom">• Mur licowy: ±%s mm</string>
-    <string name="hint_hinter_custom">• Mur wewnętrzny: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Aktywne dla bieżących obliczeń: %s)</string>
     <string name="more_options">Więcej opcji</string>
     <string name="save_projekt_btn">Zapisz projekt</string>
     <string name="save_projekt_title">Zapisz projekt</string>
@@ -243,7 +227,6 @@
     <string name="project_snapshot_unavailable">Projekt lub zapisany wynik jest niedostępny.</string>
     <string name="project_snapshot_missing">Zapisany wynik nie istnieje lub jest nieprawidłowy. Dane można edytować.</string>
     <string name="recovery_action">Przywróć kopię</string>
-    <string name="recovery_confirm">Przywrócić najnowszą czytelną kopię? Istniejące pliki zostaną najpierw zabezpieczone.</string>
     <string name="recovery_failed">Nie znaleziono czytelnej kopii lub przywracanie się nie powiodło.</string>
     <string name="recovery_success">Przywrócono kopię zapasową.</string>
     <string name="export_progress">Przygotowywanie eksportu …</string>
@@ -256,10 +239,7 @@
     <string name="sketch_measure">Wymiar: %1$s</string>
     <string name="value_instead">(%1$s zamiast %2$s)</string>
     <string name="sketch_layer">Warstwa %1$s</string>
-    <string name="export_folder_default">Domyślnie (pamięć podręczna aplikacji)</string>
-    <string name="layer_list_format_info">Format: %1$s (cięcie: %2$s)</string>
     <string name="joint_adjustment_note_text">Obliczenie dostosowało spoinę o %1$s mm względem standardu (%2$s zamiast %3$s), aby osiągnąć wymiar %4$s.</string>
-    <string name="projekt_meta">Zapisano: %1$s | Grubość ściany: %2$s cm | Format: %3$s</string>
     <string name="layer_type_label">Typ: %1$s · Wysokość warstwy: %2$s</string>
     <string name="formula_rounding_detail">Suma wyświetlonych zaokrąglonych wartości: %1$s cm. Suma kontrolna wartości wewnętrznych: %2$s mm. Różnice zaokrągleń mogą się kumulować.</string>
     <string name="export_cache_hint">Udostępnione pliki są w pamięci podręcznej i mogą zostać usunięte przez Androida. Aby zachować kopię, zapisz ją lokalnie.</string>
@@ -277,11 +257,9 @@ Bieżąca lista projektów zostanie zastąpiona. Najpierw zostaną zabezpieczone
     <string name="pdf_page_count">Strona %1$d z %2$d</string>
     <string name="asset_missing">Przegląd formatów jest niedostępny. Brak pliku KS-Formate.svg lub nie można go odczytać.</string>
     <string name="wall_with_unit">Ściana %1$s cm</string>
-    <string name="export_scope_title">Wybierz zakres:</string>
     <string name="export_scope_report">Raport</string>
     <string name="export_scope_drawing">Rysunek</string>
     <string name="export_scope_data">Dane</string>
-    <string name="export_format_title">Wybierz format:</string>
     <string name="export_png">🖼️ Szkic PNG (obraz)</string>
     <string name="export_xlsx">📗 Tabela XLSX (Excel)</string>
 </resources>

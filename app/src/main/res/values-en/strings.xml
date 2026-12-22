@@ -13,16 +13,13 @@
     <string name="share">Share</string>
     <string name="save_locally">Save locally</string>
     <string name="export_label">Export</string>
-    <string name="export_and_save">Export &amp; Save</string>
     <string name="attention">Attention</string>
-    <string name="note">Note</string>
 
     <string name="nav_start">Calculator</string>
     <string name="nav_projekte">Projects</string>
     <string name="nav_einstellungen">Settings</string>
     <string name="nav_hilfe">Help</string>
 
-    <string name="start_title">MauerWerk Start</string>
     <string name="start_button">Start new calculation</string>
 
     <string name="wandstaerke_title">Wall thickness (1/4)</string>
@@ -115,7 +112,6 @@
     <string name="toast_saved_downloads">Successfully saved to Downloads!</string>
     <string name="toast_saved_dir">Saved in: %s</string>
     <string name="toast_save_error">Error saving: %s</string>
-    <string name="toast_share_title">MauerWerk Export</string>
     <string name="toast_share_multiple">Share MauerWerk exports</string>
 
     <string name="projekte_title">Saved projects</string>
@@ -125,7 +121,6 @@
 
     <string name="einstellungen_title">Settings</string>
     <string name="fugenregeln_title">Joint rules</string>
-    <string name="fugenregeln_text">Facing masonry tolerance: ±1.5 mm\nBacking masonry tolerance: ±4.0 mm\nMinimum cut: 30 mm (3 cm)</string>
     <string name="language_title">Language</string>
     <string name="export_folder_title">Export folder</string>
     <string name="export_folder_path">Path: %s</string>
@@ -164,7 +159,6 @@
     <string name="pdf_preview_title">PDF Preview</string>
     <string name="open_external_reader">Open with external reader</string>
     <string name="toast_no_pdf_reader">No PDF reader (e.g. Acrobat Reader) found</string>
-    <string name="pdf_preview_page_1">PDF Preview Page 1</string>
     <string name="pdf_preview_error">Preview could not be loaded.</string>
     <string name="svg_info_content_desc">Show brick format graphic</string>
     <string name="svg_dialog_title">Brick Format Overview</string>
@@ -172,7 +166,6 @@
     <string name="rename_projekt_title">Rename project</string>
     <string name="rename_projekt_msg">Enter new name for the project:</string>
     <string name="rename">Rename</string>
-    <string name="settings_tolerances_title">Joint tolerances &amp; minimum cut</string>
     <string name="sichtmauerwerk_toleranz_label">Facing masonry tolerance (mm)</string>
     <string name="hintermauerwerk_toleranz_label">Backing masonry tolerance (mm)</string>
     <string name="mindest_schnitt_label">Minimum cut (mm)</string>
@@ -180,20 +173,11 @@
     <string name="warning_tolerance_exceeded_msg">The selected tolerance exceeds the standard value. Do you want to continue?</string>
     <string name="warning_min_cut_low_title">Minimum cut below 3 cm</string>
     <string name="warning_min_cut_low_msg">The selected minimum cut is below the recommended standard of 3 cm (30 mm). Do you want to continue?</string>
-    <string name="hint_custom_tolerance">Note: Custom tolerance active (%s mm)</string>
     <string name="hint_custom_cut">Custom dimension</string>
-    <string name="toast_saved_documents">Successfully saved in Documents/MauerWerk!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Apply</string>
     <string name="error_invalid_number">Please enter a valid number.</string>
     <string name="error_min_cut_range">The minimum cut must be between 10 mm (1 cm) and 70 mm (7 cm).</string>
-    <string name="sichtmauerwerk_standard">Standard: ±1.5 mm</string>
-    <string name="hintermauerwerk_standard">Standard: ±4.0 mm</string>
-    <string name="current_tolerance">Current: ±%s mm</string>
-    <string name="hint_custom_tolerance_intro">The following tolerances were adjusted:</string>
-    <string name="hint_sicht_custom">• Facing masonry: ±%s mm</string>
-    <string name="hint_hinter_custom">• Backing masonry: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Active for current calculation: %s)</string>
     <string name="more_options">More options</string>
     <string name="save_projekt_btn">Save project</string>
     <string name="save_projekt_title">Save project</string>
@@ -243,7 +227,6 @@
     <string name="project_snapshot_unavailable">This project or its historical result is unavailable.</string>
     <string name="project_snapshot_missing">Historical result is missing or invalid. You can edit the input.</string>
     <string name="recovery_action">Restore backup</string>
-    <string name="recovery_confirm">The newest readable backup will be restored. Existing files will be copied first. Continue?</string>
     <string name="recovery_failed">No readable backup was found or restoration failed.</string>
     <string name="recovery_success">Backup restored.</string>
     <string name="export_progress">Preparing export…</string>
@@ -256,10 +239,7 @@
     <string name="sketch_measure">Height: %1$s</string>
     <string name="value_instead">(%1$s instead of %2$s)</string>
     <string name="sketch_layer">Layer %1$s</string>
-    <string name="export_folder_default">Default (app cache)</string>
-    <string name="layer_list_format_info">Format: %1$s (cut: %2$s)</string>
     <string name="joint_adjustment_note_text">The calculation adjusted the joint by %1$s mm relative to the standard (%2$s instead of %3$s) to reach the target %4$s.</string>
-    <string name="projekt_meta">Saved: %1$s | Wall thickness: %2$s cm | Format: %3$s</string>
     <string name="layer_type_label">Type: %1$s · Layer height: %2$s</string>
     <string name="formula_rounding_detail">Sum of displayed rounded values: %1$s cm. Check sum of internal values: %2$s mm. Rounding differences can accumulate.</string>
     <string name="export_cache_hint">Shared files are stored in temporary cache and may be deleted by Android. Save locally for a permanent copy.</string>
@@ -277,11 +257,9 @@ The current project list will be replaced. Existing files are backed up first. C
     <string name="pdf_page_count">Page %1$d of %2$d</string>
     <string name="asset_missing">The format overview is unavailable. The KS-Formate.svg asset is missing or unreadable.</string>
     <string name="wall_with_unit">%1$s cm wall</string>
-    <string name="export_scope_title">Select scope:</string>
     <string name="export_scope_report">Report</string>
     <string name="export_scope_drawing">Drawing</string>
     <string name="export_scope_data">Data</string>
-    <string name="export_format_title">Select format:</string>
     <string name="export_png">🖼️ PNG sketch (image)</string>
     <string name="export_xlsx">📗 XLSX spreadsheet (Excel)</string>
 </resources>

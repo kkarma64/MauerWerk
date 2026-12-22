@@ -13,16 +13,13 @@
     <string name="share">Trimite</string>
     <string name="save_locally">Salvează local</string>
     <string name="export_label">Export</string>
-    <string name="export_and_save">Exportă și salvează</string>
     <string name="attention">Atenție</string>
-    <string name="note">Notă</string>
 
     <string name="nav_start">Calculator</string>
     <string name="nav_projekte">Proiecte</string>
     <string name="nav_einstellungen">Setări</string>
     <string name="nav_hilfe">Ajutor</string>
 
-    <string name="start_title">MauerWerk Start</string>
     <string name="start_button">Începe calcul nou</string>
 
     <string name="wandstaerke_title">Grosime perete (1/4)</string>
@@ -115,7 +112,6 @@
     <string name="toast_saved_downloads">Salvat cu succes în Descărcări!</string>
     <string name="toast_saved_dir">Salvat în: %s</string>
     <string name="toast_save_error">Eroare la salvare: %s</string>
-    <string name="toast_share_title">Export MauerWerk</string>
     <string name="toast_share_multiple">Trimite exporturile MauerWerk</string>
 
     <string name="projekte_title">Proiecte salvate</string>
@@ -125,7 +121,6 @@
 
     <string name="einstellungen_title">Setări</string>
     <string name="fugenregeln_title">Reguli rosturi</string>
-    <string name="fugenregeln_text">Toleranță zidărie aparentă: ±1,5 mm\nToleranță zidărie umplutură: ±4,0 mm\nTăiere minimă: 30 mm (3 cm)</string>
     <string name="language_title">Limbă</string>
     <string name="export_folder_title">Folder export</string>
     <string name="export_folder_path">Cale: %s</string>
@@ -164,7 +159,6 @@
     <string name="pdf_preview_title">Previzualizare PDF</string>
     <string name="open_external_reader">Deschide cu cititor extern</string>
     <string name="toast_no_pdf_reader">Nu s-a găsit cititor PDF</string>
-    <string name="pdf_preview_page_1">Previzualizare PDF Pagina 1</string>
     <string name="pdf_preview_error">Previzualizarea nu a putut fi încărcată.</string>
     <string name="svg_info_content_desc">Afișează graficul formatului de cărămidă</string>
     <string name="svg_dialog_title">Prezentare generală a formatului de cărămidă</string>
@@ -172,7 +166,6 @@
     <string name="rename_projekt_title">Redenumește proiectul</string>
     <string name="rename_projekt_msg">Introdu un nume nou pentru proiect:</string>
     <string name="rename">Redenumește</string>
-    <string name="settings_tolerances_title">Toleranțe rosturi și tăiere minimă</string>
     <string name="sichtmauerwerk_toleranz_label">Toleranță zidărie aparentă (mm)</string>
     <string name="hintermauerwerk_toleranz_label">Toleranță zidărie umplutură (mm)</string>
     <string name="mindest_schnitt_label">Tăiere minimă (mm)</string>
@@ -180,20 +173,11 @@
     <string name="warning_tolerance_exceeded_msg">Toleranța selectată depășește valoarea standard. Dorești să continue?</string>
     <string name="warning_min_cut_low_title">Tăiere minimă sub 3 cm</string>
     <string name="warning_min_cut_low_msg">Tăierea minimă selectată este sub standardul recomandat de 3 cm (30 mm). Dorești să continue?</string>
-    <string name="hint_custom_tolerance">Notă: Toleranță personalizată activă (%s mm)</string>
     <string name="hint_custom_cut">Dimensiune personalizată</string>
-    <string name="toast_saved_documents">Salvat cu succes în Documents/MauerWerk!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Aplică</string>
     <string name="error_invalid_number">Introduceți un numër valid.</string>
     <string name="error_min_cut_range">Tăierea minimă trebuie să fie între 10 mm și 70 mm.</string>
-    <string name="sichtmauerwerk_standard">Standard: ±1,5 mm</string>
-    <string name="hintermauerwerk_standard">Standard: ±4,0 mm</string>
-    <string name="current_tolerance">Curent: ±%s mm</string>
-    <string name="hint_custom_tolerance_intro">Următoarele toleranțe au fost ajustate:</string>
-    <string name="hint_sicht_custom">• Zidărie de fațadă: ±%s mm</string>
-    <string name="hint_hinter_custom">• Zidărie interioară: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Activ pentru calculul curent: %s)</string>
     <string name="more_options">Mai multe opțiuni</string>
     <string name="save_projekt_btn">Salvează proiectul</string>
     <string name="save_projekt_title">Salvează proiectul</string>
@@ -243,7 +227,6 @@
     <string name="project_snapshot_unavailable">Proiectul sau rezultatul salvat nu este disponibil.</string>
     <string name="project_snapshot_missing">Rezultatul salvat lipsește sau este invalid. Datele pot fi editate.</string>
     <string name="recovery_action">Restabilește copia de siguranță</string>
-    <string name="recovery_confirm">Restabiliți cea mai recentă copie lizibilă? Fișierele existente vor fi salvate mai întâi.</string>
     <string name="recovery_failed">Nu există o copie lizibilă sau restabilirea a eșuat.</string>
     <string name="recovery_success">Copia de siguranță a fost restabilită.</string>
     <string name="export_progress">Pregătirea exportului …</string>
@@ -256,10 +239,7 @@
     <string name="sketch_measure">Dimensiune: %1$s</string>
     <string name="value_instead">(%1$s în loc de %2$s)</string>
     <string name="sketch_layer">Stratul %1$s</string>
-    <string name="export_folder_default">Implicit (cache-ul aplicației)</string>
-    <string name="layer_list_format_info">Format: %1$s (tăiere: %2$s)</string>
     <string name="joint_adjustment_note_text">Calculul a ajustat rostul cu %1$s mm față de standard (%2$s în loc de %3$s), pentru a atinge dimensiunea %4$s.</string>
-    <string name="projekt_meta">Salvat: %1$s | Grosimea peretelui: %2$s cm | Format: %3$s</string>
     <string name="layer_type_label">Tip: %1$s · Înălțimea stratului: %2$s</string>
     <string name="formula_rounding_detail">Suma valorilor afișate rotunjite: %1$s cm. Suma de control a valorilor interne: %2$s mm. Diferențele de rotunjire se pot acumula.</string>
     <string name="export_cache_hint">Fișierele partajate sunt stocate temporar și pot fi șterse de Android. Pentru o copie permanentă, salvați local.</string>
@@ -277,11 +257,9 @@ Lista actuală de proiecte va fi înlocuită. Fișierele existente sunt salvate 
     <string name="pdf_page_count">Pagina %1$d din %2$d</string>
     <string name="asset_missing">Prezentarea formatelor nu este disponibilă. KS-Formate.svg lipsește sau nu poate fi citit.</string>
     <string name="wall_with_unit">Zid de %1$s cm</string>
-    <string name="export_scope_title">Selectați domeniul:</string>
     <string name="export_scope_report">Raport</string>
     <string name="export_scope_drawing">Desen</string>
     <string name="export_scope_data">Date</string>
-    <string name="export_format_title">Selectați formatul:</string>
     <string name="export_png">🖼️ Schiță PNG (imagine)</string>
     <string name="export_xlsx">📗 Tabel XLSX (Excel)</string>
 </resources>

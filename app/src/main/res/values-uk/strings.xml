@@ -13,9 +13,7 @@
     <string name="share">Поділитися</string>
     <string name="save_locally">Зберегти локально</string>
     <string name="export_label">Експорт</string>
-    <string name="export_and_save">Експортувати та зберегти</string>
     <string name="attention">Увага</string>
-    <string name="note">Примітка</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_start">Калькулятор</string>
@@ -24,7 +22,6 @@
     <string name="nav_hilfe">Довідка</string>
 
     <!-- Start Screen -->
-    <string name="start_title">MauerWerk — початок</string>
     <string name="start_button">Почати новий розрахунок</string>
 
     <!-- WandstaerkeScreen -->
@@ -122,7 +119,6 @@
     <string name="toast_saved_downloads">Успішно збережено в завантаженнях!</string>
     <string name="toast_saved_dir">Збережено в: %s</string>
     <string name="toast_save_error">Помилка збереження: %s</string>
-    <string name="toast_share_title">Експорт MauerWerk</string>
     <string name="toast_share_multiple">Поділитися експортованими файлами</string>
 
     <!-- ProjekteScreen -->
@@ -134,7 +130,6 @@
     <!-- EinstellungenScreen -->
     <string name="einstellungen_title">Налаштування</string>
     <string name="fugenregeln_title">Правила для швів</string>
-    <string name="fugenregeln_text">Допуск лицьової кладки: ±1,5 мм\nДопуск несучої кладки: ±4,0 мм\nМінімальний зріз: 30 мм (3 см)</string>
     <string name="language_title">Мова</string>
     <string name="export_folder_title">Папка експорту</string>
     <string name="export_folder_path">Шлях: %s</string>
@@ -175,9 +170,7 @@
     <string name="pdf_preview_title">Перегляд PDF</string>
     <string name="open_external_reader">Відкрити у зовнішній програмі</string>
     <string name="toast_no_pdf_reader">Програму для перегляду PDF не знайдено</string>
-    <string name="pdf_preview_page_1">Перша сторінка PDF</string>
     <string name="pdf_preview_error">Не вдалося завантажити перегляд.</string>
-    <string name="export_folder_default">Типово (кеш застосунку)</string>
     <string name="svg_info_content_desc">Показати формати цегли</string>
     <string name="svg_dialog_title">Огляд форматів цегли</string>
 
@@ -185,7 +178,6 @@
     <string name="rename_projekt_title">Перейменувати проєкт</string>
     <string name="rename_projekt_msg">Введіть нову назву проєкту:</string>
     <string name="rename">Перейменувати</string>
-    <string name="settings_tolerances_title">Допуски швів і мінімальний зріз</string>
     <string name="sichtmauerwerk_toleranz_label">Допуск лицьової кладки (мм)</string>
     <string name="hintermauerwerk_toleranz_label">Допуск несучої кладки (мм)</string>
     <string name="mindest_schnitt_label">Мінімальний зріз (мм)</string>
@@ -193,20 +185,11 @@
     <string name="warning_tolerance_exceeded_msg">Вибраний допуск перевищує стандартне значення. Продовжити?</string>
     <string name="warning_min_cut_low_title">Мінімальний зріз менший за 3 см</string>
     <string name="warning_min_cut_low_msg">Вибраний мінімальний зріз менший за рекомендовані 3 см (30 мм). Продовжити?</string>
-    <string name="hint_custom_tolerance">Примітка: задано інший допуск (%s мм)</string>
     <string name="hint_custom_cut">Розмір задано вручну</string>
-    <string name="toast_saved_documents">Успішно збережено в Documents/MauerWerk!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Застосувати</string>
     <string name="error_invalid_number">Введіть дійсне число.</string>
     <string name="error_min_cut_range">Мінімальний розріз має бути від 10 мм до 70 мм.</string>
-    <string name="sichtmauerwerk_standard">Стандарт: ±1,5 мм</string>
-    <string name="hintermauerwerk_standard">Стандарт: ±4,0 мм</string>
-    <string name="current_tolerance">Поточний: ±%s мм</string>
-    <string name="hint_custom_tolerance_intro">Наступні допуски скориговано:</string>
-    <string name="hint_sicht_custom">• Облицювання: ±%s mm</string>
-    <string name="hint_hinter_custom">• Внутрішня стіна: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Активно для поточного розрахунку: %s)</string>
     <string name="more_options">Більше опцій</string>
     <string name="save_projekt_btn">Зберегти проєкт</string>
     <string name="save_projekt_title">Зберегти проєкт</string>
@@ -256,7 +239,6 @@
     <string name="project_snapshot_unavailable">Проєкт або збережений результат недоступний.</string>
     <string name="project_snapshot_missing">Збережений результат відсутній або пошкоджений. Дані можна змінити.</string>
     <string name="recovery_action">Відновити копію</string>
-    <string name="recovery_confirm">Відновити останню придатну копію? Наявні файли спочатку буде збережено.</string>
     <string name="recovery_failed">Придатну копію не знайдено або відновлення не вдалося.</string>
     <string name="recovery_success">Резервну копію відновлено.</string>
     <string name="export_progress">Підготовка експорту …</string>
@@ -270,9 +252,7 @@
     <string name="value_instead">(%1$s замість %2$s)</string>
     <string name="layer_type_label">Тип: %1$s · Висота шару: %2$s</string>
     <string name="sketch_layer">Шар %1$s</string>
-    <string name="layer_list_format_info">Формат: %1$s (обрізання: %2$s)</string>
     <string name="joint_adjustment_note_text">Для досягнення розміру %4$s шов скориговано на %1$s мм відносно стандартного (%2$s замість %3$s).</string>
-    <string name="projekt_meta">Збережено: %1$s | Товщина стіни: %2$s см | Формат: %3$s</string>
     <string name="formula_rounding_detail">Сума відображених округлених значень: %1$s cm. Контрольна сума внутрішніх значень: %2$s mm. Похибки округлення можуть накопичуватися.</string>
     <string name="export_cache_hint">Спільні файли зберігаються в тимчасовому кеші, і Android може їх видалити. Для постійної копії збережіть файл локально.</string>
     <string name="recovery_manage">Керування копіями</string>
@@ -289,11 +269,9 @@
     <string name="pdf_page_count">Сторінка %1$d з %2$d</string>
     <string name="asset_missing">Огляд форматів недоступний. Файл KS-Formate.svg відсутній або не читається.</string>
     <string name="wall_with_unit">Стіна %1$s см</string>
-    <string name="export_scope_title">Виберіть склад:</string>
     <string name="export_scope_report">Звіт</string>
     <string name="export_scope_drawing">Креслення</string>
     <string name="export_scope_data">Дані</string>
-    <string name="export_format_title">Виберіть формат:</string>
     <string name="export_png">🖼️ Ескіз PNG (зображення)</string>
     <string name="export_xlsx">📗 Таблиця XLSX (Excel)</string>
 </resources>

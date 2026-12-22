@@ -13,16 +13,13 @@
     <string name="share">Поделиться</string>
     <string name="save_locally">Сохранить локально</string>
     <string name="export_label">Экспорт</string>
-    <string name="export_and_save">Экспортировать и сохранить</string>
     <string name="attention">Внимание</string>
-    <string name="note">Примечание</string>
 
     <string name="nav_start">Калькулятор</string>
     <string name="nav_projekte">Проекты</string>
     <string name="nav_einstellungen">Настройки</string>
     <string name="nav_hilfe">Помощь</string>
 
-    <string name="start_title">MauerWerk Старт</string>
     <string name="start_button">Начать новый расчет</string>
 
     <string name="wandstaerke_title">Толщина стены (1/4)</string>
@@ -96,7 +93,6 @@
     <string name="cut_bottom">Резка снизу</string>
     <string name="no_cut_needed_text">Все слои могут быть выложены в полную высоту.</string>
     <string name="share_report">Поделиться отчетом по объекту</string>
-    <string name="layer_list_format_info">Формат: %1$s (Резка: %2$s)</string>
     <string name="table_nr">№</string>
     <string name="table_stone">Кирпич</string>
     <string name="table_layer_height">Выс. слоя</string>
@@ -115,18 +111,15 @@
     <string name="toast_saved_downloads">Успешно сохранено в Загрузки!</string>
     <string name="toast_saved_dir">Сохранено в: %s</string>
     <string name="toast_save_error">Ошибка сохранения: %s</string>
-    <string name="toast_share_title">Экспорт MauerWerk</string>
     <string name="toast_share_multiple">Поделиться экспортами MauerWerk</string>
 
     <string name="projekte_title">Сохраненные проекты</string>
     <string name="projekte_empty">Проектов пока нет.\nВыполните расчет, чтобы сохранить его.</string>
-    <string name="projekt_meta">Сохранено: %1$s | Толщина стены: %2$s см | Формат: %3$s</string>
     <string name="delete_projekt_title">Удалить проект?</string>
     <string name="delete_projekt_msg">Вы действительно хотите безвозвратно удалить проект „%s“?</string>
 
     <string name="einstellungen_title">Настройки</string>
     <string name="fugenregeln_title">Правила швов</string>
-    <string name="fugenregeln_text">Допуск лицевой кладки: ±1,5 мм\nДопуск внутренней кладки: ±4,0 мм\nМинимальная резка: 30 мм (3 см)</string>
     <string name="language_title">Язык</string>
     <string name="export_folder_title">Папка экспорта</string>
     <string name="export_folder_path">Путь: %s</string>
@@ -168,7 +161,6 @@
     <string name="pdf_preview_title">Предпросмотр PDF</string>
     <string name="open_external_reader">Открыть во внешнем ридере</string>
     <string name="toast_no_pdf_reader">Не найден PDF-ридер (например, Acrobat Reader)</string>
-    <string name="pdf_preview_page_1">Предпросмотр PDF Страница 1</string>
     <string name="pdf_preview_error">Не удалось загрузить предпросмотр.</string>
     <string name="svg_info_content_desc">Показать графику формата кирпича</string>
     <string name="svg_dialog_title">Обзор форматов кирпича</string>
@@ -176,7 +168,6 @@
     <string name="rename_projekt_title">Переименовать проект</string>
     <string name="rename_projekt_msg">Введите новое название проекта:</string>
     <string name="rename">Переименовать</string>
-    <string name="settings_tolerances_title">Допуски швов и минимальная резка</string>
     <string name="sichtmauerwerk_toleranz_label">Допуск лицевой кладки (мм)</string>
     <string name="hintermauerwerk_toleranz_label">Допуск внутренней кладки (мм)</string>
     <string name="mindest_schnitt_label">Минимальная резка (мм)</string>
@@ -184,20 +175,11 @@
     <string name="warning_tolerance_exceeded_msg">Выбранный допуск превышает стандартное значение. Хотите продолжить?</string>
     <string name="warning_min_cut_low_title">Минимальная резка менее 3 см</string>
     <string name="warning_min_cut_low_msg">Выбранная минимальная резка ниже рекомендуемого стандарта 3 см (30 мм). Хотите продолжить?</string>
-    <string name="hint_custom_tolerance">Примечание: Пользовательский допуск активен (%s мм)</string>
     <string name="hint_custom_cut">Размер выбран вручную</string>
-    <string name="toast_saved_documents">Успешно сохранено в Documents/MauerWerk!</string>
     <string name="export_folder_path_documents">Documents/MauerWerk</string>
     <string name="apply">Применить</string>
     <string name="error_invalid_number">Введите действительное число.</string>
     <string name="error_min_cut_range">Минимальный разрез должен быть от 10 мм до 70 мм.</string>
-    <string name="sichtmauerwerk_standard">Стандарт: ±1,5 мм</string>
-    <string name="hintermauerwerk_standard">Стандарт: ±4,0 мм</string>
-    <string name="current_tolerance">Текущий: ±%s мм</string>
-    <string name="hint_custom_tolerance_intro">Следующие допуски скорректированы:</string>
-    <string name="hint_sicht_custom">• Облицовка: ±%s mm</string>
-    <string name="hint_hinter_custom">• Внутренняя стена: ±%s mm</string>
-    <string name="hint_active_masonry_note">(Активно для текущего расчета: %s)</string>
     <string name="more_options">Больше опций</string>
     <string name="save_projekt_btn">Сохранить проект</string>
     <string name="save_projekt_title">Сохранить проект</string>
@@ -247,7 +229,6 @@
     <string name="project_snapshot_unavailable">Проект или сохранённый результат недоступен.</string>
     <string name="project_snapshot_missing">Сохранённый результат отсутствует или повреждён. Данные можно изменить.</string>
     <string name="recovery_action">Восстановить копию</string>
-    <string name="recovery_confirm">Восстановить последнюю читаемую копию? Существующие файлы сначала будут сохранены.</string>
     <string name="recovery_failed">Читаемая копия не найдена или восстановление не удалось.</string>
     <string name="recovery_success">Резервная копия восстановлена.</string>
     <string name="export_progress">Подготовка экспорта …</string>
@@ -260,7 +241,6 @@
     <string name="sketch_measure">Размер: %1$s</string>
     <string name="value_instead">(%1$s вместо %2$s)</string>
     <string name="sketch_layer">Слой %1$s</string>
-    <string name="export_folder_default">По умолчанию (кеш приложения)</string>
     <string name="formula_rounding_detail">Сумма отображённых округлённых значений: %1$s cm. Контрольная сумма внутренних значений: %2$s mm. Погрешности округления могут накапливаться.</string>
     <string name="export_cache_hint">Общие файлы хранятся во временном кэше и могут быть удалены Android. Для постоянной копии сохраните файл локально.</string>
     <string name="recovery_manage">Управление копиями</string>
@@ -277,11 +257,9 @@
     <string name="pdf_page_count">Страница %1$d из %2$d</string>
     <string name="asset_missing">Обзор форматов недоступен. Файл KS-Formate.svg отсутствует или не читается.</string>
     <string name="wall_with_unit">Стена %1$s см</string>
-    <string name="export_scope_title">Выберите состав:</string>
     <string name="export_scope_report">Отчёт</string>
     <string name="export_scope_drawing">Чертёж</string>
     <string name="export_scope_data">Данные</string>
-    <string name="export_format_title">Выберите формат:</string>
     <string name="export_png">🖼️ Эскиз PNG (изображение)</string>
     <string name="export_xlsx">📗 Таблица XLSX (Excel)</string>
 </resources>
