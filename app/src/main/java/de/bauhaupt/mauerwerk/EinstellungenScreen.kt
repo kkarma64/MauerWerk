@@ -61,6 +61,8 @@ fun EinstellungenScreen(
     val errMinCutRange = stringResource(R.string.error_min_cut_range)
     val warnTolTitle = stringResource(R.string.warning_tolerance_exceeded_title)
     val warnMinCutTitle = stringResource(R.string.warning_min_cut_low_title)
+    val warnTolExceededMsg = stringResource(R.string.warning_tolerance_exceeded_msg)
+    val warnMinCutLowMsg = stringResource(R.string.warning_min_cut_low_msg)
 
     fun normalisiereZahl(s: String): String {
         val dezimalzeichen = java.text.DecimalFormatSymbols.getInstance(locale).decimalSeparator
@@ -102,13 +104,13 @@ fun EinstellungenScreen(
 
         val warnings = mutableListOf<String>()
         if (sichtChanged && sicht > 1.5) {
-            warnings.add(context.getString(R.string.warning_tolerance_exceeded_msg))
+            warnings.add(warnTolExceededMsg)
         }
         if (hinterChanged && hinter > 4.0) {
-            warnings.add(context.getString(R.string.warning_tolerance_exceeded_msg))
+            warnings.add(warnTolExceededMsg)
         }
         if (minSchnittChanged && minSchnitt < 30) {
-            warnings.add(context.getString(R.string.warning_min_cut_low_msg))
+            warnings.add(warnMinCutLowMsg)
         }
 
         val applyAction: () -> Unit = {
@@ -198,7 +200,7 @@ fun EinstellungenScreen(
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     EinstellungsTitel(Icons.Default.Tune, stringResource(R.string.fugenregeln_title))
-                    
+
                     OutlinedTextField(
                         value = sichtTolText,
                         onValueChange = { sichtTolText = it },
@@ -248,7 +250,7 @@ fun EinstellungenScreen(
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     EinstellungsTitel(Icons.Default.Language, stringResource(R.string.language_title))
-                    
+
                     ExposedDropdownMenuBox(
                         expanded = expanded,
                         onExpandedChange = { expanded = !expanded },
