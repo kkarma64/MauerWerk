@@ -149,7 +149,7 @@
     <string name="hilfe_sec1_title">1. Operating Instructions</string>
     <string name="hilfe_sec1_text">On the start screen, select the wall thickness, the appropriate brick format, and the height type (parapet dimension or opening dimension). Then enter the desired target height and masonry type. The app immediately calculates the optimal number of layers and bed joint.</string>
     <string name="hilfe_sec2_title">2. Joint Rules &amp; Tolerances</string>
-    <string name="hilfe_sec2_text">The calculation prioritizes full layers with standard joints. If a cut is required, the minimum cut is 3.0 cm (30 mm). Joint deviation is within the specified tolerance range according to DIN 4172.</string>
+    <string name="hilfe_sec2_text">The calculation prioritizes full layers with a standard joint. If a cut is required, the minimum cut is 3.0 cm (30 mm). The permissible joint deviation follows the tolerance values set in the app (preset: facing masonry ±1.5 mm, backing masonry ±4.0 mm; can be changed in Settings). DIN 4172 governs dimensional coordination in construction, not these tolerance values.</string>
     <string name="hilfe_sec3_title">3. Calculation Examples</string>
     <string name="hilfe_sec3_text">• Opening dimension (Clear height): 98.8 cm / 8 layers = 12.35 cm layer dimension.\n• Parapet dimension (Pillar height): 100 cm / 8 layers = 12.5 cm layer dimension.</string>
 

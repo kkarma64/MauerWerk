@@ -150,7 +150,7 @@
     <string name="hilfe_sec1_title">1. Upute za upotrebu</string>
     <string name="hilfe_sec1_text">Na početnom ekranu odaberite debljinu zida, odgovarajući format opeke i vrstu visine (mjera parapeta ili mjera otvora). Zatim unesite željenu ciljnu visinu i vrstu ziđa. Aplikacija odmah izračunava optimalan broj slojeva i ležajnu fugu.</string>
     <string name="hilfe_sec2_title">2. Pravila fuga i tolerancije</string>
-    <string name="hilfe_sec2_text">Izračun daje prednost punim slojevima sa standardnom fugom. Ako je rez potreban, minimalni rez iznosi 3,0 cm (30 mm). Odstupanje fuge kreće se u zadanom rasponu tolerancije prema DIN 4172.</string>
+    <string name="hilfe_sec2_text">Izračun daje prednost punim slojevima sa standardnom fugom. Ako je rez potreban, minimalni rez iznosi 3,0 cm (30 mm). Dozvoljeno odstupanje fuge slijedi vrijednosti tolerancije podešene u aplikaciji (zadano: vidljivo ziđe ±1,5 mm, noseće ziđe ±4,0 mm; može se promijeniti u postavkama). DIN 4172 regulira dimenzijsku koordinaciju u građevinarstvu, a ne ove vrijednosti tolerancije.</string>
     <string name="hilfe_sec3_title">3. Primjeri izračuna</string>
     <string name="hilfe_sec3_text">• Mjera otvora (Svijetla visina): 98,8 cm / 8 slojeva = 12,35 cm mjera sloja.\n• Mjera parapeta (Visina stupa): 100 cm / 8 slojeva = 12,5 cm mjera sloja.</string>
 

@@ -4,8 +4,8 @@ package de.bauhaupt.mauerwerk
 object ExportGrundlagen {
     fun steinDimensionen(format: SteinFormat): String {
         val grundflaeche = when (format) {
-            SteinFormat.DF, SteinFormat.NF -> "240 x 115"
-            SteinFormat.ZWEI_DF, SteinFormat.DREI_DF -> "240 x 175"
+            SteinFormat.DF, SteinFormat.NF, SteinFormat.ZWEI_DF -> "240 x 115"
+            SteinFormat.DREI_DF -> "240 x 175"
             SteinFormat.VIER_DF -> "240 x 240"
             SteinFormat.FUENF_DF -> "300 x 240"
         }

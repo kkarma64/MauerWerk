@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         applicationId = "de.bauhaupt.mauerwerk"
-        minSdk = 23
+        minSdk = 29
         targetSdk = 37
         // Für jede Veröffentlichung höher als alle bisherigen Versionen setzen.
         versionCode = providers.gradleProperty("mauerwerkVersionCode").map { it.toInt().also { code -> require(code > 0) } }.getOrElse(1)

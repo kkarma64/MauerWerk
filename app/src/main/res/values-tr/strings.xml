@@ -149,7 +149,7 @@
     <string name="hilfe_sec1_title">1. Kullanım Talimatları</string>
     <string name="hilfe_sec1_text">Başlangıç ekranında duvar kalınlığını, uygun tuğla formatını ve yükseklik türünü (parapet ölçüsü veya açıklık ölçüsü) seçin. Ardından istenen yüksekliği ve duvar türünü girin.</string>
     <string name="hilfe_sec2_title">2. Derz Kuralları ve Toleranslar</string>
-    <string name="hilfe_sec2_text">Hesaplama, standart derzli tam katlara öncelik verir. Kesim gerekirse, minimum kesim 3,0 cm\'dir (30 mm).</string>
+    <string name="hilfe_sec2_text">Hesaplama, standart derzli tam katlara öncelik verir. Kesim gerekirse, minimum kesim 3,0 cm\'dir (30 mm). İzin verilen derz sapması, uygulamada ayarlanan tolerans değerlerine göre belirlenir (önceden ayarlanmış: yüzey tuğlası ±1,5 mm, iç duvar ±4,0 mm; ayarlardan değiştirilebilir). DIN 4172, inşaatlarda boyut koordinasyonunu düzenler, bu tolerans değerlerini değil.</string>
     <string name="hilfe_sec3_title">3. Hesaplama Örnekleri</string>
     <string name="hilfe_sec3_text">• Açıklık ölçüsü (Net yükseklik): 98,8 cm / 8 kat = 12,35 cm kat ölçüsü.</string>
 

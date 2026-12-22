@@ -150,7 +150,7 @@
     <string name="hilfe_sec1_title">1. Navodila za uporabo</string>
     <string name="hilfe_sec1_text">Na začetnem zaslonu izberite debelino zidu, ustrezen format opeke in vrsto višine (mera parapeta ali mera odprtine). Nato vnesite želeno ciljno višino in vrsto zidave. Aplikacija takoj izračuna optimalno število slojev in ležečo fugo.</string>
     <string name="hilfe_sec2_title">2. Pravila fuga in tolerance</string>
-    <string name="hilfe_sec2_text">Izračun daje prednost polnim slojem s standardno fugo. Če je potreben rez, je minimalni rez 3,0 cm (30 mm). Odstopanje fuge je znotraj navedenega območja tolerance po DIN 4172.</string>
+    <string name="hilfe_sec2_text">Izračun daje prednost polnim slojem s standardno fugo. Če je potreben rez, je minimalni rez 3,0 cm (30 mm). Dovoljeni odstop fuge določajo nastavljene vrednosti tolerance v aplikaciji (prednastavljeno: vidna zidava ±1,5 mm, nosilna zidava ±4,0 mm; spremenite jih lahko v nastavitvah). DIN 4172 ureja dimenzijsko usklajevanje v gradbeništvu, ne teh vrednosti tolerance.</string>
     <string name="hilfe_sec3_title">3. Primeri izračunov</string>
     <string name="hilfe_sec3_text">• Mera odprtine (Svetla višina): 98,8 cm / 8 slojev = 12,35 cm mere sloja.\n• Mera parapeta (Višina stebra): 100 cm / 8 slojev = 12,5 cm mere sloja.</string>
 

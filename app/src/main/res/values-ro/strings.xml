@@ -149,7 +149,7 @@
     <string name="hilfe_sec1_title">1. Instrucțiuni de utilizare</string>
     <string name="hilfe_sec1_text">Pe ecranul de start, selectează grosimea peretelui, formatul corespunzător al cărămizii și tipul de înălțime.</string>
     <string name="hilfe_sec2_title">2. Reguli rosturi și toleranțe</string>
-    <string name="hilfe_sec2_text">Calculul prioritizează straturile pline cu rost standard.</string>
+    <string name="hilfe_sec2_text">Calculul prioritizează straturile pline cu rost standard. Dacă este necesară o tăiere, tăierea minimă este de 3,0 cm (30 mm). Abaterea admisibilă a rostului depinde de valorile de toleranță setate în aplicație (presetate: zidărie aparentă ±1,5 mm, zidărie umplutură ±4,0 mm; se pot modifica în setări). DIN 4172 reglementează coordonarea dimensională în construcții, nu aceste valori de toleranță.</string>
     <string name="hilfe_sec3_title">3. Exemple de calcul</string>
     <string name="hilfe_sec3_text">• Dimensiune gol: 98,8 cm / 8 straturi = 12,35 cm.</string>
 

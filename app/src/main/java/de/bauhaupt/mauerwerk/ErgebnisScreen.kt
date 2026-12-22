@@ -307,7 +307,7 @@ fun speichereDateienLokalLegacy(
 }
 
 private fun exportDateienErzeugen(context: Context, eingabe: BerechnungsEingabe, ergebnis: BerechnungsErgebnis,
-                                  pdf: Boolean, svg: Boolean, csv: Boolean, projektName: String?): Pair<List<File>, List<String>> {
+    pdf: Boolean, svg: Boolean, csv: Boolean, projektName: String?): Pair<List<File>, List<String>> {
     val files = mutableListOf<File>()
     val failed = mutableListOf<String>()
     fun erzeugen(name: String, action: () -> File) {
@@ -344,7 +344,7 @@ fun ErgebnisScreen(
     var exportLaeuft by remember { mutableStateOf(false) }
     var aktuelleSchnittPosition by rememberSaveable { mutableStateOf(eingabe.schnittPosition) }
     var zeigeExportDialog by rememberSaveable { mutableStateOf(false) }
-
+    
     val ausgang = remember(eingabe, ergebnisSnapshot, aktuelleSchnittPosition) {
         if (ergebnisSnapshot != null) SchichtBerechnung.pruefeSnapshot(eingabe, ergebnisSnapshot)
         else SchichtBerechnung.pruefeUndBerechne(eingabe.copy(schnittPosition = aktuelleSchnittPosition))
@@ -373,7 +373,7 @@ fun ErgebnisScreen(
     val effektiveSchnittPosition = if (ergebnisSnapshot != null)
         ergebnis.schnittPosition ?: eingabe.schnittPosition else aktuelleSchnittPosition
     val aktuelleEingabe = eingabe.copy(schnittPosition = effektiveSchnittPosition)
-
+    
     var selectedTab by rememberSaveable { mutableStateOf(0) }
     var zeigeSpeichernDialog by rememberSaveable { mutableStateOf(false) }
     var projektNameText by rememberSaveable { mutableStateOf("") }
@@ -582,7 +582,7 @@ fun ErgebnisScreen(
                                     teil.anzahl * (gerundet(teil.steinMm) + gerundet(teil.fugeMm))
                                 } + if (aktuelleEingabe.hoehenart == Hoehenart.OEFFNUNG) ergebnis.obereFugeMm else 0
                                 val exakteSummeMm = ergebnis.schichten.sumOf { it.steinhoeheMm + it.fugendickeMm } +
-                                        if (aktuelleEingabe.hoehenart == Hoehenart.OEFFNUNG) ergebnis.obereFugeMm else 0
+                                    if (aktuelleEingabe.hoehenart == Hoehenart.OEFFNUNG) ergebnis.obereFugeMm else 0
                                 Text(stringResource(R.string.formula_rounding_detail,
                                     String.format(locale, "%.1f", gerundeteSummeMm / 10.0),
                                     String.format(locale, "%.3f", exakteSummeMm)), fontSize = 11.sp,
@@ -633,11 +633,11 @@ fun ErgebnisScreen(
                                         stringResource(R.string.cut_height_label, schnittHoeheStr)
                                     }
                                     Text(text = cutHeightText, fontSize = 14.sp)
-
+                                    
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(text = stringResource(R.string.cut_position_label), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = schnittTextFarbe)
                                     Spacer(modifier = Modifier.height(2.dp))
-
+                                    
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)

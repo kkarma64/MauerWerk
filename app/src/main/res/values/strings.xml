@@ -159,7 +159,7 @@
     <string name="hilfe_sec1_title">1. Bedienungsanleitung</string>
     <string name="hilfe_sec1_text">Wähle im Startbildschirm die Wandstärke, das passende Steinformat und die Höhenart (Brüstungsmaß oder Öffnungsmaß). Gib anschließend die gewünschte Zielhöhe und Mauerwerksart ein. Die App berechnet sofort die optimale Schichtanzahl und Lagerfuge.</string>
     <string name="hilfe_sec2_title">2. Fugenregeln &amp; Toleranzen</string>
-    <string name="hilfe_sec2_text">Die Berechnung priorisiert volle Schichten mit Standardfuge. Falls ein Schnitt erforderlich ist, liegt der Mindestschnitt bei 3,0 cm (30 mm). Die Fugenabweichung bewegt sich im vorgegebenen Toleranzrahmen nach DIN 4172.</string>
+    <string name="hilfe_sec2_text">Die Berechnung priorisiert volle Schichten mit Standardfuge. Falls ein Schnitt erforderlich ist, liegt der Mindestschnitt bei 3,0 cm (30 mm). Die zulässige Fugenabweichung richtet sich nach den in der App eingestellten Toleranzwerten (voreingestellt: Sichtmauerwerk ±1,5 mm, Hintermauerwerk ±4,0 mm; änderbar in den Einstellungen). DIN 4172 regelt die Maßordnung im Bauwesen, nicht diese Toleranzwerte.</string>
     <string name="hilfe_sec3_title">3. Berechnungsbeispiele</string>
     <string name="hilfe_sec3_text">• Öffnungsmaß (Lichte Höhe): 98,8 cm / 8 Schichten = 12,35 cm Schichtenmaß.\n• Brüstungsmaß (Pfeilerhöhe): 100 cm / 8 Schichten = 12,5 cm Schichtenmaß.</string>
 
