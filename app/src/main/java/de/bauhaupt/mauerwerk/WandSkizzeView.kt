@@ -130,20 +130,20 @@ fun WandSkizzeView(
                         modifier = Modifier
                             .fillMaxWidth(0.85f)
                             .height(24.dp)
-                            .background(Color(0xFF00E5FF))
-                            .border(1.dp, Color(0xFF334155)),
+                            .background(Color(0xFF376748))
+                            .border(1.dp, Color(0xFF444F58)),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("  " + stringResource(R.string.upper_joint_row), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Black)
-                        Text("${formatiereCm(eingabe.obereFugeMm.toDouble())}  ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                        Text("  " + stringResource(R.string.upper_joint_row), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text("${formatiereCm(eingabe.obereFugeMm.toDouble())}  ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
 
                 schichtenMitKumuliert.forEach { (schicht, _, kumHoehe) ->
                     val istAusgewaehlt = ausgewaehlteSchichtNr == schicht.nummer
-                    val steinFarbe = if (schicht.geschnitten) Color(0xFFEF5350) else Color(0xFFB0BEC5)
-                    val borderColor = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else Color(0xFF334155)
+                    val steinFarbe = if (schicht.geschnitten) Color(0xFFFFC66D) else Color(0xFFC6CDD3)
+                    val borderColor = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else Color(0xFF444F58)
                     val borderWidth = if (istAusgewaehlt) 3.dp else 1.dp
 
                     Column(
@@ -178,8 +178,8 @@ fun WandSkizzeView(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(6.dp)
-                                .background(Color(0xFFFFB300))
-                                .border(0.5.dp, Color(0xFF334155))
+                                .background(Color(0xFF8B5C00))
+                                .border(0.5.dp, Color(0xFF444F58))
                         )
                     }
                 }
@@ -188,7 +188,7 @@ fun WandSkizzeView(
                     modifier = Modifier
                         .fillMaxWidth(0.95f)
                         .height(28.dp)
-                        .background(Color(0xFF334155)),
+                        .background(Color(0xFF17212A)),
                     contentAlignment = Alignment.TopCenter
                 ) {
                     Text(stringResource(R.string.ok_rohfussboden), modifier = Modifier.padding(top = 2.dp), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -200,11 +200,11 @@ fun WandSkizzeView(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            LegendenPunkt(farbe = Color(0xFFB0BEC5), text = stringResource(R.string.legend_full_stone))
-            LegendenPunkt(farbe = Color(0xFFEF5350), text = stringResource(R.string.legend_cut_stone))
-            LegendenPunkt(farbe = Color(0xFFFFB300), text = stringResource(R.string.legend_bed_joint))
+            LegendenPunkt(farbe = Color(0xFFC6CDD3), text = stringResource(R.string.legend_full_stone))
+            LegendenPunkt(farbe = Color(0xFFFFC66D), text = stringResource(R.string.legend_cut_stone))
+            LegendenPunkt(farbe = Color(0xFF8B5C00), text = stringResource(R.string.legend_bed_joint))
             if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
-                LegendenPunkt(farbe = Color(0xFF00E5FF), text = stringResource(R.string.legend_upper_joint))
+                LegendenPunkt(farbe = Color(0xFF376748), text = stringResource(R.string.legend_upper_joint))
             }
         }
     }

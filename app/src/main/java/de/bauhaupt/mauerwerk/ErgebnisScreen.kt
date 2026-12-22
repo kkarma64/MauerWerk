@@ -460,6 +460,12 @@ fun ErgebnisScreen(
                 )
             }
 
+            // Inhaltsbreite auf breiten Geraeten begrenzen und zentrieren (Phase 2)
+            Box(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                Box(Modifier.widthIn(max = 840.dp).fillMaxHeight()) {
             when (selectedTab) {
                 0 -> {
                     Column(
@@ -868,6 +874,8 @@ fun ErgebnisScreen(
                 }
                 3 -> {
                     PdfVorschauView(eingabe = aktuelleEingabe, ergebnis = ergebnis, projektName = reportProjektName)
+                }
+            }
                 }
             }
         }

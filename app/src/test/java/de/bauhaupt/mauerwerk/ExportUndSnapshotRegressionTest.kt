@@ -107,7 +107,7 @@ class ExportUndSnapshotRegressionTest {
             val steine = (0 until rects.length).map { rects.item(it) as org.w3c.dom.Element }
                 .filter { it.getAttribute("data-typ") == "stein" }
             assertEquals(r.schichten.asReversed().map { it.nummer.toString() }, steine.map { it.getAttribute("data-schicht") })
-            val cut = steine.single { it.getAttribute("fill") == "#ef5350" }
+            val cut = steine.single { it.getAttribute("fill") == "#ffc66d" }
             assertEquals(if (position == SchnittPosition.OBEN) r.anzahlSchichten.toString() else "1", cut.getAttribute("data-schicht"))
             assertTrue(svg.contains("(Geschnitten)"))
             assertFalse(svg.contains("data-typ=\"obere-fuge\""))
