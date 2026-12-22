@@ -47,7 +47,7 @@ class ExportValidationInstrumentedTest {
 
             val svgEn = MauerWerkExporter.generiereSvgSkizze(eingabe, ergebnis)
             assertTrue("SVG must not be empty", svgEn.isNotEmpty())
-            assertTrue("SVG must contain MauerWerk", svgEn.contains("MauerWerk"))
+            assertTrue("SVG must contain Wand-Skizze", svgEn.contains("Wand-Skizze"))
 
             val pdfFile = MauerWerkExporter.generierePdf(isolatedContext, eingabe, ergebnis)
             assertTrue("PDF file must exist under EN locale", pdfFile.exists() && pdfFile.length() > 0)
