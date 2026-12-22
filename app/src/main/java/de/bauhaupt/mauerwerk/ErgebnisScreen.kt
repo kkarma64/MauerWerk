@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
@@ -354,10 +353,8 @@ fun ErgebnisScreen(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 TopAppBar(title = { Text(stringResource(R.string.ergebnis_title)) },
-                    navigationIcon = {
-                        IconButton(onClick = onZurueckClick) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
+                    actions = {
+                        ZurueckTextAktion(onClick = onZurueckClick)
                     })
             }
         ) { padding ->
@@ -420,12 +417,8 @@ fun ErgebnisScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.ergebnis_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onZurueckClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
-                },
                 actions = {
+                    ZurueckTextAktion(onClick = onZurueckClick)
                     IconButton(onClick = { zeigeExportDialog = true }) {
                         Icon(Icons.Default.Share, contentDescription = stringResource(R.string.export_label))
                     }

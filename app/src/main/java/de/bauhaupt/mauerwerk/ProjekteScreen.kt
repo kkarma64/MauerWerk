@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
@@ -63,10 +62,8 @@ fun ProjekteScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.projekte_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onZurueckClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
+                actions = {
+                    ZurueckTextAktion(onClick = onZurueckClick)
                 }
             )
         }

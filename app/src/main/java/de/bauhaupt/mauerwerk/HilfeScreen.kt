@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -23,10 +22,8 @@ fun HilfeScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.hilfe_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onZurueckClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
+                actions = {
+                    ZurueckTextAktion(onClick = onZurueckClick)
                 }
             )
         }

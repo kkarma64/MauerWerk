@@ -7,14 +7,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -167,10 +165,8 @@ fun EinstellungenScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.einstellungen_title)) },
-                navigationIcon = {
-                    IconButton(onClick = { handleCancel() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
+                actions = {
+                    ZurueckTextAktion(onClick = { handleCancel() })
                 }
             )
         }
@@ -189,17 +185,17 @@ fun EinstellungenScreen(
                 Erscheinungsbild.HELL -> stringResource(R.string.appearance_light)
                 Erscheinungsbild.DUNKEL -> stringResource(R.string.appearance_dark)
             }
-            Card(onClick = { erscheinungDialog = true }, modifier = Modifier.fillMaxWidth()) {
+            MauerWerkKarte(onClick = { erscheinungDialog = true }, modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    EinstellungsTitel(Icons.Default.DarkMode, stringResource(R.string.appearance_title))
+                    AbschnittTitel(Icons.Default.DarkMode, stringResource(R.string.appearance_title))
                     Text(stringResource(R.string.appearance_current, erscheinungLabel),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    EinstellungsTitel(Icons.Default.Tune, stringResource(R.string.fugenregeln_title))
+                    AbschnittTitel(Icons.Default.Tune, stringResource(R.string.fugenregeln_title))
 
                     OutlinedTextField(
                         value = sichtTolText,
@@ -236,20 +232,21 @@ fun EinstellungenScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        TextButton(onClick = { handleCancel() }) {
+                        TextButton(onClick = { handleCancel() }, modifier = Modifier.heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.cancel))
                         }
                         Spacer(Modifier.width(8.dp))
-                        Button(onClick = { handleApply() }) {
-                            Text(stringResource(R.string.apply))
-                        }
+                        MauerWerkPrimaerButton(
+                            text = stringResource(R.string.apply),
+                            onClick = { handleApply() }
+                        )
                     }
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    EinstellungsTitel(Icons.Default.Language, stringResource(R.string.language_title))
+                    AbschnittTitel(Icons.Default.Language, stringResource(R.string.language_title))
 
                     ExposedDropdownMenuBox(
                         expanded = expanded,
@@ -286,9 +283,9 @@ fun EinstellungenScreen(
                 }
             }
 
-            Card(modifier = Modifier.fillMaxWidth()) {
+            MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    EinstellungsTitel(Icons.Default.Folder, stringResource(R.string.export_folder_title))
+                    AbschnittTitel(Icons.Default.Folder, stringResource(R.string.export_folder_title))
                     Text(stringResource(R.string.export_folder_path, exportOrdner), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -368,10 +365,3 @@ fun EinstellungenScreen(
     }
 }
 
-@Composable
-private fun EinstellungsTitel(icon: ImageVector, text: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
-        Text(text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-    }
-}
