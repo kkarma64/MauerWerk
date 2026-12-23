@@ -89,7 +89,7 @@ class ProjektBackupTest {
             // Zusammenfuehren setzt die Umbenennung auf den Backup-Stand
             // zurueck und behaelt das lokale Projekt.
             assertEquals(SaveResult.SUCCESS, storeB.benenneProjektUm(idA, "Umbenannt"))
-            val lokalEingabe = eingabe(365, 2030)
+            val lokalEingabe = eingabe(240, 2030)
             assertEquals(
                 SaveResult.SUCCESS,
                 storeB.speichereProjekt("Nur lokal", lokalEingabe, SchichtBerechnung.berechne(lokalEingabe))
@@ -97,7 +97,7 @@ class ProjektBackupTest {
             assertEquals(2, storeB.projekte.size)
 
             val zusammengefuert = storeB.importiereBackup(backup, false)
-            assertTrue(zusammengefuehrt.erfolgreich)
+            assertTrue(zusammengefuert.erfolgreich)
             assertEquals(1, zusammengefuert.importiert)
             assertEquals(0, zusammengefuert.uebersprungen)
             assertEquals(2, storeB.projekte.size)
@@ -129,7 +129,7 @@ class ProjektBackupTest {
             val storeA = storeMitProjekt(dirA, "Aus Backup", 240, 1250)
             val backup = storeA.backupJson()!!
 
-            val storeB = storeMitProjekt(dirB, "Lokales Projekt", 365, 2030)
+            val storeB = storeMitProjekt(dirB, "Lokales Projekt", 240, 2030)
             val lokalId = storeB.projekte.single().id
 
             val ergebnis = storeB.importiereBackup(backup, ersetzen = true)
