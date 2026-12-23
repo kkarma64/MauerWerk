@@ -43,9 +43,8 @@ class ProjektBackupTest {
             val storeA = storeMitProjekt(dirA, "Backup-Test", 240, 1250)
             val original = storeA.projekte.single()
 
-            val backup = storeA.backupJson()
-            assertNotNull(backup)
-            assertTrue(backup!!.contains("MauerWerk-Projektbackup"))
+            val backup = storeA.backupJson()!!
+            assertTrue(backup.contains("MauerWerk-Projektbackup"))
             assertTrue(backup.contains(original.id))
             assertTrue(backup.contains("Backup-Test"))
 
