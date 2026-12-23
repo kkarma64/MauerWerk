@@ -102,3 +102,100 @@ jobs:
             app/build/reports/androidTests/
             app/build/outputs/androidTest-results/
           if-no-files-found: warn
+  release-smoke:
+    # Installiert die optimierte Release-APK (R8) auf einem Emulator und
+    # startet sie. Ein Startabsturz der Release-Variante (wie der
+    # IllegalAccessError in androidx.startup bei 1.2.0) wird so rot,
+    # obwohl Debug-Build und Unit-Tests gruen bleiben.
+    name: Release smoke test
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download release APK from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: android-reports
+          path: smoke-input
+      - name: Install SDK packages (API 35)
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ]; then SDK_ROOT=/usr/local/lib/android/sdk; fi
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          echo "Using sdkmanager: $SDKMANAGER"
+          CDIR="$(dirname "$(dirname "$SDKMANAGER")")"
+          ln -sfn "$CDIR" "$SDK_ROOT/cmdline-tools/latest" || true
+          echo "$CDIR/bin" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --channel=3 "platforms;android-35" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          script: |
+            set -x
+            SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+            if [ -z "$SDK_ROOT" ]; then SDK_ROOT=/usr/local/lib/android/sdk; fi
+            export PATH="$SDK_ROOT/platform-tools:$SDK_ROOT/emulator:$PATH"
+            APK="$(find "${GITHUB_WORKSPACE:-.}/smoke-input" -name 'app-release.apk' -type f | head -n 1)"
+            if [ -z "$APK" ]; then
+              echo "::error::Keine Release-APK im Build-Artefakt gefunden."
+              exit 1
+            fi
+            echo "Release-APK: $APK"
+            APKSIGNER=""
+            for CANDIDATE in "$SDK_ROOT/build-tools/36.0.0/apksigner" "$SDK_ROOT"/build-tools/*/apksigner; do
+              if [ -x "$CANDIDATE" ]; then APKSIGNER="$CANDIDATE"; break; fi
+            done
+            if [ -z "$APKSIGNER" ] || ! "$APKSIGNER" verify "$APK" > /dev/null 2>&1; then
+              echo "::warning::Release-APK ist nicht signiert (kein Secret verfuegbar) - Smoke-Test wird uebersprungen."
+              exit 0
+            fi
+            adb wait-for-device
+            for ATTEMPT in $(seq 1 60); do
+              BOOTED="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+              if [ "$BOOTED" = "1" ]; then break; fi
+              sleep 2
+            done
+            adb install -r "$APK"
+            adb logcat -c
+            adb shell am start -W -n de.bauhaupt.mauerwerk/.MainActivity || true
+            sleep 5
+            adb shell screencap -p /sdcard/mauerwerk-smoke.png || true
+            adb pull /sdcard/mauerwerk-smoke.png ./mauerwerk-smoke.png || true
+            adb logcat -d > mauerwerk-smoke-logcat.txt || true
+            PID="$(adb shell pidof de.bauhaupt.mauerwerk 2>/dev/null | tr -d '\r' | tr -d ' ')"
+            if [ -z "$PID" ]; then
+              echo "::error::App-Prozess laeuft nach dem Start nicht (Startabsturz?)."
+              exit 1
+            fi
+            if grep -A 8 "FATAL EXCEPTION" mauerwerk-smoke-logcat.txt | grep -q "de.bauhaupt.mauerwerk"; then
+              echo "::error::FATAL EXCEPTION von MauerWerk im Logcat gefunden."
+              exit 1
+            fi
+            VORDERGRUND="$(adb shell dumpsys activity activities 2>/dev/null | grep -m 1 "topResumedActivity" || true)"
+            echo "Vordergrund: $VORDERGRUND"
+            case "$VORDERGRUND" in
+              *de.bauhaupt.mauerwerk*) ;;
+              *) echo "::error::MauerWerk ist nicht die Vordergrund-Aktivitaet."; exit 1 ;;
+            esac
+            echo "Release-Smoke-Test erfolgreich (PID $PID)."
+      - name: Upload smoke diagnostics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-smoke-diagnostics
+          path: |
+            mauerwerk-smoke.png
+            mauerwerk-smoke-logcat.txt
+          if-no-files-found: ignore
