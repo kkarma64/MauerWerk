@@ -7,6 +7,27 @@ MauerWerk führt in wenigen Schritten vom Wandaufbau zur fertigen Schichtliste:
 Wandstärke → Steinformat → Höhenart (Öffnungs- oder Brüstungsmaß) →
 Eingabe (Zielhöhe, Mauerwerksart, obere Fuge) → Ergebnis.
 
+## Screenshots
+
+| Start | Wandstärke |
+|---|---|
+| <img src="docs/screenshots/01-start.png" alt="Startbildschirm" width="320"> | <img src="docs/screenshots/02-wandstaerke.png" alt="Wandstärke wählen" width="320"> |
+
+| Steinformat | Höhenart |
+|---|---|
+| <img src="docs/screenshots/03-steinformat.png" alt="Steinformat wählen" width="320"> | <img src="docs/screenshots/05-hoehenart.png" alt="Höhenart wählen" width="320"> |
+
+| Maßeingabe | Ergebnis – Übersicht |
+|---|---|
+| <img src="docs/screenshots/07-masseingabe.png" alt="Maßeingabe" width="320"> | <img src="docs/screenshots/08-ergebnis-uebersicht.png" alt="Ergebnis Übersicht" width="320"> |
+
+| Ergebnis – Skizze | Einstellungen |
+|---|---|
+| <img src="docs/screenshots/09-ergebnis-skizze.png" alt="Ergebnis Skizze" width="320"> | <img src="docs/screenshots/10-einstellungen.png" alt="Einstellungen" width="320"> |
+
+Weitere Bilder (Steinformat-Übersicht, Höhenmaße nach DIN 4172, Hilfe &
+Dokumentation) liegen im Ordner [`docs/screenshots`](docs/screenshots).
+
 ## Funktionen
 
 - **Geführter Rechner** mit Auswahlkarten, Live-Vorschau der Kennwerte
