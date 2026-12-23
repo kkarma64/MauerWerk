@@ -6,8 +6,27 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.util.zip.ZipInputStream
+import javax.xml.parsers.DocumentBuilderFactory
 
 class XlsxExportTest {
+
+    private fun eintraegeVon(bytes: ByteArray): Map<String, String> {
+        val eintraege = mutableMapOf<String, String>()
+        ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
+            var eintrag = zip.nextEntry
+            while (eintrag != null) {
+                eintraege[eintrag.name] = zip.readBytes().toString(Charsets.UTF_8)
+                eintrag = zip.nextEntry
+            }
+        }
+        return eintraege
+    }
+
+    private fun istWohlgeformtesXml(xml: String): Boolean {
+        DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            .parse(ByteArrayInputStream(xml.toByteArray(Charsets.UTF_8)))
+        return true
+    }
 
     @Test
     fun xlsxAusCsvEnthaeltZeilenUndEscapetXml() {
@@ -17,14 +36,7 @@ class XlsxExportTest {
         assertEquals(0x50.toByte(), bytes[0])
         assertEquals(0x4B.toByte(), bytes[1])
 
-        val eintraege = mutableMapOf<String, String>()
-        ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
-            var eintrag = zip.nextEntry
-            while (eintrag != null) {
-                eintraege[eintrag.name] = zip.readBytes().toString(Charsets.UTF_8)
-                eintrag = zip.nextEntry
-            }
-        }
+        val eintraege = eintraegeVon(bytes)
         assertTrue(eintraege.containsKey("[Content_Types].xml"))
         assertTrue(eintraege.containsKey("xl/workbook.xml"))
         val blatt = eintraege.getValue("xl/worksheets/sheet1.xml")
@@ -35,33 +47,48 @@ class XlsxExportTest {
     }
 
     @Test
-    fun xlsxIstOptischGestaltet() {
-        val csv = "Format;3DF (240 x 175)\nWandst\u00e4rke;24,0 cm\n" +
-            "Zeilentyp;Schicht-Nr.;Schnittstatus;Schichth\u00f6he [cm];Kumulativh\u00f6he [cm];Obere Fuge [cm]\n" +
-            "Schicht;1;voll;1,20;1,2;\nSchicht;2;geschnitten;0,80;2,0;\n"
-        val bytes = XlsxExport.generiereAusCsv(csv)
-
-        val eintraege = mutableMapOf<String, String>()
-        ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
-            var eintrag = zip.nextEntry
-            while (eintrag != null) {
-                eintraege[eintrag.name] = zip.readBytes().toString(Charsets.UTF_8)
-                eintrag = zip.nextEntry
-            }
-        }
-
-        // Styles mit Vorlage-Farben sind enthalten und verdrahtet.
-        val styles = eintraege.getValue("xl/styles.xml")
-        assertTrue(styles.contains("FF8B5C00")) // Primaerocher (Kopfzeile)
-        assertTrue(styles.contains("FFF0E4CF")) // Sand (Schluessel-Beschriftungen)
-        assertTrue(eintraege.getValue("[Content_Types].xml").contains("/xl/styles.xml"))
-        assertTrue(eintraege.getValue("xl/_rels/workbook.xml.rels").contains("styles.xml"))
-
+    fun xlsxMitKopfzeileHatTitelFreezeMergesUndDrucktitel() {
+        val csv = "Format;3DF (24,0 \u00d7 11,3 \u00d7 7,1 cm)\n" +
+            "Wandst\u00e4rke;24,0 cm\n" +
+            "Zeilentyp;Schicht-Nr.;Schnittstatus;Schichth\u00f6he [cm];" +
+            "Kumulativh\u00f6he [cm];Obere Fuge [cm]\n" +
+            "Schicht;1;voll;11,30;11,3;\n" +
+            "Obere Fuge;;;;125,0;1,20\n" +
+            "HINWEIS: Fugenanpassung durchgef\u00fchrt\n" +
+            "Die Berechnungslogik w\u00e4hlte eine geringf\u00fcgige Fugenanpassung, " +
+            "um die lichte \u00d6ffnungsh\u00f6he ma\u00dfhaltig zu erreichen.\n"
+        val eintraege = eintraegeVon(XlsxExport.generiereAusCsv(csv))
         val blatt = eintraege.getValue("xl/worksheets/sheet1.xml")
-        assertTrue(blatt.contains("<cols>")) // Spaltenbreiten
-        assertTrue(blatt.contains("s=\"1\"")) // Kopfzeilen-Format
-        assertTrue(blatt.contains("s=\"2\"")) // Beschriftungs-Format
-        assertTrue(blatt.contains("<autoFilter ref=\"A3:F5\"/>"))
-        assertTrue(blatt.contains("orientation=\"landscape\""))
+        val workbook = eintraege.getValue("xl/workbook.xml")
+        val styles = eintraege.getValue("xl/styles.xml")
+
+        // Inhalte bleiben erhalten, Titel ist zusammengefasst.
+        assertTrue(blatt.contains("Format: 3DF"))
+        assertTrue(blatt.contains("Wandst\u00e4rke"))
+        assertTrue(blatt.contains("24,0 cm"))
+        assertTrue(blatt.contains("Obere Fuge"))
+        assertTrue(blatt.contains("HINWEIS: Fugenanpassung durchgef\u00fchrt"))
+
+        // Titel, Stammdaten-Wert und HINWEIS-Zeilen sind zusammengefasst.
+        assertTrue(blatt.contains("<mergeCell ref=\"A1:F1\""))
+        assertTrue(blatt.contains("<mergeCell ref=\"B2:F2\""))
+        assertTrue(blatt.contains("<mergeCell ref=\"A6:F6\""))
+
+        // Kopfzeile (Zeile 3) ist eingefroren, Gitternetz aus.
+        assertTrue(blatt.contains("<pane ySplit=\"3\" topLeftCell=\"A4\""))
+        assertTrue(blatt.contains("showGridLines=\"0\""))
+
+        // Dunkler Titelbalken mit 16-pt-Schrift in den Styles.
+        assertTrue(styles.contains("FF543800"))
+        assertTrue(styles.contains("<sz val=\"16\""))
+
+        // Drucktitel (Kopfzeile Zeile 3) und Druckbereich in der Arbeitsmappe.
+        assertTrue(workbook.contains("_xlnm.Print_Titles"))
+        assertTrue(workbook.contains("\$3:\$3"))
+        assertTrue(workbook.contains("_xlnm.Print_Area"))
+
+        // Beide XML-Dokumente sind wohlgeformt (parse wirft sonst).
+        assertTrue(istWohlgeformtesXml(blatt))
+        assertTrue(istWohlgeformtesXml(workbook))
     }
 }
