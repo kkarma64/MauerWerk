@@ -49,7 +49,11 @@ android {
             }
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                // Phase-4-Release-Fix: kotlin.**/kotlinx.** NICHT optimieren -
+                // sonst macht R8 aus Kotlin-Standardklassen package-private
+                // Namen und androidx.startup crasht beim Start
+                // (IllegalAccessError in ProcessLifecycleInitializer).
+                packageScope = setOf("androidx.**")
             }
         }
     }

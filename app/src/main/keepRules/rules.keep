@@ -19,3 +19,10 @@
     public static ** valueOf(java.lang.String);
     <fields>;
 }
+
+# Release-Fix (Startabsturz): App-Startup-Initializer werden per
+# ServiceLoader (META-INF/services) instanziiert. Klassen und ihre
+# Mitgliedschaften vor Umbenennung/Entfernung schuetzen, damit
+# androidx.startup sie wie im Debug-Build findet.
+-keep class androidx.startup.InitializationProvider { *; }
+-keep class * implements androidx.startup.Initializer { *; }
