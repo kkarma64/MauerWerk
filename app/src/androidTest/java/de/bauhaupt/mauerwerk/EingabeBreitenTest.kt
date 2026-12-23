@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
@@ -32,6 +33,9 @@ class EingabeBreitenTest {
     private var gemesseneBreiteDp = -1
 
     private fun eingabeSetzen() {
+        // Vor setContent erzeugen: Lint verbietet ViewModel-Konstruktion
+        // in Composables (ViewModelConstructorInComposable, Phase-4-Fix 2).
+        val viewModel = MauerWerkViewModel(SavedStateHandle(emptyMap()))
         compose.setContent {
             gemesseneBreiteDp = LocalConfiguration.current.screenWidthDp
             MaterialTheme {
@@ -40,7 +44,7 @@ class EingabeBreitenTest {
                         wandstaerkeMm = 240,
                         format = SteinFormat.DREI_DF,
                         hoehenart = Hoehenart.OEFFNUNG,
-                        viewModel = MauerWerkViewModel(SavedStateHandle(emptyMap())),
+                        viewModel = viewModel,
                         onZurueckClick = {},
                         onBerechnenClick = { _, _, _ -> }
                     )
