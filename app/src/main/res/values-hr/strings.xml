@@ -252,6 +252,17 @@
 Trenutačni popis projekata bit će zamijenjen. Postojeće datoteke prvo se spremaju. Nastaviti?</string>
     <string name="recovery_delete_confirm">Izbrisati arhivsku kopiju %1$s? Mogu se brisati samo identične kopije; najmanje jedna ostaje.</string>
     <string name="recovery_delete_failed">Brisanje nije uspjelo ili je ovo posljednja identična kopija.</string>
+    <string name="backup_export">Izvezi sigurnosnu kopiju</string>
+    <string name="backup_import">Uvezi sigurnosnu kopiju</string>
+    <string name="backup_export_done">Sigurnosna kopija je spremljena.</string>
+    <string name="backup_failed">Sigurnosna kopija nije uspjela.</string>
+    <string name="backup_invalid">Datoteka nije važeća MauerWerk sigurnosna kopija.</string>
+    <string name="backup_import_title">Uvoz sigurnosne kopije</string>
+    <string name="backup_import_summary">Pronađeno projekata: %1$d (%2$d novih, %3$d već postojećih – bit će ažurirano).</string>
+    <string name="backup_import_merge">Spoji</string>
+    <string name="backup_import_replace">Zamijeni</string>
+    <string name="backup_import_replace_msg">Zamjena briše sve trenutne projekte. Prethodno se interno arhiviraju i mogu se vratiti putem „Upravljanje kopijama“.</string>
+    <string name="backup_import_done">Preuzeto projekata: %1$d, preskočeno: %2$d.</string>
     <string name="pdf_previous">Prethodna</string>
     <string name="pdf_next">Sljedeća</string>
     <string name="pdf_page_count">Stranica %1$d od %2$d</string>

@@ -15,12 +15,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.InputStream
 import java.text.DateFormat
+import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,6 +50,9 @@ fun ProjekteScreen(
     var recoveryBestaetigung by remember { mutableStateOf<SicherungsKandidat?>(null) }
     var loeschBestaetigung by remember { mutableStateOf<SicherungsKandidat?>(null) }
     var operationLaeuft by remember { mutableStateOf(false) }
+    var importText by remember { mutableStateOf<String?>(null) }
+    var importVorschau by remember { mutableStateOf<BackupVorschau?>(null) }
+    var ersetzenBestaetigung by remember { mutableStateOf(false) }
 
     fun sicherungenOeffnen() {
         scope.launch {
@@ -56,6 +67,95 @@ fun ProjekteScreen(
 
     val strDeleteError = stringResource(R.string.delete_error_toast)
     val strRenameError = stringResource(R.string.rename_error_toast)
+    val strBackupExportDone = stringResource(R.string.backup_export_done)
+    val strBackupFailed = stringResource(R.string.backup_failed)
+    val strBackupInvalid = stringResource(R.string.backup_invalid)
+    val strBackupImportDone = stringResource(R.string.backup_import_done)
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri: Uri? ->
+        if (uri != null) {
+            scope.launch {
+                operationLaeuft = true
+                try {
+                    val json = ProjektRepository.backupJson(context)
+                    val geschrieben = if (json == null) {
+                        false
+                    } else {
+                        withContext(Dispatchers.IO) {
+                            try {
+                                context.contentResolver.openOutputStream(uri)?.use {
+                                    it.write(json.toByteArray(Charsets.UTF_8))
+                                    true
+                                } ?: false
+                            } catch (_: Exception) {
+                                false
+                            }
+                        }
+                    }
+                    Toast.makeText(
+                        context,
+                        if (geschrieben) strBackupExportDone else strBackupFailed,
+                        Toast.LENGTH_LONG
+                    ).show()
+                } finally { operationLaeuft = false }
+            }
+        }
+    }
+
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            scope.launch {
+                operationLaeuft = true
+                try {
+                    val text = withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)
+                            ?.use { leseTextBegrenzt(it) }
+                    }
+                    val vorschau = if (text == null) null else ProjektRepository.backupVorschau(context, text)
+                    if (text == null || vorschau == null) {
+                        Toast.makeText(context, strBackupInvalid, Toast.LENGTH_LONG).show()
+                    } else {
+                        importText = text
+                        importVorschau = vorschau
+                    }
+                } catch (_: Exception) {
+                    Toast.makeText(context, strBackupInvalid, Toast.LENGTH_LONG).show()
+                } finally { operationLaeuft = false }
+            }
+        }
+    }
+
+    fun exportStarten() {
+        val name = "MauerWerk_Backup_" +
+            SimpleDateFormat("yyyyMMdd_HHmm", Locale.GERMANY).format(Date()) + ".json"
+        exportLauncher.launch(name)
+    }
+
+    fun importAusfuehren(ersetzen: Boolean) {
+        val text = importText ?: return
+        scope.launch {
+            operationLaeuft = true
+            try {
+                val ergebnis = ProjektRepository.importiereBackup(context, text, ersetzen)
+                importText = null
+                importVorschau = null
+                ersetzenBestaetigung = false
+                if (ergebnis.erfolgreich) {
+                    Toast.makeText(
+                        context,
+                        String.format(locale, strBackupImportDone, ergebnis.importiert, ergebnis.uebersprungen),
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else {
+                    Toast.makeText(context, strBackupFailed, Toast.LENGTH_LONG).show()
+                }
+            } finally { operationLaeuft = false }
+        }
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -95,6 +195,25 @@ fun ProjekteScreen(
 
             OutlinedButton(onClick = { sicherungenOeffnen() }, enabled = !operationLaeuft) {
                 Text(stringResource(R.string.recovery_manage))
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = { exportStarten() },
+                    enabled = !operationLaeuft && loadError == null && ProjektRepository.projekte.isNotEmpty(),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(stringResource(R.string.backup_export))
+                }
+                OutlinedButton(
+                    onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+                    enabled = !operationLaeuft && loadError == null,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(stringResource(R.string.backup_import))
+                }
             }
             if (operationLaeuft) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             if (ProjektRepository.projekte.isEmpty() && loadError == null) {
@@ -292,6 +411,79 @@ fun ProjekteScreen(
         )
     }
 
+    if (importVorschau != null && importText != null && !ersetzenBestaetigung) {
+        val vorschau = importVorschau!!
+        AlertDialog(
+            onDismissRequest = {
+                if (!operationLaeuft) {
+                    importText = null
+                    importVorschau = null
+                }
+            },
+            title = { Text(stringResource(R.string.backup_import_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.backup_import_summary,
+                        vorschau.gesamt,
+                        vorschau.neueProjekte,
+                        vorschau.bereitsVorhanden
+                    )
+                )
+            },
+            confirmButton = {
+                Row {
+                    TextButton(
+                        onClick = { ersetzenBestaetigung = true },
+                        enabled = !operationLaeuft
+                    ) {
+                        Text(
+                            stringResource(R.string.backup_import_replace),
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    Button(
+                        onClick = { importAusfuehren(false) },
+                        enabled = !operationLaeuft
+                    ) {
+                        Text(stringResource(R.string.backup_import_merge))
+                    }
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        importText = null
+                        importVorschau = null
+                    },
+                    enabled = !operationLaeuft
+                ) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
+    if (ersetzenBestaetigung && importText != null) {
+        AlertDialog(
+            onDismissRequest = { if (!operationLaeuft) ersetzenBestaetigung = false },
+            title = { Text(stringResource(R.string.backup_import_replace)) },
+            text = { Text(stringResource(R.string.backup_import_replace_msg)) },
+            confirmButton = {
+                Button(
+                    onClick = { importAusfuehren(true) },
+                    enabled = !operationLaeuft,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text(stringResource(R.string.backup_import_replace))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { ersetzenBestaetigung = false },
+                    enabled = !operationLaeuft
+                ) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
+
     loeschProjekt?.let { projekt ->
         AlertDialog(
             onDismissRequest = { if (!operationLaeuft) loeschProjekt = null },
@@ -363,4 +555,19 @@ fun ProjekteScreen(
             }
         )
     }
+}
+
+/** Liest eine Backup-Datei streamend mit Groessenlimit (10 MB), statt sie komplett zu laden. */
+private fun leseTextBegrenzt(input: InputStream, maxBytes: Int = 10_000_000): String {
+    val ausgabe = java.io.ByteArrayOutputStream()
+    val puffer = ByteArray(8192)
+    var gesamt = 0
+    while (true) {
+        val gelesen = input.read(puffer)
+        if (gelesen < 0) break
+        gesamt += gelesen
+        require(gesamt <= maxBytes) { "Backup zu gross" }
+        ausgabe.write(puffer, 0, gelesen)
+    }
+    return ausgabe.toByteArray().toString(Charsets.UTF_8)
 }

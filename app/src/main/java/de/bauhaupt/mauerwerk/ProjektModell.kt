@@ -38,6 +38,23 @@ data class SicherungsKandidat(
     val anzahlProjekte: Int?, val ungueltigeSnapshots: Int?
 )
 
+/**
+ * Ergebnis der Vorpruefung eines Backup-Imports: Wie viele Projekte die
+ * Datei enthaelt und wie viele davon beim Zusammenfuehren neu waeren.
+ */
+data class BackupVorschau(
+    val gesamt: Int,
+    val neueProjekte: Int,
+    val bereitsVorhanden: Int,
+    val ohneSnapshot: Int
+)
+
+data class BackupImportErgebnis(
+    val erfolgreich: Boolean,
+    val importiert: Int,
+    val uebersprungen: Int
+)
+
 class ProjektRepositoryStore(private val rootDir: File) {
     // Das Store wird ausschließlich seriell auf dem IO-Dispatcher verwendet.
     val projekte = mutableListOf<BerechnungsProjekt>()
@@ -410,6 +427,146 @@ class ProjektRepositoryStore(private val rootDir: File) {
             return SaveResult.ERROR
         }
     }
+
+    /**
+     * Wrapper fuer den Datei-Export: Das Array entspricht exakt der
+     * internen Datei (inkl. unbekannter Felder), dazu Metadaten.
+     * null, wenn gerade kein sicherer Stand exportierbar ist.
+     */
+    fun backupJson(): String? {
+        init()
+        if (loadError != null) return null
+        return try {
+            val file = getFile()
+            val array = if (file.isFile) JSONArray(file.readText(Charsets.UTF_8)) else JSONArray()
+            leseProjekte(array.toString()) // vollstaendig pruefen, bevor exportiert wird
+            JSONObject().apply {
+                put("format", "MauerWerk-Projektbackup")
+                put("version", 1)
+                put("exportedAt", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.GERMANY).format(Date()))
+                put("projekte", array)
+            }.toString(2)
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun parseBackup(jsonText: String): Pair<List<BerechnungsProjekt>, Map<String, String>> {
+        val text = jsonText.trimStart('\uFEFF').trim()
+        require(text.isNotEmpty()) { "Leeres Backup" }
+        val arrayString = if (text.startsWith("[")) {
+            // Auch das reine interne Format (JSONArray) wird als Backup akzeptiert.
+            text
+        } else {
+            val obj = JSONObject(text)
+            require(obj.optString("format") == "MauerWerk-Projektbackup") { "Unbekanntes Backup-Format" }
+            require(obj.optInt("version", 0) == 1) { "Unbekannte Backup-Version" }
+            obj.getJSONArray("projekte").toString()
+        }
+        val geparst = leseProjekte(arrayString)
+        require(geparst.first.isNotEmpty()) { "Backup ohne Projekte" }
+        return geparst
+    }
+
+    /** Zaehlt fuer den Import-Dialog, ohne etwas zu veraendern. */
+    fun backupVorschau(jsonText: String): BackupVorschau? {
+        init()
+        if (loadError != null) return null
+        return try {
+            val (importierte, _) = parseBackup(jsonText)
+            val vorhandeneIds = projekte.map { it.id }.toSet()
+            val neu = importierte.count { it.id !in vorhandeneIds }
+            BackupVorschau(
+                gesamt = importierte.size,
+                neueProjekte = neu,
+                bereitsVorhanden = importierte.size - neu,
+                ohneSnapshot = importierte.count { it.ergebnisSnapshot == null }
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Uebernimmt ein Backup. Bei ersetzen=true wird die aktuelle Liste
+     * durch das Backup ersetzt, nachdem der vorherige Stand intern
+     * archiviert wurde (rueckholbar ueber die Sicherungsauswahl).
+     * Sonst (Zusammenfuehren) werden fehlende Projekte hinzugefuegt und
+     * vorhandene auf den Backup-Stand aktualisiert; nur lokal vorhandene
+     * Projekte bleiben erhalten.
+     */
+    fun importiereBackup(jsonText: String, ersetzen: Boolean): BackupImportErgebnis {
+        init()
+        if (loadError != null) return BackupImportErgebnis(false, 0, 0)
+        val (importierte, originalImportiert) = try {
+            parseBackup(jsonText)
+        } catch (_: Exception) {
+            return BackupImportErgebnis(false, 0, 0)
+        }
+        val alteProjekte = projekte.toList()
+        val alteOriginale = originalObjekte.toMap()
+        fun rollback() {
+            projekte.clear()
+            projekte.addAll(alteProjekte)
+            originalObjekte.clear()
+            originalObjekte.putAll(alteOriginale)
+        }
+        return try {
+            if (ersetzen) {
+                sichereKandidaten()
+                projekte.clear()
+                projekte.addAll(importierte)
+                originalObjekte.clear()
+                originalObjekte.putAll(originalImportiert)
+                if (!speichereAufFestplatte()) {
+                    rollback()
+                    BackupImportErgebnis(false, 0, 0)
+                } else {
+                    BackupImportErgebnis(true, importierte.size, 0)
+                }
+            } else {
+                // Zusammenfuehren: Fehlende Projekte werden hinzugefuegt,
+                // vorhandene mit gleicher ID auf den Backup-Stand gesetzt
+                // (z. B. eine Umbenennung wird zurueckgesetzt), nur lokal
+                // vorhandene Projekte bleiben erhalten. Vorher wird der
+                // aktuelle Stand intern archiviert.
+                val brauchtAenderung = importierte.any { projekt ->
+                    val index = projekte.indexOfFirst { it.id == projekt.id }
+                    index < 0 || projekte[index] != projekt
+                }
+                if (brauchtAenderung) {
+                    sichereKandidaten()
+                }
+                var uebernommen = 0
+                var uebersprungen = 0
+                for (projekt in importierte) {
+                    val index = projekte.indexOfFirst { it.id == projekt.id }
+                    if (index < 0) {
+                        projekte.add(projekt)
+                        originalImportiert[projekt.id]?.let { originalObjekte[projekt.id] = it }
+                        uebernommen++
+                    } else if (projekte[index] != projekt) {
+                        projekte[index] = projekt
+                        originalImportiert[projekt.id]?.let { originalObjekte[projekt.id] = it }
+                        uebernommen++
+                    } else {
+                        uebersprungen++
+                    }
+                }
+                if (uebernommen == 0) {
+                    BackupImportErgebnis(true, 0, uebersprungen)
+                } else if (!speichereAufFestplatte()) {
+                    rollback()
+                    BackupImportErgebnis(false, 0, 0)
+                } else {
+                    BackupImportErgebnis(true, uebernommen, uebersprungen)
+                }
+            }
+        } catch (_: Exception) {
+            rollback()
+            BackupImportErgebnis(false, 0, 0)
+        }
+    }
 }
 
 object ProjektRepository {
@@ -456,4 +613,10 @@ object ProjektRepository {
         ausfuehren(context) { it.loescheProjekt(projekt) }
     suspend fun benenneProjektUm(context: Context, id: String, neuerName: String): SaveResult =
         ausfuehren(context) { it.benenneProjektUm(id, neuerName) }
+    suspend fun backupJson(context: Context): String? =
+        ausfuehren(context) { it.backupJson() }
+    suspend fun backupVorschau(context: Context, jsonText: String): BackupVorschau? =
+        ausfuehren(context) { it.backupVorschau(jsonText) }
+    suspend fun importiereBackup(context: Context, jsonText: String, ersetzen: Boolean): BackupImportErgebnis =
+        ausfuehren(context) { it.importiereBackup(jsonText, ersetzen) }
 }

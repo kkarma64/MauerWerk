@@ -252,6 +252,17 @@
 Текущий список проектов будет заменён. Существующие файлы сначала сохранятся. Продолжить?</string>
     <string name="recovery_delete_confirm">Удалить архивную копию %1$s? Можно удалить только идентичные копии; как минимум одна останется.</string>
     <string name="recovery_delete_failed">Удаление не удалось или это последняя идентичная копия.</string>
+    <string name="backup_export">Экспортировать резервную копию</string>
+    <string name="backup_import">Импортировать резервную копию</string>
+    <string name="backup_export_done">Резервная копия сохранена.</string>
+    <string name="backup_failed">Не удалось создать резервную копию.</string>
+    <string name="backup_invalid">Файл не является действительной резервной копией MauerWerk.</string>
+    <string name="backup_import_title">Импорт резервной копии</string>
+    <string name="backup_import_summary">Найдено проектов: %1$d (%2$d новых, %3$d уже присутствуют – будут обновлены).</string>
+    <string name="backup_import_merge">Объединить</string>
+    <string name="backup_import_replace">Заменить</string>
+    <string name="backup_import_replace_msg">Замена удаляет все текущие проекты. Перед этим они архивируются внутри приложения, и их можно восстановить через «Управление копиями».</string>
+    <string name="backup_import_done">Импортировано проектов: %1$d, пропущено: %2$d.</string>
     <string name="pdf_previous">Назад</string>
     <string name="pdf_next">Далее</string>
     <string name="pdf_page_count">Страница %1$d из %2$d</string>

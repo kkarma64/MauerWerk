@@ -252,6 +252,17 @@
 Bieżąca lista projektów zostanie zastąpiona. Najpierw zostaną zabezpieczone istniejące pliki. Kontynuować?</string>
     <string name="recovery_delete_confirm">Usunąć kopię %1$s? Można usuwać tylko identyczne kopie; co najmniej jedna pozostanie.</string>
     <string name="recovery_delete_failed">Usuwanie nie powiodło się lub jest to ostatnia identyczna kopia.</string>
+    <string name="backup_export">Eksportuj kopię zapasową</string>
+    <string name="backup_import">Importuj kopię zapasową</string>
+    <string name="backup_export_done">Kopia zapasowa zapisana.</string>
+    <string name="backup_failed">Nie udało się wykonać kopii zapasowej.</string>
+    <string name="backup_invalid">Plik nie jest prawidłową kopią zapasową MauerWerk.</string>
+    <string name="backup_import_title">Import kopii zapasowej</string>
+    <string name="backup_import_summary">Znalezionych projektów: %1$d (%2$d nowych, %3$d już obecnych – zostaną zaktualizowane).</string>
+    <string name="backup_import_merge">Połącz</string>
+    <string name="backup_import_replace">Zamień</string>
+    <string name="backup_import_replace_msg">Zamiana usuwa wszystkie bieżące projekty. Zostają one wcześniej zarchiwizowane wewnętrznie i można je przywrócić w sekcji „Zarządzaj kopiami”.</string>
+    <string name="backup_import_done">Importowane projekty: %1$d, pominięte: %2$d.</string>
     <string name="pdf_previous">Poprzednia</string>
     <string name="pdf_next">Następna</string>
     <string name="pdf_page_count">Strona %1$d z %2$d</string>

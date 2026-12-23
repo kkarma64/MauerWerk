@@ -252,6 +252,17 @@
 The current project list will be replaced. Existing files are backed up first. Continue?</string>
     <string name="recovery_delete_confirm">Delete archive copy %1$s? Only identical copies can be deleted; at least one remains.</string>
     <string name="recovery_delete_failed">Deletion failed or this is the last identical copy.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_export_done">Backup saved.</string>
+    <string name="backup_failed">Backup failed.</string>
+    <string name="backup_invalid">This file is not a valid MauerWerk backup.</string>
+    <string name="backup_import_title">Import backup</string>
+    <string name="backup_import_summary">%1$d projects found: %2$d new, %3$d already present (will be updated).</string>
+    <string name="backup_import_merge">Merge</string>
+    <string name="backup_import_replace">Replace</string>
+    <string name="backup_import_replace_msg">Replacing deletes all current projects. They are backed up internally first and can be restored via “Manage backups”.</string>
+    <string name="backup_import_done">%1$d projects imported, %2$d skipped.</string>
     <string name="pdf_previous">Previous</string>
     <string name="pdf_next">Next</string>
     <string name="pdf_page_count">Page %1$d of %2$d</string>

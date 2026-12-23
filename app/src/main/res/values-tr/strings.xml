@@ -252,6 +252,17 @@
 Mevcut proje listesi değiştirilecek. Mevcut dosyalar önce yedeklenir. Devam edilsin mi?</string>
     <string name="recovery_delete_confirm">%1$s arşiv kopyası silinsin mi? Yalnızca aynı kopyalar silinebilir; en az biri kalır.</string>
     <string name="recovery_delete_failed">Silme başarısız veya bu son aynı kopya.</string>
+    <string name="backup_export">Yedeği dışa aktar</string>
+    <string name="backup_import">Yedeği içe aktar</string>
+    <string name="backup_export_done">Yedek kaydedildi.</string>
+    <string name="backup_failed">Yedek oluşturulamadı.</string>
+    <string name="backup_invalid">Bu dosya geçerli bir MauerWerk yedeği değil.</string>
+    <string name="backup_import_title">Yedeği içe aktar</string>
+    <string name="backup_import_summary">Bulunan projeler: %1$d (%2$d yeni, %3$d zaten mevcut – güncellenecek).</string>
+    <string name="backup_import_merge">Birleştir</string>
+    <string name="backup_import_replace">Değiştir</string>
+    <string name="backup_import_replace_msg">Değiştirme tüm geçerli projeleri siler. Önceden dahili olarak arşivlenirler ve “Yedekleri yönet” üzerinden geri yüklenebilirler.</string>
+    <string name="backup_import_done">İçe aktarılan projeler: %1$d, atlanan: %2$d.</string>
     <string name="pdf_previous">Önceki</string>
     <string name="pdf_next">Sonraki</string>
     <string name="pdf_page_count">Sayfa %1$d / %2$d</string>

@@ -252,6 +252,17 @@
 Тековниот список на проекти ќе се замени. Постојните датотеки прво се зачувуваат. Да се продолжи?</string>
     <string name="recovery_delete_confirm">Да се избрише архивската копија %1$s? Може да се избришат само идентични копии; најмалку една останува.</string>
     <string name="recovery_delete_failed">Бришењето не успеа или ова е последната идентична копија.</string>
+    <string name="backup_export">Извези резервна копија</string>
+    <string name="backup_import">Увези резервна копија</string>
+    <string name="backup_export_done">Резервната копија е зачувана.</string>
+    <string name="backup_failed">Резервната копија не успеа.</string>
+    <string name="backup_invalid">Датотеката не е валидна резервна копија на MauerWerk.</string>
+    <string name="backup_import_title">Увоз на резервна копија</string>
+    <string name="backup_import_summary">Пронајдени проекти: %1$d (%2$d нови, %3$d веќе постојат – ќе се ажурираат).</string>
+    <string name="backup_import_merge">Спој</string>
+    <string name="backup_import_replace">Замени</string>
+    <string name="backup_import_replace_msg">Замената ги брише сите тековни проекти. Претходно се архивираат интерно и можат да се вратат преку „Управување со копии“.</string>
+    <string name="backup_import_done">Преземени проекти: %1$d, прескокнати: %2$d.</string>
     <string name="pdf_previous">Претходна</string>
     <string name="pdf_next">Следна</string>
     <string name="pdf_page_count">Страница %1$d од %2$d</string>

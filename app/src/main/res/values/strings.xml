@@ -265,6 +265,17 @@
 Die aktuelle Projektliste wird ersetzt. Vorhandene Dateien werden vorher gesichert. Fortfahren?</string>
     <string name="recovery_delete_confirm">Archivkopie %1$s löschen? Nur identische Kopien dürfen gelöscht werden; mindestens eine bleibt erhalten.</string>
     <string name="recovery_delete_failed">Löschen fehlgeschlagen oder diese Datei ist die letzte identische Kopie.</string>
+    <string name="backup_export">Backup exportieren</string>
+    <string name="backup_import">Backup importieren</string>
+    <string name="backup_export_done">Backup gespeichert.</string>
+    <string name="backup_failed">Backup fehlgeschlagen.</string>
+    <string name="backup_invalid">Die Datei ist kein gültiges MauerWerk-Backup.</string>
+    <string name="backup_import_title">Backup importieren</string>
+    <string name="backup_import_summary">%1$d Projekte gefunden: %2$d neu, %3$d vorhanden (werden aktualisiert).</string>
+    <string name="backup_import_merge">Zusammenführen</string>
+    <string name="backup_import_replace">Ersetzen</string>
+    <string name="backup_import_replace_msg">Ersetzen löscht alle aktuellen Projekte. Sie werden vorher intern gesichert und lassen sich über „Sicherungen verwalten“ zurückholen.</string>
+    <string name="backup_import_done">%1$d Projekte übernommen, %2$d übersprungen.</string>
     <string name="pdf_previous">Zurück</string>
     <string name="pdf_next">Weiter</string>
     <string name="pdf_page_count">Seite %1$d von %2$d</string>

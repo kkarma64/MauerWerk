@@ -264,6 +264,17 @@
 Поточний список проєктів буде замінено. Наявні файли спочатку буде збережено. Продовжити?</string>
     <string name="recovery_delete_confirm">Видалити архівну копію %1$s? Можна видаляти лише ідентичні копії; принаймні одна залишиться.</string>
     <string name="recovery_delete_failed">Не вдалося видалити або це остання ідентична копія.</string>
+    <string name="backup_export">Експортувати резервну копію</string>
+    <string name="backup_import">Імпортувати резервну копію</string>
+    <string name="backup_export_done">Резервну копію збережено.</string>
+    <string name="backup_failed">Не вдалося створити резервну копію.</string>
+    <string name="backup_invalid">Файл не є дійсною резервною копією MauerWerk.</string>
+    <string name="backup_import_title">Імпорт резервної копії</string>
+    <string name="backup_import_summary">Знайдено проєктів: %1$d (%2$d нових, %3$d уже наявних – буде оновлено).</string>
+    <string name="backup_import_merge">Об’єднати</string>
+    <string name="backup_import_replace">Замінити</string>
+    <string name="backup_import_replace_msg">Заміна видаляє всі поточні проєкти. Попередньо їх архівують усередині застосунку, і їх можна відновити через «Керування копіями».</string>
+    <string name="backup_import_done">Імпортовано проєктів: %1$d, пропущено: %2$d.</string>
     <string name="pdf_previous">Назад</string>
     <string name="pdf_next">Далі</string>
     <string name="pdf_page_count">Сторінка %1$d з %2$d</string>

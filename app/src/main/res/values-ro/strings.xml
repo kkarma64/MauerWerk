@@ -252,6 +252,17 @@
 Lista actuală de proiecte va fi înlocuită. Fișierele existente sunt salvate înainte. Continuați?</string>
     <string name="recovery_delete_confirm">Ștergeți copia %1$s? Pot fi șterse doar copii identice; cel puțin una rămâne.</string>
     <string name="recovery_delete_failed">Ștergerea a eșuat sau aceasta este ultima copie identică.</string>
+    <string name="backup_export">Exportă copia de rezervă</string>
+    <string name="backup_import">Importă copia de rezervă</string>
+    <string name="backup_export_done">Copie de rezervă salvată.</string>
+    <string name="backup_failed">Copia de rezervă a eșuat.</string>
+    <string name="backup_invalid">Fișierul nu este o copie de rezervă MauerWerk validă.</string>
+    <string name="backup_import_title">Importul copiei de rezervă</string>
+    <string name="backup_import_summary">Proiecte găsite: %1$d (%2$d noi, %3$d deja prezente – vor fi actualizate).</string>
+    <string name="backup_import_merge">Îmbină</string>
+    <string name="backup_import_replace">Înlocuiește</string>
+    <string name="backup_import_replace_msg">Înlocuirea șterge toate proiectele curente. Ele sunt arhivate intern înainte și pot fi restaurate din „Gestionare copii”.</string>
+    <string name="backup_import_done">Proiecte importate: %1$d, omise: %2$d.</string>
     <string name="pdf_previous">Anterior</string>
     <string name="pdf_next">Următor</string>
     <string name="pdf_page_count">Pagina %1$d din %2$d</string>
