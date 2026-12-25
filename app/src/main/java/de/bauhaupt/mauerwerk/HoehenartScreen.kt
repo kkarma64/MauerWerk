@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -154,16 +155,18 @@ fun HoehenartScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFFDC2626))
                         Card(
                             modifier = Modifier.fillMaxWidth().height(167.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F6F8))
                         ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.skizze_oeffnung),
+                            SkizzenBildMitText(
+                                ressource = R.drawable.skizze_oeffnung,
+                                viewportBreite = 300f,
+                                viewportHoehe = 204f,
+                                beschriftungen = oeffnungBeschriftungen,
                                 contentDescription = stringResource(R.string.oeffnungsmass_title),
-                                modifier = Modifier.fillMaxSize().padding(2.dp),
-                                contentScale = ContentScale.Fit
+                                modifier = Modifier.fillMaxSize().padding(2.dp)
                             )
                         }
                         Text(stringResource(R.string.oeffnungsmass_desc), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Start)
@@ -176,16 +179,18 @@ fun HoehenartScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.secondary)
+                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16A34A))
                         Card(
                             modifier = Modifier.fillMaxWidth().height(147.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F6F8))
                         ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.skizze_bruestung),
+                            SkizzenBildMitText(
+                                ressource = R.drawable.skizze_bruestung,
+                                viewportBreite = 300f,
+                                viewportHoehe = 179f,
+                                beschriftungen = bruestungBeschriftungen,
                                 contentDescription = stringResource(R.string.bruestungsmass_title),
-                                modifier = Modifier.fillMaxSize().padding(2.dp),
-                                contentScale = ContentScale.Fit
+                                modifier = Modifier.fillMaxSize().padding(2.dp)
                             )
                         }
                         Text(stringResource(R.string.bruestungsmass_desc), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Start)
@@ -246,16 +251,18 @@ fun HoehenartScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFFDC2626))
                         Card(
                             modifier = Modifier.fillMaxWidth().height(161.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F6F8))
                         ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.skizze_oeffnung),
+                            SkizzenBildMitText(
+                                ressource = R.drawable.skizze_oeffnung,
+                                viewportBreite = 300f,
+                                viewportHoehe = 204f,
+                                beschriftungen = oeffnungBeschriftungen,
                                 contentDescription = stringResource(R.string.oeffnungsmass_title),
-                                modifier = Modifier.fillMaxSize().padding(2.dp),
-                                contentScale = ContentScale.Fit
+                                modifier = Modifier.fillMaxSize().padding(2.dp)
                             )
                         }
                     }
@@ -272,16 +279,18 @@ fun HoehenartScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.secondary)
+                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16A34A))
                         Card(
                             modifier = Modifier.fillMaxWidth().height(142.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F6F8))
                         ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.skizze_bruestung),
+                            SkizzenBildMitText(
+                                ressource = R.drawable.skizze_bruestung,
+                                viewportBreite = 300f,
+                                viewportHoehe = 179f,
+                                beschriftungen = bruestungBeschriftungen,
                                 contentDescription = stringResource(R.string.bruestungsmass_title),
-                                modifier = Modifier.fillMaxSize().padding(2.dp),
-                                contentScale = ContentScale.Fit
+                                modifier = Modifier.fillMaxSize().padding(2.dp)
                             )
                         }
                     }
@@ -304,7 +313,7 @@ fun HoehenartScreen(
                         Text(
                             text = stringResource(R.string.din_example_oeffnung_title),
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = Color(0xFFDC2626)
                         )
                         Text(
                             text = stringResource(R.string.din_example_oeffnung_text),
@@ -316,7 +325,7 @@ fun HoehenartScreen(
                         Text(
                             text = stringResource(R.string.din_example_bruestung_title),
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.secondary
+                            color = Color(0xFF16A34A)
                         )
                         Text(
                             text = stringResource(R.string.din_example_bruestung_text),
@@ -334,6 +343,84 @@ fun HoehenartScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+
+// Beschriftung auf einer Mini-Skizze (Positionen in Viewport-Einheiten
+// der Vektor-Grafiken: Oeffnung 300x204, Brustung 300x179).
+private data class SkizzenBeschriftung(
+    val text: String,
+    val x: Float,
+    val y: Float,
+    val breite: Float = 0f,
+    val ausrichtung: TextAlign = TextAlign.Start,
+    val farbe: Color,
+    val fett: Boolean = false,
+    val schriftgroesse: Float = 10f
+)
+
+private val oeffnungBeschriftungen = listOf(
+    // Decke / UK-Sturz: Beschriftung in der oberen Platte der Grafik.
+    SkizzenBeschriftung(
+        "Decke / UK Sturz", x = 60f, y = 1f, breite = 180f,
+        ausrichtung = TextAlign.Center, farbe = Color(0xFF17212A), fett = true, schriftgroesse = 9f
+    ),
+    // OK Rohfussboden: weisse Schrift im dunklen Fussbalken wie in der Skizze.
+    SkizzenBeschriftung(
+        "OK Rohfußboden", x = 50f, y = 174f, breite = 200f,
+        ausrichtung = TextAlign.Center, farbe = Color.White, fett = true
+    )
+)
+
+private val bruestungBeschriftungen = listOf(
+    // OK-Brustung an der oberen Abschlusslinie (gruene Linie).
+    SkizzenBeschriftung(
+        "OK-Brüstung", x = -20f, y = 1f, breite = 82f,
+        ausrichtung = TextAlign.End, farbe = Color(0xFF16A34A), fett = true, schriftgroesse = 9f
+    ),
+    SkizzenBeschriftung(
+        "OK Rohfußboden", x = 50f, y = 149f, breite = 200f,
+        ausrichtung = TextAlign.Center, farbe = Color.White, fett = true
+    )
+)
+
+// Zeichnung mit exakt positionierten Beschriftungen: Die Skalierung
+// entspricht ContentScale.Fit der Bilder (300x204 bzw. 300x179).
+@Composable
+private fun SkizzenBildMitText(
+    ressource: Int,
+    viewportBreite: Float,
+    viewportHoehe: Float,
+    beschriftungen: List<SkizzenBeschriftung>,
+    contentDescription: String?,
+    modifier: Modifier = Modifier
+) {
+    BoxWithConstraints(modifier) {
+        val skale = minOf(maxWidth.value / viewportBreite, maxHeight.value / viewportHoehe)
+        val startX = (maxWidth.value - viewportBreite * skale) / 2f
+        val startY = (maxHeight.value - viewportHoehe * skale) / 2f
+        Image(
+            painter = painterResource(id = ressource),
+            contentDescription = contentDescription,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit
+        )
+        beschriftungen.forEach { b ->
+            val mod = Modifier
+                .offset(x = (startX + b.x * skale).dp, y = (startY + b.y * skale).dp)
+                .then(if (b.breite > 0f) Modifier.width((b.breite * skale).dp) else Modifier.wrapContentWidth())
+            Text(
+                text = b.text,
+                color = b.farbe,
+                fontSize = b.schriftgroesse.sp,
+                fontWeight = if (b.fett) FontWeight.Bold else FontWeight.Normal,
+                textAlign = b.ausrichtung,
+                softWrap = false,
+                maxLines = 1,
+                modifier = mod
+            )
         }
     }
 }

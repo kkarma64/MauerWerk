@@ -9,23 +9,27 @@
     <path android:fillColor="#F4F6F8" android:pathData="M 0,0 h 300 v 179 h -300 z" />
 
     <group android:translateY="-30">
-        <!-- Abschlusslinie oben (frei) in Massliniefarbe der Ergebnisskizze auf Höhe der Oberkante des obersten Steins (y=36) -->
-        <path android:strokeColor="#444F58" android:strokeWidth="3" android:pathData="M 70,36 h 160" />
+        <!-- Grüne Abschlusslinie oben (frei) auf Höhe der Oberkante des obersten Steins (OK-Brüstung) auf Höhe der Oberkante des obersten Steins (y=36) -->
+        <path android:strokeColor="#16A34A" android:strokeWidth="3" android:pathData="M 70,36 h 160" />
 
         <!-- Schicht 4 (oben) -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,36 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 97,36 v 32 M 150,36 v 32 M 203,36 v 32" />
         <path android:fillColor="#8B5C00" android:pathData="M 70,68 h 160 v 5 h -160 z" />
 
         <!-- Schicht 3 -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,73 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 123,73 v 32 M 177,73 v 32" />
         <path android:fillColor="#8B5C00" android:pathData="M 70,105 h 160 v 5 h -160 z" />
 
         <!-- Schicht 2 -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,110 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 97,110 v 32 M 150,110 v 32 M 203,110 v 32" />
         <path android:fillColor="#8B5C00" android:pathData="M 70,142 h 160 v 5 h -160 z" />
 
         <!-- Schicht 1 (unten) -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,147 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 123,147 v 32 M 177,147 v 32" />
         <!-- Unterste Lagerfuge (zwischen Rohfußboden und Schicht 1) -->
         <path android:fillColor="#8B5C00" android:pathData="M 70,179 h 160 v 5 h -160 z" />
 
@@ -33,8 +37,8 @@
         <path android:fillColor="#17212A" android:strokeColor="#17212A" android:strokeWidth="1.5" android:pathData="M 50,184 h 200 v 20 h -200 z" />
 
         <!-- Maßlinie rechts (startet oben bei y=36 statt y=30) -->
-        <path android:strokeColor="#444F58" android:strokeWidth="1" android:pathData="M 230,36 h 26 M 230,184 h 26" />
-        <path android:strokeColor="#444F58" android:strokeWidth="1.5" android:pathData="M 243,36 v 144" />
-        <path android:strokeColor="#444F58" android:strokeWidth="2" android:pathData="M 237,44 l 6,-8 l 6,8 M 237,172 l 6,8 l 6,-8" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1" android:pathData="M 230,36 h 52 M 230,184 h 52" />
+        <path android:strokeColor="#16A34A" android:strokeWidth="1.5" android:pathData="M 266,36 v 144" />
+        <path android:strokeColor="#16A34A" android:strokeWidth="2" android:pathData="M 260,44 l 6,-8 l 6,8 M 260,172 l 6,8 l 6,-8" />
     </group>
 </vector>

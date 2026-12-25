@@ -12,23 +12,27 @@
         <!-- Beton Sturz / Decke oben -->
         <path android:fillColor="#E2E8F0" android:strokeColor="#444F58" android:strokeWidth="1.5" android:pathData="M 60,10 h 180 v 20 h -180 z" />
 
-        <!-- Grüne obere Anschlussfuge (Obere Fuge wie in der Ergebnisskizze) -->
-        <path android:fillColor="#376748" android:pathData="M 70,30 h 160 v 6 h -160 z" />
+        <!-- Rote obere Anschlussfuge (Obere Fuge in Rot wie das Öffnungsmaß) -->
+        <path android:fillColor="#DC2626" android:pathData="M 70,30 h 160 v 6 h -160 z" />
 
         <!-- Schicht 4 (oben) -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,36 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 97,36 v 32 M 150,36 v 32 M 203,36 v 32" />
         <path android:fillColor="#8B5C00" android:pathData="M 70,68 h 160 v 5 h -160 z" />
 
         <!-- Schicht 3 -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,73 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 123,73 v 32 M 177,73 v 32" />
         <path android:fillColor="#8B5C00" android:pathData="M 70,105 h 160 v 5 h -160 z" />
 
         <!-- Schicht 2 -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,110 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 97,110 v 32 M 150,110 v 32 M 203,110 v 32" />
         <path android:fillColor="#8B5C00" android:pathData="M 70,142 h 160 v 5 h -160 z" />
 
         <!-- Schicht 1 (unten) -->
         <path android:fillColor="#C6CDD3" android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 70,147 h 160 v 32 h -160 z" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1.2" android:pathData="M 123,147 v 32 M 177,147 v 32" />
         <!-- Unterste Lagerfuge (zwischen Rohfußboden und Schicht 1) -->
         <path android:fillColor="#8B5C00" android:pathData="M 70,179 h 160 v 5 h -160 z" />
 
@@ -36,8 +40,8 @@
         <path android:fillColor="#17212A" android:strokeColor="#17212A" android:strokeWidth="1.5" android:pathData="M 50,184 h 200 v 20 h -200 z" />
 
         <!-- Maßlinie rechts -->
-        <path android:strokeColor="#444F58" android:strokeWidth="1" android:pathData="M 230,30 h 26 M 230,184 h 26" />
-        <path android:strokeColor="#376748" android:strokeWidth="1.5" android:pathData="M 243,34 v 146" />
-        <path android:strokeColor="#376748" android:strokeWidth="2" android:pathData="M 237,42 l 6,-8 l 6,8 M 237,172 l 6,8 l 6,-8" />
+        <path android:strokeColor="#444F58" android:strokeWidth="1" android:pathData="M 230,30 h 52 M 230,184 h 52" />
+        <path android:strokeColor="#DC2626" android:strokeWidth="1.5" android:pathData="M 266,34 v 146" />
+        <path android:strokeColor="#DC2626" android:strokeWidth="2" android:pathData="M 260,42 l 6,-8 l 6,8 M 260,172 l 6,8 l 6,-8" />
     </group>
 </vector>
