@@ -105,20 +105,20 @@ object PngExport {
 
         // Masslinie links mit Masshilfslinien zu OK jeder Schicht
         canvas.drawLine(dimX, wallY, dimX, groundY, massPaint)
-        fun massZuLinie(yy: Float, wertMm: Double) {
+        fun massZuLinie(yy: Float, wertMm: Double, segmentHoehe: Float) {
             canvas.drawLine(dimX - 12f, yy, dimX + 12f, yy, massPaint)
             canvas.drawLine(dimX + 16f, yy, wallX - 10f, yy, hilfsPaint)
             textPaint.textSize = 22f
             textPaint.textAlign = Paint.Align.RIGHT
             textPaint.color = farbe("#444f58")
-            canvas.drawText(cm(wertMm), dimX - 20f, yy - 8f, textPaint)
+            canvas.drawText(cm(wertMm), dimX - 20f, yy + segmentHoehe / 2f + 8f, textPaint)
             textPaint.textAlign = Paint.Align.LEFT
             textPaint.color = farbe("#17212a")
         }
-        if (eingabe.hoehenart == Hoehenart.OEFFNUNG) massZuLinie(wallY, gesamthoehe)
+        if (eingabe.hoehenart == Hoehenart.OEFFNUNG) massZuLinie(wallY, gesamthoehe, obereH)
 
         zeilen.forEach { (schicht, kumHoehe) ->
-            massZuLinie(y, kumHoehe)
+            massZuLinie(y, kumHoehe, steinH + lagerH)
             val fuellung = if (schicht.geschnitten) "#ffc66d" else "#c6cdd3"
             fuellPaint.color = farbe(fuellung)
             canvas.drawRect(RectF(wallX, y, wallX + wallW, y + steinH), fuellPaint)
@@ -144,7 +144,7 @@ object PngExport {
             canvas.drawRect(RectF(wallX, y, wallX + wallW, y + lagerH), konturPaint)
             y += lagerH
         }
-        massZuLinie(groundY, 0.0)
+        massZuLinie(groundY, 0.0, 56f)
 
         fuellPaint.color = farbe("#17212a")
         canvas.drawRect(RectF(wallX - 40f, groundY, wallX + wallW + 40f, groundY + 56f), fuellPaint)

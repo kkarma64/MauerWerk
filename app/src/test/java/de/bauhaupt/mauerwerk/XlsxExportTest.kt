@@ -82,6 +82,23 @@ class XlsxExportTest {
         assertTrue(styles.contains("FF543800"))
         assertTrue(styles.contains("<sz val=\"16\""))
 
+        // Zahlenformate 0 / 0.00 / 0.0 fuer die Spalten B/D/E.
+        assertTrue(styles.contains("<numFmt numFmtId=\"164\" formatCode=\"0\""))
+        assertTrue(styles.contains("<numFmt numFmtId=\"165\" formatCode=\"0.00\""))
+        assertTrue(styles.contains("<numFmt numFmtId=\"166\" formatCode=\"0.0\""))
+        assertTrue(styles.contains("<cellXfs count=\"22\""))
+
+        // Spalten B/D/E der Datenzeilen sind echte Zahlen (kein Text mehr):
+        // Schicht-Zeile (Zeile 4) ohne Band, Obere-Fuge-Zeile (Zeile 5).
+        assertTrue(blatt.contains("<c r=\"B4\" s=\"13\"><v>1</v></c>"))
+        assertTrue(blatt.contains("<c r=\"D4\" s=\"14\"><v>11.30</v></c>"))
+        assertTrue(blatt.contains("<c r=\"E4\" s=\"15\"><v>11.3</v></c>"))
+        assertTrue(blatt.contains("<c r=\"E5\" s=\"21\"><v>125.0</v></c>"))
+        assertFalse(blatt.contains(">11,30</t>"))
+        assertFalse(blatt.contains(">11,3</t>"))
+        // Spalte F bleibt Text.
+        assertTrue(blatt.contains(">1,20</t>"))
+
         // Drucktitel (Kopfzeile Zeile 3) und Druckbereich in der Arbeitsmappe.
         assertTrue(workbook.contains("_xlnm.Print_Titles"))
         assertTrue(workbook.contains("\$3:\$3"))
@@ -90,5 +107,6 @@ class XlsxExportTest {
         // Beide XML-Dokumente sind wohlgeformt (parse wirft sonst).
         assertTrue(istWohlgeformtesXml(blatt))
         assertTrue(istWohlgeformtesXml(workbook))
+        assertTrue(istWohlgeformtesXml(styles))
     }
 }

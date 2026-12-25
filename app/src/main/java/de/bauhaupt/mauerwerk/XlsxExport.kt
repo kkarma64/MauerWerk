@@ -5,9 +5,12 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * Minimales XLSX (Office Open XML) ohne neue Abhaengigkeit: Inhalte exakt
- * wie der CSV-Export (deutsch, Dezimalkomma als Text, alle Zellen
- * inlineStr), aber optisch aufbereitet:
+ * Minimales XLSX (Office Open XML) ohne neue Abhaengigkeit: Inhalte wie
+ * der CSV-Export (deutsch). Die Zahlenspalten B (Schicht-Nr.), D
+ * (Schichthoehe) und E (Kumulativhoehe) der Datenzeilen sind echte
+ * Zahlen mit den Formaten 0 / 0.00 / 0.0 statt Text (Anzeige wie im
+ * CSV); alle uebrigen Zellen bleiben Text (inlineStr). Optisch
+ * aufbereitet:
  * - Titelbalken (Zeile 1, Format + Dimensionen) dunkelbraun, weiss,
  *   16 pt fett, ueber die Tabellenbreite zusammengefasst,
  * - Stammdaten-Zeilen (Wandstaerke, Mauerwerksart, ...) mit fetter
@@ -89,9 +92,13 @@ object XlsxExport {
     // Zellformate (cellXfs): 0=Standard, 1=Tabellenkopf, 2=Schluessel-
     // Beschriftung, 3=Schluessel-Wert, 4=Daten links, 5=Daten rechts,
     // 6=Band links, 7=Band rechts, 8=Titel, 9=bes. Zeile links,
-    // 10=bes. Zeile rechts, 11=Hinweis fett, 12=Hinweis kursiv.
+    // 10=bes. Zeile rechts, 11=Hinweis fett, 12=Hinweis kursiv,
+    // 13=Daten links Zahlformat 0, 14=Daten rechts 0.00,
+    // 15=Daten rechts 0.0, 16=Band links 0, 17=Band rechts 0.00,
+    // 18=Band rechts 0.0, 19=bes. Zeile links 0,
+    // 20=bes. Zeile rechts 0.00, 21=bes. Zeile rechts 0.0.
     private fun stylesXml(): String = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="6"><font><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font><font><b/><sz val="16"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font><font><i/><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF8B5C00"/><bgColor rgb="FF8B5C00"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF0E4CF"/><bgColor rgb="FFF0E4CF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF7F0DF"/><bgColor rgb="FFF7F0DF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF543800"/><bgColor rgb="FF543800"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBF7EE"/><bgColor rgb="FFFBF7EE"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD6CBB8"/></left><right style="thin"><color rgb="FFD6CBB8"/></right><top style="thin"><color rgb="FFD6CBB8"/></top><bottom style="thin"><color rgb="FFD6CBB8"/></bottom><diagonal/></border><border><left style="thin"><color rgb="FFD6CBB8"/></left><right style="thin"><color rgb="FFD6CBB8"/></right><top style="thin"><color rgb="FFD6CBB8"/></top><bottom style="medium"><color rgb="FF543800"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="4" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="5" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>"""
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="0"/><numFmt numFmtId="165" formatCode="0.00"/><numFmt numFmtId="166" formatCode="0.0"/></numFmts><fonts count="6"><font><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font><font><b/><sz val="16"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font><font><i/><sz val="11"/><name val="Calibri"/><color rgb="FF17212A"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF8B5C00"/><bgColor rgb="FF8B5C00"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF0E4CF"/><bgColor rgb="FFF0E4CF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF7F0DF"/><bgColor rgb="FFF7F0DF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF543800"/><bgColor rgb="FF543800"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBF7EE"/><bgColor rgb="FFFBF7EE"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD6CBB8"/></left><right style="thin"><color rgb="FFD6CBB8"/></right><top style="thin"><color rgb="FFD6CBB8"/></top><bottom style="thin"><color rgb="FFD6CBB8"/></bottom><diagonal/></border><border><left style="thin"><color rgb="FFD6CBB8"/></left><right style="thin"><color rgb="FFD6CBB8"/></right><top style="thin"><color rgb="FFD6CBB8"/></top><bottom style="medium"><color rgb="FF543800"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="22"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="4" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="5" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="165" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="166" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="165" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="166" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>"""
 
     private fun blattXml(zeilen: List<List<String>>): String {
         val kopfIndex = zeilen.indexOfFirst { it.firstOrNull() == "Zeilentyp" }
@@ -216,7 +223,20 @@ object XlsxExport {
                             istBand -> if (feldIndex >= 3) 7 else 6
                             else -> if (feldIndex >= 3) 5 else 4
                         }
-                        zelle(sb, zellRef(feldIndex, zeileNr), stil, feld)
+                        // Spalten B (1), D (3) und E (4) der Datenzeilen als
+                        // echte Zahlen; Kopfzeile und Textspalten bleiben
+                        // Text (inlineStr), Anzeige via Zahlenformat.
+                        val zahlStil = if (istKopf || kopfIndex < 0) -1 else when (feldIndex) {
+                            1 -> if (istObereFuge) 19 else if (istBand) 16 else 13
+                            3 -> if (istObereFuge) 20 else if (istBand) 17 else 14
+                            4 -> if (istObereFuge) 21 else if (istBand) 18 else 15
+                            else -> -1
+                        }
+                        if (zahlStil >= 0) {
+                            zahlOderText(sb, zellRef(feldIndex, zeileNr), stil, zahlStil, feld, feldIndex, zeileNr)
+                        } else {
+                            zelle(sb, zellRef(feldIndex, zeileNr), stil, feld)
+                        }
                     }
                 }
             }
@@ -248,6 +268,29 @@ object XlsxExport {
             .append("\" t=\"inlineStr\"><is><t xml:space=\"preserve\">")
             .append(xmlText(text))
             .append("</t></is></c>")
+    }
+
+    // Echte Zahlzelle fuer die Spalten B/D/E: Wert mit Dezimalpunkt in
+    // <v> (deutsches Dezimalkomma aus dem CSV wird zu "."). Leer ergibt
+    // eine formatierte leere Zelle (Rahmen/Fuellung bleiben), ein nicht
+    // parsebarer Inhalt faellt auf die Textzelle zurueck.
+    private fun zahlOderText(
+        sb: StringBuilder, referenz: String, stilText: Int, stilZahl: Int,
+        feld: String, spalte: Int, zeileNr: Int
+    ) {
+        val roh = feld.trim()
+        if (roh.isEmpty()) {
+            leereZelle(sb, spalte, zeileNr, stilZahl)
+            return
+        }
+        val normalisiert = roh.replace(",", ".")
+        if (normalisiert.matches(Regex("-?\\d+(\\.\\d+)?"))) {
+            sb.append("<c r=\"").append(referenz)
+                .append("\" s=\"").append(stilZahl)
+                .append("\"><v>").append(normalisiert).append("</v></c>")
+        } else {
+            zelle(sb, referenz, stilText, feld)
+        }
     }
 
     private fun leereZelle(sb: StringBuilder, spalte: Int, zeilenNr: Int, stil: Int) {

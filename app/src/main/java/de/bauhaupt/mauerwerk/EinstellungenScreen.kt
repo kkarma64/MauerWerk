@@ -190,19 +190,6 @@ fun EinstellungenScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            val erscheinungLabel = when (erscheinung) {
-                Erscheinungsbild.SYSTEM -> stringResource(R.string.appearance_system)
-                Erscheinungsbild.HELL -> stringResource(R.string.appearance_light)
-                Erscheinungsbild.DUNKEL -> stringResource(R.string.appearance_dark)
-            }
-            MauerWerkKarte(onClick = { erscheinungDialog = true }, modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    AbschnittTitel(Icons.Default.DarkMode, stringResource(R.string.appearance_title))
-                    Text(stringResource(R.string.appearance_current, erscheinungLabel),
-                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-
             MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     AbschnittTitel(Icons.Default.Update, stringResource(R.string.update_title))
@@ -223,6 +210,59 @@ fun EinstellungenScreen(
                         }
                         Text(stringResource(if (updateLaeuft) R.string.update_checking else R.string.update_check_button))
                     }
+                }
+            }
+
+            MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AbschnittTitel(Icons.Default.Language, stringResource(R.string.language_title))
+
+                    ExposedDropdownMenuBox(
+                        expanded = expanded,
+                        onExpandedChange = { expanded = !expanded },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        OutlinedTextField(
+                            value = selectedLanguageLabel,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text(stringResource(R.string.language_title)) },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true).fillMaxWidth()
+                        )
+                        ExposedDropdownMenu(
+                            expanded = expanded,
+                            onDismissRequest = { expanded = false }
+                        ) {
+                            languages.forEach { (label, tag) ->
+                                DropdownMenuItem(
+                                    text = { Text(label) },
+                                    onClick = {
+                                        expanded = false
+                                        if (tag.isEmpty()) {
+                                            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+                                        } else {
+                                            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            val erscheinungLabel = when (erscheinung) {
+                Erscheinungsbild.SYSTEM -> stringResource(R.string.appearance_system)
+                Erscheinungsbild.HELL -> stringResource(R.string.appearance_light)
+                Erscheinungsbild.DUNKEL -> stringResource(R.string.appearance_dark)
+            }
+
+            MauerWerkKarte(onClick = { erscheinungDialog = true }, modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    AbschnittTitel(Icons.Default.DarkMode, stringResource(R.string.appearance_title))
+                    Text(stringResource(R.string.appearance_current, erscheinungLabel),
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
 
@@ -278,52 +318,13 @@ fun EinstellungenScreen(
             }
 
             MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AbschnittTitel(Icons.Default.Language, stringResource(R.string.language_title))
-
-                    ExposedDropdownMenuBox(
-                        expanded = expanded,
-                        onExpandedChange = { expanded = !expanded },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        OutlinedTextField(
-                            value = selectedLanguageLabel,
-                            onValueChange = {},
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.language_title)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true).fillMaxWidth()
-                        )
-                        ExposedDropdownMenu(
-                            expanded = expanded,
-                            onDismissRequest = { expanded = false }
-                        ) {
-                            languages.forEach { (label, tag) ->
-                                DropdownMenuItem(
-                                    text = { Text(label) },
-                                    onClick = {
-                                        expanded = false
-                                        if (tag.isEmpty()) {
-                                            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
-                                        } else {
-                                            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
-                                        }
-                                    }
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     AbschnittTitel(Icons.Default.Folder, stringResource(R.string.export_folder_title))
                     Text(stringResource(R.string.export_folder_path, exportOrdner), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
 
-            OutlinedButton(
+                        OutlinedButton(
                 onClick = onNavigiereZuHilfe,
                 modifier = Modifier.fillMaxWidth()
             ) {

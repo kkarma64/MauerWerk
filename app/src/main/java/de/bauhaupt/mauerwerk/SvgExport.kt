@@ -53,22 +53,22 @@ object SvgExport {
 
         // Masslinie links: von OK Rohfussboden bis zur obersten Kante
         sb.append("<line x1=\"$dimX\" y1=\"$wallY\" x2=\"$dimX\" y2=\"$groundY\" stroke=\"#444f58\" stroke-width=\"1.5\"/>\n")
-        fun massZuLinie(y: Int, wertMm: Double) {
+        fun massZuLinie(y: Int, wertMm: Double, segmentHoehe: Int) {
             sb.append("<line x1=\"${dimX - 6}\" y1=\"$y\" x2=\"${dimX + 6}\" y2=\"$y\" stroke=\"#444f58\" stroke-width=\"1.5\"/>\n")
             sb.append("<line x1=\"${dimX + 8}\" y1=\"$y\" x2=\"${wallX - 6}\" y2=\"$y\" stroke=\"#8a9199\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/>\n")
-            sb.append("<text x=\"$dimLabelX\" y=\"${y - 4}\" font-size=\"11\" text-anchor=\"end\" fill=\"#444f58\">${cm(wertMm)}</text>\n")
+            sb.append("<text x=\"$dimLabelX\" y=\"${y + segmentHoehe / 2 + 4}\" font-size=\"11\" text-anchor=\"end\" fill=\"#444f58\">${cm(wertMm)}</text>\n")
         }
 
         var y = wallY
         if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
-            massZuLinie(wallY, gesamthoehe)
+            massZuLinie(wallY, gesamthoehe, jointHeight)
             sb.append("<rect data-typ=\"obere-fuge\" x=\"$wallX\" y=\"$y\" width=\"$wallW\" height=\"24\" fill=\"#376748\" stroke=\"#444f58\"/>\n")
             sb.append("<text x=\"${wallX + 8}\" y=\"${y + 16}\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">Obere Fuge</text>\n")
             sb.append("<text x=\"${wallX + wallW - 8}\" y=\"${y + 16}\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"end\">${cm(obereFuge.toDouble(), 2)}</text>\n")
             y += jointHeight
         }
         zeilen.forEach { (schicht, kumHoehe) ->
-            massZuLinie(y, kumHoehe)
+            massZuLinie(y, kumHoehe, steinHeight + lagerHeight)
             val color = if (schicht.geschnitten) "#ffc66d" else "#c6cdd3"
             val nummer = String.format(Locale.ROOT, "%02d", schicht.nummer)
             sb.append("<rect data-typ=\"stein\" data-schicht=\"${schicht.nummer}\" x=\"$wallX\" y=\"$y\" width=\"$wallW\" height=\"$steinHeight\" fill=\"$color\" stroke=\"#444f58\"/>\n")
@@ -86,7 +86,7 @@ object SvgExport {
             sb.append("<rect data-typ=\"lagerfuge\" data-schicht=\"${schicht.nummer}\" x=\"$wallX\" y=\"$y\" width=\"$wallW\" height=\"$lagerHeight\" fill=\"#8b5c00\" stroke=\"#444f58\" stroke-width=\"0.5\"/>\n")
             y += lagerHeight
         }
-        massZuLinie(groundY, 0.0)
+        massZuLinie(groundY, 0.0, 28)
         sb.append("<rect data-typ=\"rohfussboden\" x=\"${wallX - 24}\" y=\"$groundY\" width=\"${wallW + 48}\" height=\"28\" fill=\"#17212a\"/>\n")
         sb.append("<text x=\"${wallX + wallW / 2}\" y=\"${groundY + 18}\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">OK Rohfußboden (0,0 cm)</text>\n")
         fun legende(x: Int, ly: Int, color: String, text: String) {

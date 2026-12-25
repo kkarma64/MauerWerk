@@ -185,7 +185,7 @@ fun WandSkizzeView(
                                 }
                                 Text(
                                     text = formatiresMm(gesamthoeheMm),
-                                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = massSpalte - massLinieX + 8.dp),
+                                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = massSpalte - massLinieX + 8.dp),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = massFarbe,
@@ -240,7 +240,7 @@ fun WandSkizzeView(
                                 }
                                 Text(
                                     text = formatiresMm(kumHoehe),
-                                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 3.dp, end = massSpalte - massLinieX + 8.dp),
+                                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = massSpalte - massLinieX + 8.dp),
                                     fontSize = 10.sp,
                                     fontWeight = if (istAusgewaehlt) FontWeight.Bold else FontWeight.Medium,
                                     color = massFarbe,
@@ -316,7 +316,7 @@ fun WandSkizzeView(
                             }
                             Text(
                                 text = formatiresMm(0.0),
-                                modifier = Modifier.align(Alignment.TopEnd).padding(top = 3.dp, end = massSpalte - massLinieX + 8.dp),
+                                modifier = Modifier.align(Alignment.CenterEnd).padding(end = massSpalte - massLinieX + 8.dp),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = massFarbe,

@@ -12,7 +12,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -145,18 +144,20 @@ fun HoehenartScreen(
                         stringResource(R.string.dialog_wall_dim_title),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
                         Card(
                             modifier = Modifier.fillMaxWidth().height(167.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.skizze_oeffnung),
@@ -165,7 +166,7 @@ fun HoehenartScreen(
                                 contentScale = ContentScale.Fit
                             )
                         }
-                        Text(stringResource(R.string.oeffnungsmass_desc), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                        Text(stringResource(R.string.oeffnungsmass_desc), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Start)
                     }
 
                     Spacer(Modifier.height(8.dp))
@@ -173,12 +174,12 @@ fun HoehenartScreen(
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16A34A))
+                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.secondary)
                         Card(
                             modifier = Modifier.fillMaxWidth().height(147.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.skizze_bruestung),
@@ -187,7 +188,7 @@ fun HoehenartScreen(
                                 contentScale = ContentScale.Fit
                             )
                         }
-                        Text(stringResource(R.string.bruestungsmass_desc), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                        Text(stringResource(R.string.bruestungsmass_desc), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Start)
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -235,19 +236,20 @@ fun HoehenartScreen(
                         stringResource(R.string.dialog_din_title),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Start,
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.oeffnungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
                         Card(
                             modifier = Modifier.fillMaxWidth().height(161.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.skizze_oeffnung),
@@ -268,12 +270,12 @@ fun HoehenartScreen(
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        horizontalAlignment = Alignment.Start
                     ) {
-                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16A34A))
+                        Text(stringResource(R.string.bruestungsmass_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.secondary)
                         Card(
                             modifier = Modifier.fillMaxWidth().height(142.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.skizze_bruestung),
@@ -302,7 +304,7 @@ fun HoehenartScreen(
                         Text(
                             text = stringResource(R.string.din_example_oeffnung_title),
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.error
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Text(
                             text = stringResource(R.string.din_example_oeffnung_text),
@@ -314,7 +316,7 @@ fun HoehenartScreen(
                         Text(
                             text = stringResource(R.string.din_example_bruestung_title),
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF16A34A)
+                            color = MaterialTheme.colorScheme.secondary
                         )
                         Text(
                             text = stringResource(R.string.din_example_bruestung_text),
