@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Висинске мере према DIN 4172</string>
     <string name="din_text_oeffnung">Опсег: Горња ивица грубог пода до доње ивице плафона или надвојка.\nЗидате у постојећу границу. Да би горња цигла стала испод, потребно јој је место горе за последњу малтерну фугу (прикључна фуга).</string>
     <string name="din_text_bruestung">Опсег: Горња ивица грубог пода до горње ивице слободног завршетка зида.\nЗид се завршава слободно горе (нпр. парапет, баштенски зид). Изнад нема више слојева – зид се завршава директно са највишом циглом.</string>
-    <string name="din_examples_header">📏 Примери израчунавања (Стандард = 1,00 m / 8 слојева по 12,5 cm):</string>
+    <string name="din_examples_header">Примери израчунавања (Стандард = 1,00 m / 8 слојева по 12,5 cm):</string>
     <string name="din_example_oeffnung_title">• Мера отвора (Светла висина):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm нормална малтерна фуга)\n  98,8 cm / 8 слојева даје висину слоја од 12,35 cm</string>
     <string name="din_example_bruestung_title">• Мера парапета (Висина стуба):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Висина слоја: %s</string>
     <string name="bed_joint_label">Хоризонтална фуга: %s</string>
     <string name="upper_joint_separate">Горња фуга (одвојено): %s</string>
-    <string name="joint_info_header">📐 Информације о фугама</string>
+    <string name="joint_info_header">Информације о фугама</string>
     <string name="no_deviation">Нема одступања од стандардне фуге</string>
     <string name="deviation_to_norm">Одступање од стандардне фуге: %s</string>
-    <string name="calc_formula_header">🧮 Формула за израчунавање</string>
-    <string name="formula_info_oeffnung">ℹ️ Горња фуга за отвор се рачуна додатно и није део последњег слоја.</string>
+    <string name="calc_formula_header">Формула за израчунавање</string>
+    <string name="formula_info_oeffnung">Горња фуга за отвор се рачуна додатно и није део последњег слоја.</string>
     <string name="cut_required">Сечење је потребно</string>
     <string name="no_cut_required">Сечење није потребно</string>
     <string name="cut_height_label">Висина сечења: %s</string>
@@ -98,16 +98,16 @@
     <string name="table_layer_height">Вис. слоја</string>
     <string name="table_cumulative_height">Мера слоја</string>
     <string name="upper_joint_row">Горња фуга</string>
-    <string name="stone_cut">✂ Сечена</string>
+    <string name="stone_cut">Сечена</string>
     <string name="stone_full">Пуна</string>
     <string name="joint_adjustment_note_title">НАПОМЕНА: Извршено прилагођавање фуге</string>
     <string name="joint_adjustment_note_text">Логика прорачуна је одабрала благе корекције фуге за %1$s mm у поређењу са стандардном фугом (%2$s уместо %3$s), како би се циљна мера %4$s достигла тачно.</string>
     <string name="layer_list_footer">0 = Доња ивица најниже хоризонталне фуге. Мера слоја приказује апсолутну висину до горње ивице сваког слоја (заокружено на 1 децималу).</string>
     <string name="export_dialog_title">Извоз и чување</string>
     <string name="export_dialog_text">Изаберите жељене формате:</string>
-    <string name="export_pdf">📄 ПДФ извештај (Листа слојева и подаци)</string>
-    <string name="export_svg">🎨 СГВ скица (Векторска графика)</string>
-    <string name="export_csv">📊 ЦСВ листа слојева (Табела)</string>
+    <string name="export_pdf">ПДФ извештај (Листа слојева и подаци)</string>
+    <string name="export_svg">СГВ скица (Векторска графика)</string>
+    <string name="export_csv">ЦСВ листа слојева (Табела)</string>
     <string name="toast_saved_downloads">Успешно сачувано у Преузимањима!</string>
     <string name="toast_saved_dir">Сачувано у: %s</string>
     <string name="toast_save_error">Грешка при чувању: %s</string>
@@ -206,7 +206,7 @@
     <string name="tolerance_standard">Podrazumevano</string>
     <string name="tolerance_custom">Prilagođeno</string>
     <string name="appearance_title">Izgled</string>
-    <string name="appearance_current">Izaberite režim (trenutno: %s)</string>
+    <string name="appearance_current">Trenutno: %s</string>
     <string name="appearance_dialog_title">Izaberite izgled</string>
     <string name="appearance_system">Sistemski (automatski)</string>
     <string name="appearance_system_desc">Prati sistemska podešavanja</string>
@@ -271,6 +271,6 @@ Trenutni spisak projekata biće zamenjen. Postojeće datoteke se prvo čuvaju. N
     <string name="export_scope_report">Izveštaj</string>
     <string name="export_scope_drawing">Crtež</string>
     <string name="export_scope_data">Podaci</string>
-    <string name="export_png">🖼️ PNG skica (slika)</string>
-    <string name="export_xlsx">📗 XLSX tabela (Excel)</string>
+    <string name="export_png">PNG skica (slika)</string>
+    <string name="export_xlsx">XLSX tabela (Excel)</string>
 </resources>

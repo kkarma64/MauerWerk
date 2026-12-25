@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Višinske mere po DIN 4172</string>
     <string name="din_text_oeffnung">Območje: Zgornji rob surove plošče do spodnjega roba stropa ali preklade.\nZidate v obstoječo mejo. Da bi zgornja opeka spadala spodaj, potrebuje prostor zgoraj za zadnjo malto (priključno fugo).</string>
     <string name="din_text_bruestung">Območje: Zgornji rob surove plošče do zgornjega roba prostega zaključnega zidu.\nZid se zgoraj zaključi prosto (npr. parapet, vrtni zid). Zgoraj ni več slojev – zid se zaključi neposredno z vrhnjo opeko.</string>
-    <string name="din_examples_header">📏 Primeri izračunov (Standard = 1,00 m / 8 slojev po 12,5 cm):</string>
+    <string name="din_examples_header">Primeri izračunov (Standard = 1,00 m / 8 slojev po 12,5 cm):</string>
     <string name="din_example_oeffnung_title">• Mera odprtine (Svetla višina):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm normalna maletna fuga)\n  98,8 cm / 8 slojev daje višino sloja 12,35 cm</string>
     <string name="din_example_bruestung_title">• Mera parapeta (Višina stebra):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Višina sloja: %s</string>
     <string name="bed_joint_label">Ležeča fuga: %s</string>
     <string name="upper_joint_separate">Zgornja fuga (ločeno): %s</string>
-    <string name="joint_info_header">📐 Informacije o fugah</string>
+    <string name="joint_info_header">Informacije o fugah</string>
     <string name="no_deviation">Brez odstopanj od standardne fuge</string>
     <string name="deviation_to_norm">Odstopanje od standardne fuge: %s</string>
-    <string name="calc_formula_header">🧮 Formula za izračun</string>
-    <string name="formula_info_oeffnung">ℹ️ Zgornja fuga za odprtino se izračuna dodatno in ni del zadnjega sloja.</string>
+    <string name="calc_formula_header">Formula za izračun</string>
+    <string name="formula_info_oeffnung">Zgornja fuga za odprtino se izračuna dodatno in ni del zadnjega sloja.</string>
     <string name="cut_required">Potreben rez</string>
     <string name="no_cut_required">Rez ni potreben</string>
     <string name="cut_height_label">Višina reza: %s</string>
@@ -98,16 +98,16 @@
     <string name="table_layer_height">Viš. sloja</string>
     <string name="table_cumulative_height">Mera sloja</string>
     <string name="upper_joint_row">Zgornja fuga</string>
-    <string name="stone_cut">✂ Rezana</string>
+    <string name="stone_cut">Rezana</string>
     <string name="stone_full">Polna</string>
     <string name="joint_adjustment_note_title">OPOMBA: Izvedena prilagoditev fuge</string>
     <string name="joint_adjustment_note_text">Računska logika je izbrala manjšo prilagoditev fuge za %1$s mm v primerjavi s standardno fugo (%2$s namesto %3$s), da bi natančno dosegla %4$s.</string>
     <string name="layer_list_footer">0 = Spodnji rob najnižje ležeče fuge. Mera sloja prikazuje absolutno višino do zgornjega roba vsakega sloja (zaokroženo na 1 decimalko).</string>
     <string name="export_dialog_title">Izvoz in shranjevanje</string>
     <string name="export_dialog_text">Izberite želene formate:</string>
-    <string name="export_pdf">📄 Poročilo PDF (Seznam slojev in podatki)</string>
-    <string name="export_svg">🎨 Skica SVG (Vektorska grafika)</string>
-    <string name="export_csv">📊 Seznam slojev CSV (Tabela)</string>
+    <string name="export_pdf">Poročilo PDF (Seznam slojev in podatki)</string>
+    <string name="export_svg">Skica SVG (Vektorska grafika)</string>
+    <string name="export_csv">Seznam slojev CSV (Tabela)</string>
     <string name="toast_saved_downloads">Uspešno shranjeno v Prenose!</string>
     <string name="toast_saved_dir">Shranjeno v: %s</string>
     <string name="toast_save_error">Napaka pri shranjevanju: %s</string>
@@ -206,7 +206,7 @@
     <string name="tolerance_standard">Privzeto</string>
     <string name="tolerance_custom">Po meri</string>
     <string name="appearance_title">Videz</string>
-    <string name="appearance_current">Izberite način (trenutno: %s)</string>
+    <string name="appearance_current">Trenutno: %s</string>
     <string name="appearance_dialog_title">Izberite videz</string>
     <string name="appearance_system">Sistemsko (samodejno)</string>
     <string name="appearance_system_desc">Sledi sistemskim nastavitvam</string>
@@ -271,6 +271,6 @@ Trenutni seznam projektov bo zamenjan. Obstoječe datoteke se prej shranijo. Nad
     <string name="export_scope_report">Poročilo</string>
     <string name="export_scope_drawing">Risba</string>
     <string name="export_scope_data">Podatki</string>
-    <string name="export_png">🖼️ Skica PNG (slika)</string>
-    <string name="export_xlsx">📗 Razpredelnica XLSX (Excel)</string>
+    <string name="export_png">Skica PNG (slika)</string>
+    <string name="export_xlsx">Razpredelnica XLSX (Excel)</string>
 </resources>

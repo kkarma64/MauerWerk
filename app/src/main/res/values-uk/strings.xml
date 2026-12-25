@@ -60,7 +60,7 @@
     <string name="dialog_din_title">Розміри висоти за DIN 4172</string>
     <string name="din_text_oeffnung">Від верхнього рівня чорнової підлоги до нижнього краю перекриття або перемички.\nМурування виконується в наявному обмеженому просторі. Над верхньою цеглою потрібен простір для останнього розчинного шва.</string>
     <string name="din_text_bruestung">Від верхнього рівня чорнової підлоги до верхнього краю вільної стіни.\nСтіна завершується зверху вільно, наприклад парапет або садовий мур. Верхнього шва немає.</string>
-    <string name="din_examples_header">📏 Приклади розрахунку (базовий розмір = 1,00 м / 8 шарів по 12,5 см):</string>
+    <string name="din_examples_header">Приклади розрахунку (базовий розмір = 1,00 м / 8 шарів по 12,5 см):</string>
     <string name="din_example_oeffnung_title">• Розмір прорізу (чиста висота):</string>
     <string name="din_example_oeffnung_text">  98,8 см (100,0 см − 1,2 см звичайного шва)\n  98,8 см / 8 шарів = висота шару 12,35 см</string>
     <string name="din_example_bruestung_title">• Розмір парапету (висота стовпа):</string>
@@ -87,11 +87,11 @@
     <string name="layer_height_label">Висота шару: %s</string>
     <string name="bed_joint_label">Горизонтальний шов: %s</string>
     <string name="upper_joint_separate">Верхній шов (окремо): %s</string>
-    <string name="joint_info_header">📐 Інформація про шви</string>
+    <string name="joint_info_header">Інформація про шви</string>
     <string name="no_deviation">Відхилення від нормативного шва немає</string>
     <string name="deviation_to_norm">Відхилення від нормативного шва: %s</string>
-    <string name="calc_formula_header">🧮 Формула розрахунку</string>
-    <string name="formula_info_oeffnung">ℹ️ Верхній шов прорізу додається окремо і не входить до останнього шару.</string>
+    <string name="calc_formula_header">Формула розрахунку</string>
+    <string name="formula_info_oeffnung">Верхній шов прорізу додається окремо і не входить до останнього шару.</string>
     <string name="cut_required">Потрібне різання</string>
     <string name="no_cut_required">Різання не потрібне</string>
     <string name="cut_height_label">Висота обрізання: %s</string>
@@ -105,7 +105,7 @@
     <string name="table_layer_height">Висота шару</string>
     <string name="table_cumulative_height">Сумарна висота</string>
     <string name="upper_joint_row">Верхній шов</string>
-    <string name="stone_cut">✂ Обрізана</string>
+    <string name="stone_cut">Обрізана</string>
     <string name="stone_full">Ціла</string>
     <string name="layer_type_cut">Обрізана цегла</string>
     <string name="layer_type_full">Ціла цегла</string>
@@ -113,9 +113,9 @@
     <string name="layer_list_footer">0 = нижній край найнижчого горизонтального шва. Сумарна висота показує висоту до верхнього краю кожного шару, округлену до одного десяткового знака.</string>
     <string name="export_dialog_title">Експорт і збереження</string>
     <string name="export_dialog_text">Виберіть потрібні формати:</string>
-    <string name="export_pdf">📄 Звіт PDF (шари й дані)</string>
-    <string name="export_svg">🎨 Ескіз SVG (векторна графіка)</string>
-    <string name="export_csv">📊 Список шарів CSV (таблиця)</string>
+    <string name="export_pdf">Звіт PDF (шари й дані)</string>
+    <string name="export_svg">Ескіз SVG (векторна графіка)</string>
+    <string name="export_csv">Список шарів CSV (таблиця)</string>
     <string name="toast_saved_downloads">Успішно збережено в завантаженнях!</string>
     <string name="toast_saved_dir">Збережено в: %s</string>
     <string name="toast_save_error">Помилка збереження: %s</string>
@@ -216,7 +216,7 @@
     <string name="tolerance_standard">Стандарт</string>
     <string name="tolerance_custom">Власне значення</string>
     <string name="appearance_title">Вигляд</string>
-    <string name="appearance_current">Оберіть режим (зараз: %s)</string>
+    <string name="appearance_current">Зараз: %s</string>
     <string name="appearance_dialog_title">Оберіть вигляд</string>
     <string name="appearance_system">Системний (автоматично)</string>
     <string name="appearance_system_desc">Відповідає налаштуванням системи</string>
@@ -283,6 +283,6 @@
     <string name="export_scope_report">Звіт</string>
     <string name="export_scope_drawing">Креслення</string>
     <string name="export_scope_data">Дані</string>
-    <string name="export_png">🖼️ Ескіз PNG (зображення)</string>
-    <string name="export_xlsx">📗 Таблиця XLSX (Excel)</string>
+    <string name="export_png">Ескіз PNG (зображення)</string>
+    <string name="export_xlsx">Таблиця XLSX (Excel)</string>
 </resources>

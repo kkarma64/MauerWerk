@@ -457,7 +457,7 @@ fun ErgebnisScreen(
                     onClick = { selectedTab = 3 },
                     text = {
                         Text(
-                            stringResource(R.string.tab_pdf_preview).replace("PDF-", "PDF-\n"),
+                            stringResource(R.string.tab_pdf_preview),
                             softWrap = false,
                             textAlign = TextAlign.Center
                         )

@@ -555,8 +555,10 @@ private val startRasterSchritt = 30.dp
 
 @Composable
 fun MauerwerkSymbol(rasterUrsprung: Offset, modifier: Modifier = Modifier) {
-    val brickColor = Color(0xFFE65100)
-    val markerColor = Color(0xFFFF9800)
+    // Theme-Farben statt fester Orange-Toene: passt zu Titel, Button und
+    // zum Hell-/Dunkel-Modus (Primaer fuer die Steine, Sekundaer fuer den Massstrich).
+    val brickColor = MaterialTheme.colorScheme.primary
+    val markerColor = MaterialTheme.colorScheme.secondary
     var symbolUrsprung by remember { mutableStateOf(Offset.Zero) }
 
     Canvas(

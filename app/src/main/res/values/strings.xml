@@ -60,7 +60,7 @@
     <string name="dialog_din_title">Höhenmaße nach DIN 4172</string>
     <string name="din_text_oeffnung">Bereich: OK Rohfußboden bis UK Decke oder UK Sturz.\nDu mauerst in eine bestehende Begrenzung hinein. Damit der oberste Stein noch darunter passt, braucht er oben Platz für die letzte Mörtelfuge (Anschlussfuge).</string>
     <string name="din_text_bruestung">Bereich: OK Rohfußboden bis OK freier Wandabschluss.\nDie Wand endet oben frei (z. B. Brüstung, Gartenmauer). Obenauf kommt keine weitere Schicht mehr – die Wand schließt direkt mit dem obersten Stein ab.</string>
-    <string name="din_examples_header">📏 Rechenbeispiele (Richtmaß = 1,00 m / 8 Schichten à 12,5 cm):</string>
+    <string name="din_examples_header">Rechenbeispiele (Richtmaß = 1,00 m / 8 Schichten à 12,5 cm):</string>
     <string name="din_example_oeffnung_title">• Öffnungsmaß (Lichte Höhe):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm Normalmörtelfuge)\n  98,8 cm / 8 Schichten ergibt ein Schichtenmaß von 12,35 cm</string>
     <string name="din_example_bruestung_title">• Brüstungsmaß (Pfeilerhöhe):</string>
@@ -87,11 +87,11 @@
     <string name="layer_height_label">Schichthöhe: %s</string>
     <string name="bed_joint_label">Lagerfuge: %s</string>
     <string name="upper_joint_separate">Obere Fuge (separat): %s</string>
-    <string name="joint_info_header">📐 Fugen-Info</string>
+    <string name="joint_info_header">Fugen-Info</string>
     <string name="no_deviation">Keine Abweichung zur Normfuge</string>
     <string name="deviation_to_norm">Abweichung zur Normfuge: %s</string>
-    <string name="calc_formula_header">🧮 Berechnungsformel</string>
-    <string name="formula_info_oeffnung">ℹ️ Die obere Fuge bei einer Öffnung wird zusätzlich gerechnet und ist nicht Teil der letzten Schicht.</string>
+    <string name="calc_formula_header">Berechnungsformel</string>
+    <string name="formula_info_oeffnung">Die obere Fuge bei einer Öffnung wird zusätzlich gerechnet und ist nicht Teil der letzten Schicht.</string>
     <string name="cut_required">Schnitt erforderlich</string>
     <string name="no_cut_required">Kein Schnitt erforderlich</string>
     <string name="cut_height_label">Schnitthöhe: %s</string>
@@ -105,7 +105,7 @@
     <string name="table_layer_height">Schichthöhe</string>
     <string name="table_cumulative_height">Schichtenmaß</string>
     <string name="upper_joint_row">Obere Fuge</string>
-    <string name="stone_cut">✂ Geschnitten</string>
+    <string name="stone_cut">Geschnitten</string>
     <string name="stone_full">Voll</string>
     <string name="layer_type_cut">Geschnittener Stein</string>
     <string name="layer_type_full">Voller Stein</string>
@@ -113,9 +113,9 @@
     <string name="layer_list_footer">0 = Unterkante der untersten Lagerfuge. Das Schichtenmaß zeigt die absolute Höhe bis zur Oberkante jeder Schicht (gerundet auf 1 Dezimalstelle).</string>
     <string name="export_dialog_title">Exportieren &amp; Speichern</string>
     <string name="export_dialog_text">Wähle die gewünschten Formate aus:</string>
-    <string name="export_pdf">📄 PDF-Report (Schichtliste &amp; Daten)</string>
-    <string name="export_svg">🎨 SVG-Skizze (Vektorgrafik)</string>
-    <string name="export_csv">📊 CSV-Schichtliste (Tabelle)</string>
+    <string name="export_pdf">PDF-Report (Schichtliste &amp; Daten)</string>
+    <string name="export_svg">SVG-Skizze (Vektorgrafik)</string>
+    <string name="export_csv">CSV-Schichtliste (Tabelle)</string>
     <string name="toast_saved_downloads">Erfolgreich in Downloads gespeichert!</string>
     <string name="toast_saved_dir">Gespeichert in: %s</string>
     <string name="toast_save_error">Fehler beim Speichern: %s</string>
@@ -219,7 +219,7 @@
     <string name="tolerance_standard">Standard</string>
     <string name="tolerance_custom">Selbst gewählt</string>
     <string name="appearance_title">Erscheinungsbild</string>
-    <string name="appearance_current">Modus wählen (Aktuell: %s)</string>
+    <string name="appearance_current">Aktuell: %s</string>
     <string name="appearance_dialog_title">Erscheinungsbild wählen</string>
     <string name="appearance_system">Systemstandard (Automatisch)</string>
     <string name="appearance_system_desc">Folgt den Systemeinstellungen</string>
@@ -284,6 +284,6 @@ Die aktuelle Projektliste wird ersetzt. Vorhandene Dateien werden vorher gesiche
     <string name="export_scope_report">Bericht</string>
     <string name="export_scope_drawing">Zeichnung</string>
     <string name="export_scope_data">Daten</string>
-    <string name="export_png">🖼️ PNG-Skizze (Bild)</string>
-    <string name="export_xlsx">📗 XLSX-Tabelle (Excel)</string>
+    <string name="export_png">PNG-Skizze (Bild)</string>
+    <string name="export_xlsx">XLSX-Tabelle (Excel)</string>
 </resources>

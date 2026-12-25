@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Висински мерки според DIN 4172</string>
     <string name="din_text_oeffnung">Опсег: Горен раб на груб под до долен раб на таван или надвратник.\nЅидате во постоечка граница. За горната цигла да застане под него, потребно ѝ е место горе за последната малтерна фуга (приклучна фуга).</string>
     <string name="din_text_bruestung">Опсег: Горен раб на груб под до горен раб на слободен завршеток на ѕид.\nЅидот завршува слободно горе (на пр. парапет, градинарски ѕид). Одозгора нема други слоеви – ѕидот завршува директно со најгорната цигла.</string>
-    <string name="din_examples_header">📏 Примери за пресметка (Стандард = 1,00 m / 8 слоеви по 12,5 cm):</string>
+    <string name="din_examples_header">Примери за пресметка (Стандард = 1,00 m / 8 слоеви по 12,5 cm):</string>
     <string name="din_example_oeffnung_title">• Мерка на отвор (Светла висина):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm нормална малтерна фуга)\n  98,8 cm / 8 слоеви дава мерка на слој од 12,35 cm</string>
     <string name="din_example_bruestung_title">• Мерка на парапет (Висина на столб):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Висина на слој: %s</string>
     <string name="bed_joint_label">Леглена фуга: %s</string>
     <string name="upper_joint_separate">Горна фуга (одвоено): %s</string>
-    <string name="joint_info_header">📐 Информации за фуги</string>
+    <string name="joint_info_header">Информации за фуги</string>
     <string name="no_deviation">Нема отстапување од стандардната фуга</string>
     <string name="deviation_to_norm">Отстапување од стандардната фуга: %s</string>
-    <string name="calc_formula_header">🧮 Формула за пресметка</string>
-    <string name="formula_info_oeffnung">ℹ️ Горната фуга за отвор се пресметува дополнително и не е дел од последниот слој.</string>
+    <string name="calc_formula_header">Формула за пресметка</string>
+    <string name="formula_info_oeffnung">Горната фуга за отвор се пресметува дополнително и не е дел од последниот слој.</string>
     <string name="cut_required">Потребно сечење</string>
     <string name="no_cut_required">Не е потребно сечење</string>
     <string name="cut_height_label">Висина на сечење: %s</string>
@@ -98,16 +98,16 @@
     <string name="table_layer_height">Вис. на слој</string>
     <string name="table_cumulative_height">Мерка на слој</string>
     <string name="upper_joint_row">Горна фуга</string>
-    <string name="stone_cut">✂ Сечена</string>
+    <string name="stone_cut">Сечена</string>
     <string name="stone_full">Полна</string>
     <string name="joint_adjustment_note_title">ЗАБЕЛЕШКА: Извршено е прилагодување на фугата</string>
     <string name="joint_adjustment_note_text">Логиката на пресметка избра мало прилагодување на фугата за %1$s mm во споредба со стандардната фуга (%2$s наместо %3$s), за да се постигне %4$s точно.</string>
     <string name="layer_list_footer">0 = Долен раб на најниската леглена фуга. Мерката на слој ја прикажува апсолутната висина до горниот раб на секој слој (заокружено на 1 децимала).</string>
     <string name="export_dialog_title">Извоз и зачувување</string>
     <string name="export_dialog_text">Изберете ги саканите формати:</string>
-    <string name="export_pdf">📄 PDF извештај (Листа на слоеви и податоци)</string>
-    <string name="export_svg">🎨 SVG скица (Векторска графика)</string>
-    <string name="export_csv">📊 CSV листа на слоеви (Табела)</string>
+    <string name="export_pdf">PDF извештај (Листа на слоеви и податоци)</string>
+    <string name="export_svg">SVG скица (Векторска графика)</string>
+    <string name="export_csv">CSV листа на слоеви (Табела)</string>
     <string name="toast_saved_downloads">Успешно зачувано во Преземања!</string>
     <string name="toast_saved_dir">Зачувано во: %s</string>
     <string name="toast_save_error">Грешка при зачувување: %s</string>
@@ -206,7 +206,7 @@
     <string name="tolerance_standard">Стандардно</string>
     <string name="tolerance_custom">Прилагодено</string>
     <string name="appearance_title">Изглед</string>
-    <string name="appearance_current">Изберете режим (тековен: %s)</string>
+    <string name="appearance_current">Тековен: %s</string>
     <string name="appearance_dialog_title">Изберете изглед</string>
     <string name="appearance_system">Системски (автоматски)</string>
     <string name="appearance_system_desc">Ги следи системските поставки</string>
@@ -271,6 +271,6 @@
     <string name="export_scope_report">Извештај</string>
     <string name="export_scope_drawing">Цртеж</string>
     <string name="export_scope_data">Податоци</string>
-    <string name="export_png">🖼️ PNG скица (слика)</string>
-    <string name="export_xlsx">📗 XLSX табела (Excel)</string>
+    <string name="export_png">PNG скица (слика)</string>
+    <string name="export_xlsx">XLSX табела (Excel)</string>
 </resources>

@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Wymiary wysokości według DIN 4172</string>
     <string name="din_text_oeffnung">Zakres: OK surowej podłogi do UK stropu lub UK nadwozia.\nMurujesz w istniejącej granicy. Aby górna cegła zmieściła się poniżej, potrzebuje miejsca na górze na ostatnią fugę zaprawową (fuga łącząca).</string>
     <string name="din_text_bruestung">Zakres: OK surowej podłogi do OK wolnego zakończenia ściany.\nŚciana kończy się u góry swobodnie (np. parapet, mur ogrodowy). Na górze nie ma już kolejnej warstwy – ściana kończy się bezpośrednio najwyższą cegłą.</string>
-    <string name="din_examples_header">📏 Przykłady obliczeniowe (standard = 1,00 m / 8 warstw po 12,5 cm):</string>
+    <string name="din_examples_header">Przykłady obliczeniowe (standard = 1,00 m / 8 warstw po 12,5 cm):</string>
     <string name="din_example_oeffnung_title">• Wymiar otworu (wysokość w świetle):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm normalna fuga zaprawowa)\n  98,8 cm / 8 warstw daje wymiar warstwy 12,35 cm</string>
     <string name="din_example_bruestung_title">• Wymiar parapetu (wysokość słupka):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Wysokość warstwy: %s</string>
     <string name="bed_joint_label">Fuga pozioma: %s</string>
     <string name="upper_joint_separate">Górna fuga (osobno): %s</string>
-    <string name="joint_info_header">📐 Informacje o fugach</string>
+    <string name="joint_info_header">Informacje o fugach</string>
     <string name="no_deviation">Brak odchylenia od fugi normowej</string>
     <string name="deviation_to_norm">Odchylenie od fugi normowej: %s</string>
-    <string name="calc_formula_header">🧮 Formuła obliczeniowa</string>
-    <string name="formula_info_oeffnung">ℹ️ Górna fuga dla otworu jest obliczana dodatkowo i nie jest częścią ostatniej warstwy.</string>
+    <string name="calc_formula_header">Formuła obliczeniowa</string>
+    <string name="formula_info_oeffnung">Górna fuga dla otworu jest obliczana dodatkowo i nie jest częścią ostatniej warstwy.</string>
     <string name="cut_required">Wymagane cięcie</string>
     <string name="no_cut_required">Cięcie nie jest wymagane</string>
     <string name="cut_height_label">Wysokość cięcia: %s</string>
@@ -98,7 +98,7 @@
     <string name="table_layer_height">Wys. warstwy</string>
     <string name="table_cumulative_height">Wymiar warstwy</string>
     <string name="upper_joint_row">Górna fuga</string>
-    <string name="stone_cut">✂ Przycięta</string>
+    <string name="stone_cut">Przycięta</string>
     <string name="stone_full">Pełna</string>
     <string name="layer_type_cut">Cegła przycięta</string>
     <string name="layer_type_full">Cegła pełna</string>
@@ -106,9 +106,9 @@
     <string name="layer_list_footer">0 = Dolna krawędź najniższej spoiny. Wymiar warstwy pokazuje absolutną wysokość do górnej krawędzi każdej warstwy (zaokrągloną do 1 miejsca po przecinku).</string>
     <string name="export_dialog_title">Eksport i zapis</string>
     <string name="export_dialog_text">Wybierz żądane formaty:</string>
-    <string name="export_pdf">📄 Raport PDF (Lista warstw i dane)</string>
-    <string name="export_svg">🎨 Szkic SVG (Grafika wektorowa)</string>
-    <string name="export_csv">📊 Lista warstw CSV (Tabela)</string>
+    <string name="export_pdf">Raport PDF (Lista warstw i dane)</string>
+    <string name="export_svg">Szkic SVG (Grafika wektorowa)</string>
+    <string name="export_csv">Lista warstw CSV (Tabela)</string>
     <string name="toast_saved_downloads">Pomyślnie zapisano w Documents/MauerWerk!</string>
     <string name="toast_saved_dir">Zapisano w: %s</string>
     <string name="toast_save_error">Błąd podczas zapisu: %s</string>
@@ -204,7 +204,7 @@
     <string name="tolerance_standard">Domyślna</string>
     <string name="tolerance_custom">Własna</string>
     <string name="appearance_title">Wygląd</string>
-    <string name="appearance_current">Wybierz tryb (obecnie: %s)</string>
+    <string name="appearance_current">Obecnie: %s</string>
     <string name="appearance_dialog_title">Wybierz wygląd</string>
     <string name="appearance_system">Ustawienia systemowe (automatycznie)</string>
     <string name="appearance_system_desc">Zgodnie z ustawieniami systemu</string>
@@ -271,6 +271,6 @@ Bieżąca lista projektów zostanie zastąpiona. Najpierw zostaną zabezpieczone
     <string name="export_scope_report">Raport</string>
     <string name="export_scope_drawing">Rysunek</string>
     <string name="export_scope_data">Dane</string>
-    <string name="export_png">🖼️ Szkic PNG (obraz)</string>
-    <string name="export_xlsx">📗 Tabela XLSX (Excel)</string>
+    <string name="export_png">Szkic PNG (obraz)</string>
+    <string name="export_xlsx">Tabela XLSX (Excel)</string>
 </resources>

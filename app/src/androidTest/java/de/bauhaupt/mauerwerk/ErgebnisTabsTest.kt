@@ -4,7 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.platform.app.InstrumentationRegistry
@@ -33,8 +33,7 @@ class ErgebnisTabsTest {
             obereFugeMm = 12
         )
         val ergebnis = SchichtBerechnung.berechne(eingabe)
-        // Gleiche Umbruch-Ersetzung wie im Tab-Label des Ergebnis-Screens.
-        val pdfLabel = string(R.string.tab_pdf_preview).replace("PDF-", "PDF-\n")
+        val pdfLabel = string(R.string.tab_pdf_preview)
 
         compose.setContent {
             MaterialTheme {
@@ -47,21 +46,21 @@ class ErgebnisTabsTest {
             }
         }
 
-        val uebersicht = compose.onAllNodesWithText(string(R.string.tab_overview))[0]
+        val uebersicht = compose.onNodeWithText(string(R.string.tab_overview))
         uebersicht.assertIsDisplayed()
         uebersicht.assertIsSelected()
 
-        val schichtliste = compose.onAllNodesWithText(string(R.string.tab_layer_list))[0]
+        val schichtliste = compose.onNodeWithText(string(R.string.tab_layer_list))
         schichtliste.assertExists()
         schichtliste.performScrollTo().performClick()
         schichtliste.assertIsSelected()
 
-        val skizze = compose.onAllNodesWithText(string(R.string.tab_sketch))[0]
+        val skizze = compose.onNodeWithText(string(R.string.tab_sketch))
         skizze.assertExists()
         skizze.performScrollTo().performClick()
         skizze.assertIsSelected()
 
-        val pdfVorschau = compose.onAllNodesWithText(pdfLabel)[0]
+        val pdfVorschau = compose.onNodeWithText(pdfLabel, substring = false)
         pdfVorschau.assertExists()
         pdfVorschau.performScrollTo().performClick()
         pdfVorschau.assertIsSelected()

@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Height dimensions according to DIN 4172</string>
     <string name="din_text_oeffnung">Range: Upper edge of rough floor to lower edge of ceiling or lintel.\nYou are walling into an existing boundary. For the top brick to fit underneath, it needs space at the top for the final mortar joint (connecting joint).</string>
     <string name="din_text_bruestung">Range: Upper edge of rough floor to upper edge of free wall finish.\nThe wall ends freely at the top (e.g., parapet, garden wall). No further layer on top – the wall ends directly with the top brick.</string>
-    <string name="din_examples_header">📏 Calculation examples (Standard = 1.00 m / 8 layers à 12.5 cm):</string>
+    <string name="din_examples_header">Calculation examples (Standard = 1.00 m / 8 layers à 12.5 cm):</string>
     <string name="din_example_oeffnung_title">• Opening dimension (Clear height):</string>
     <string name="din_example_oeffnung_text">  98.8 cm (100.0 cm − 1.2 cm normal mortar joint)\n  98.8 cm / 8 layers results in a layer dimension of 12.35 cm</string>
     <string name="din_example_bruestung_title">• Parapet dimension (Pillar height):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Layer height: %s</string>
     <string name="bed_joint_label">Bed joint: %s</string>
     <string name="upper_joint_separate">Upper joint (separate): %s</string>
-    <string name="joint_info_header">📐 Joint Info</string>
+    <string name="joint_info_header">Joint Info</string>
     <string name="no_deviation">No deviation from standard joint</string>
     <string name="deviation_to_norm">Deviation from standard joint: %s</string>
-    <string name="calc_formula_header">🧮 Calculation formula</string>
-    <string name="formula_info_oeffnung">ℹ️ The upper joint for an opening is calculated additionally and is not part of the last layer.</string>
+    <string name="calc_formula_header">Calculation formula</string>
+    <string name="formula_info_oeffnung">The upper joint for an opening is calculated additionally and is not part of the last layer.</string>
     <string name="cut_required">Cut required</string>
     <string name="no_cut_required">No cut required</string>
     <string name="cut_height_label">Cut height: %s</string>
@@ -98,7 +98,7 @@
     <string name="table_layer_height">Layer height</string>
     <string name="table_cumulative_height">Cumulative height</string>
     <string name="upper_joint_row">Upper joint</string>
-    <string name="stone_cut">✂ Cut</string>
+    <string name="stone_cut">Cut</string>
     <string name="stone_full">Full</string>
     <string name="layer_type_cut">Cut brick</string>
     <string name="layer_type_full">Full brick</string>
@@ -106,9 +106,9 @@
     <string name="layer_list_footer">0 = Bottom edge of the lowest bed joint. The cumulative height shows the absolute height up to the upper edge of each layer (rounded to 1 decimal place).</string>
     <string name="export_dialog_title">Export &amp; Save</string>
     <string name="export_dialog_text">Select desired formats:</string>
-    <string name="export_pdf">📄 PDF Report (Layer list &amp; data)</string>
-    <string name="export_svg">🎨 SVG Sketch (Vector graphic)</string>
-    <string name="export_csv">📊 CSV Layer list (Table)</string>
+    <string name="export_pdf">PDF Report (Layer list &amp; data)</string>
+    <string name="export_svg">SVG Sketch (Vector graphic)</string>
+    <string name="export_csv">CSV Layer list (Table)</string>
     <string name="toast_saved_downloads">Successfully saved to Downloads!</string>
     <string name="toast_saved_dir">Saved in: %s</string>
     <string name="toast_save_error">Error saving: %s</string>
@@ -204,7 +204,7 @@
     <string name="tolerance_standard">Default</string>
     <string name="tolerance_custom">Custom</string>
     <string name="appearance_title">Appearance</string>
-    <string name="appearance_current">Choose mode (Current: %s)</string>
+    <string name="appearance_current">Current: %s</string>
     <string name="appearance_dialog_title">Choose appearance</string>
     <string name="appearance_system">System default (Automatic)</string>
     <string name="appearance_system_desc">Follows system settings</string>
@@ -271,6 +271,6 @@ The current project list will be replaced. Existing files are backed up first. C
     <string name="export_scope_report">Report</string>
     <string name="export_scope_drawing">Drawing</string>
     <string name="export_scope_data">Data</string>
-    <string name="export_png">🖼️ PNG sketch (image)</string>
-    <string name="export_xlsx">📗 XLSX spreadsheet (Excel)</string>
+    <string name="export_png">PNG sketch (image)</string>
+    <string name="export_xlsx">XLSX spreadsheet (Excel)</string>
 </resources>

@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Высотные размеры по DIN 4172</string>
     <string name="din_text_oeffnung">Диапазон: Верхний край чистового пола до нижнего края перекрытия или перемычки.\nВы кладете стену в существующее ограничение. Чтобы верхний кирпич поместился снизу, ему нужно место сверху для последнего растворного шва (соединительного шва).</string>
     <string name="din_text_bruestung">Диапазон: Верхний край чистового пола до верхнего края свободного завершения стены.\nСтена заканчивается свободно сверху (например, парапет, садовая стена). Сверху нет других слоев – стена заканчивается непосредственно верхним кирпичом.</string>
-    <string name="din_examples_header">📏 Примеры расчетов (Стандарт = 1,00 м / 8 слоев по 12,5 см):</string>
+    <string name="din_examples_header">Примеры расчетов (Стандарт = 1,00 м / 8 слоев по 12,5 см):</string>
     <string name="din_example_oeffnung_title">• Размер проема (Светлая высота):</string>
     <string name="din_example_oeffnung_text">  98,8 см (100,0 см − 1,2 см нормальный растворный шов)\n  98,8 см / 8 слоев дает размер слоя 12,35 см</string>
     <string name="din_example_bruestung_title">• Размер парапета (Высота столба):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Высота слоя: %s</string>
     <string name="bed_joint_label">Постельный шов: %s</string>
     <string name="upper_joint_separate">Верхний шов (отдельно): %s</string>
-    <string name="joint_info_header">📐 Информация о швах</string>
+    <string name="joint_info_header">Информация о швах</string>
     <string name="no_deviation">Нет отклонений от стандартного шва</string>
     <string name="deviation_to_norm">Отклонение от стандартного шва: %s</string>
-    <string name="calc_formula_header">🧮 Формула расчета</string>
-    <string name="formula_info_oeffnung">ℹ️ Верхний шов для проема рассчитывается дополнительно и не является частью последнего слоя.</string>
+    <string name="calc_formula_header">Формула расчета</string>
+    <string name="formula_info_oeffnung">Верхний шов для проема рассчитывается дополнительно и не является частью последнего слоя.</string>
     <string name="cut_required">Требуется резка</string>
     <string name="no_cut_required">Резка не требуется</string>
     <string name="cut_height_label">Высота резки: %s</string>
@@ -98,16 +98,16 @@
     <string name="table_layer_height">Выс. слоя</string>
     <string name="table_cumulative_height">Размер слоя</string>
     <string name="upper_joint_row">Верхний шов</string>
-    <string name="stone_cut">✂ Разрезанный</string>
+    <string name="stone_cut">Разрезанный</string>
     <string name="stone_full">Цельный</string>
     <string name="joint_adjustment_note_title">ПРИМЕЧАНИЕ: Выполнена корректировка шва</string>
     <string name="joint_adjustment_note_text">Логика расчета выбрала небольшую корректировку шва на %1$s мм по сравнению со стандартным швом (%2$s вместо %3$s), чтобы точно достичь %4$s.</string>
     <string name="layer_list_footer">0 = Нижний край самого нижнего постельного шва. Размер слоя показывает абсолютную высоту до верхнего края каждого слоя (округлено до 1 десятичного знака).</string>
     <string name="export_dialog_title">Экспорт и сохранение</string>
     <string name="export_dialog_text">Выберите желаемые форматы:</string>
-    <string name="export_pdf">📄 Отчет PDF (Список слоев и данные)</string>
-    <string name="export_svg">🎨 Эскиз SVG (Векторная графика)</string>
-    <string name="export_csv">📊 Список слоев CSV (Таблица)</string>
+    <string name="export_pdf">Отчет PDF (Список слоев и данные)</string>
+    <string name="export_svg">Эскиз SVG (Векторная графика)</string>
+    <string name="export_csv">Список слоев CSV (Таблица)</string>
     <string name="toast_saved_downloads">Успешно сохранено в Загрузки!</string>
     <string name="toast_saved_dir">Сохранено в: %s</string>
     <string name="toast_save_error">Ошибка сохранения: %s</string>
@@ -206,7 +206,7 @@
     <string name="tolerance_standard">Стандарт</string>
     <string name="tolerance_custom">Свое значение</string>
     <string name="appearance_title">Внешний вид</string>
-    <string name="appearance_current">Выберите режим (текущий: %s)</string>
+    <string name="appearance_current">Текущий: %s</string>
     <string name="appearance_dialog_title">Выберите внешний вид</string>
     <string name="appearance_system">Системный (автоматически)</string>
     <string name="appearance_system_desc">Следует настройкам системы</string>
@@ -271,6 +271,6 @@
     <string name="export_scope_report">Отчёт</string>
     <string name="export_scope_drawing">Чертёж</string>
     <string name="export_scope_data">Данные</string>
-    <string name="export_png">🖼️ Эскиз PNG (изображение)</string>
-    <string name="export_xlsx">📗 Таблица XLSX (Excel)</string>
+    <string name="export_png">Эскиз PNG (изображение)</string>
+    <string name="export_xlsx">Таблица XLSX (Excel)</string>
 </resources>

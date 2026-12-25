@@ -55,7 +55,7 @@
     <string name="dialog_din_title">Dimensiuni de înălțime conform DIN 4172</string>
     <string name="din_text_oeffnung">Interval: Fața superioară a pardoselii brut până la fața inferioară a tavanului sau a buiandrugului.\nZidești într-o limită existentă. Pentru ca ultima cărămidă să încapă dedesubt, are nevoie de loc sus pentru ultimul rost de mortar (rost de racord).</string>
     <string name="din_text_bruestung">Interval: Fața superioară a pardoselii brut până la capătul liber al zidului.\nZidul se termină liber sus (de ex. parapet, zid de grădină). Deasupra nu mai există alt strat – zidul se termină direct cu cărămidă superioară.</string>
-    <string name="din_examples_header">📏 Exemple de calcul (Standard = 1,00 m / 8 straturi à 12,5 cm):</string>
+    <string name="din_examples_header">Exemple de calcul (Standard = 1,00 m / 8 straturi à 12,5 cm):</string>
     <string name="din_example_oeffnung_title">• Dimensiune gol (Înălțime liberă):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm rost normal de mortar)\n  98,8 cm / 8 straturi rezultă o dimensiune a stratului de 12,35 cm</string>
     <string name="din_example_bruestung_title">• Dimensiune parapet (Înălțime stâlp):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Înălțime strat: %s</string>
     <string name="bed_joint_label">Rost de așezare: %s</string>
     <string name="upper_joint_separate">Rost superior (separat): %s</string>
-    <string name="joint_info_header">📐 Info rosturi</string>
+    <string name="joint_info_header">Info rosturi</string>
     <string name="no_deviation">Nicio abatere de la rostul normat</string>
     <string name="deviation_to_norm">Abatere de la rostul normat: %s</string>
-    <string name="calc_formula_header">🧮 Formulă de calcul</string>
-    <string name="formula_info_oeffnung">ℹ️ Rostul superior pentru o deschidere este calculat suplimentar și nu face parte din ultimul strat.</string>
+    <string name="calc_formula_header">Formulă de calcul</string>
+    <string name="formula_info_oeffnung">Rostul superior pentru o deschidere este calculat suplimentar și nu face parte din ultimul strat.</string>
     <string name="cut_required">Tăiere necesară</string>
     <string name="no_cut_required">Tăierea nu este necesară</string>
     <string name="cut_height_label">Înălțime tăiere: %s</string>
@@ -98,7 +98,7 @@
     <string name="table_layer_height">Înălț. strat</string>
     <string name="table_cumulative_height">Dim. strat</string>
     <string name="upper_joint_row">Rost superior</string>
-    <string name="stone_cut">✂ Tăiată</string>
+    <string name="stone_cut">Tăiată</string>
     <string name="stone_full">Plină</string>
     <string name="layer_type_cut">Cărămidă tăiată</string>
     <string name="layer_type_full">Cărămidă plină</string>
@@ -106,9 +106,9 @@
     <string name="layer_list_footer">0 = Marginea inferioară a celui mai de jos rost. Dimensiunea stratului arată înălțimea absolută până la marginea superioară a fiecărui strat (rotunjită la 1 zecimală).</string>
     <string name="export_dialog_title">Export și salvare</string>
     <string name="export_dialog_text">Selectează formatele dorite:</string>
-    <string name="export_pdf">📄 Raport PDF (Listă straturi și date)</string>
-    <string name="export_svg">🎨 Schiță SVG (Grafică vectorială)</string>
-    <string name="export_csv">📊 Listă straturi CSV (Tabel)</string>
+    <string name="export_pdf">Raport PDF (Listă straturi și date)</string>
+    <string name="export_svg">Schiță SVG (Grafică vectorială)</string>
+    <string name="export_csv">Listă straturi CSV (Tabel)</string>
     <string name="toast_saved_downloads">Salvat cu succes în Descărcări!</string>
     <string name="toast_saved_dir">Salvat în: %s</string>
     <string name="toast_save_error">Eroare la salvare: %s</string>
@@ -204,7 +204,7 @@
     <string name="tolerance_standard">Implicit</string>
     <string name="tolerance_custom">Personalizat</string>
     <string name="appearance_title">Aspect</string>
-    <string name="appearance_current">Alegeți modul (Curent: %s)</string>
+    <string name="appearance_current">Curent: %s</string>
     <string name="appearance_dialog_title">Alegeți aspectul</string>
     <string name="appearance_system">Implicit sistem (Automat)</string>
     <string name="appearance_system_desc">Urmează setările sistemului</string>
@@ -271,6 +271,6 @@ Lista actuală de proiecte va fi înlocuită. Fișierele existente sunt salvate 
     <string name="export_scope_report">Raport</string>
     <string name="export_scope_drawing">Desen</string>
     <string name="export_scope_data">Date</string>
-    <string name="export_png">🖼️ Schiță PNG (imagine)</string>
-    <string name="export_xlsx">📗 Tabel XLSX (Excel)</string>
+    <string name="export_png">Schiță PNG (imagine)</string>
+    <string name="export_xlsx">Tabel XLSX (Excel)</string>
 </resources>

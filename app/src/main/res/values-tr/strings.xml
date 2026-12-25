@@ -55,7 +55,7 @@
     <string name="dialog_din_title">DIN 4172\'ye göre yükseklik ölçüleri</string>
     <string name="din_text_oeffnung">Aralık: Kaba döşeme üst kenarından tavan veya lento alt kenarına.\nMevcut bir sınır içine örüyorsunuz. En üstteki tuğlanın sığabilmesi için üstte son harç derzi (bağlantı derzi) için boşluk gerekir.</string>
     <string name="din_text_bruestung">Aralık: Kaba döşeme üst kenarından serbest duvar bitişi üst kenarına.\nDuvar üstte serbest biter (örn. parapet, bahçe duvarı). Üstünde başka katman yoktur – duvar doğrudan en üst tuğla ile biter.</string>
-    <string name="din_examples_header">📏 Hesaplama örnekleri (Standart = 1,00 m / her biri 12,5 cm olan 8 kat):</string>
+    <string name="din_examples_header">Hesaplama örnekleri (Standart = 1,00 m / her biri 12,5 cm olan 8 kat):</string>
     <string name="din_example_oeffnung_title">• Açıklık ölçüsü (Net yükseklik):</string>
     <string name="din_example_oeffnung_text">  98,8 cm (100,0 cm − 1,2 cm normal harç derzi)\n  98,8 cm / 8 kat = 12,35 cm kat ölçüsü verir</string>
     <string name="din_example_bruestung_title">• Parapet ölçüsü (Sütun yüksekliği):</string>
@@ -80,11 +80,11 @@
     <string name="layer_height_label">Kat yüksekliği: %s</string>
     <string name="bed_joint_label">Yatak derzi: %s</string>
     <string name="upper_joint_separate">Üst derz (ayrı): %s</string>
-    <string name="joint_info_header">📐 Derz Bilgisi</string>
+    <string name="joint_info_header">Derz Bilgisi</string>
     <string name="no_deviation">Standart derzden sapma yok</string>
     <string name="deviation_to_norm">Standart derzden sapma: %s</string>
-    <string name="calc_formula_header">🧮 Hesaplama formülü</string>
-    <string name="formula_info_oeffnung">ℹ️ Açıklık için üst derz ayrıca hesaplanır ve son katın parçası değildir.</string>
+    <string name="calc_formula_header">Hesaplama formülü</string>
+    <string name="formula_info_oeffnung">Açıklık için üst derz ayrıca hesaplanır ve son katın parçası değildir.</string>
     <string name="cut_required">Kesim gerekli</string>
     <string name="no_cut_required">Kesim gerekmiyor</string>
     <string name="cut_height_label">Kesim yüksekliği: %s</string>
@@ -98,7 +98,7 @@
     <string name="table_layer_height">Kat yüksekliği</string>
     <string name="table_cumulative_height">Kümülatif yükseklik</string>
     <string name="upper_joint_row">Üst derz</string>
-    <string name="stone_cut">✂ Kesilmiş</string>
+    <string name="stone_cut">Kesilmiş</string>
     <string name="stone_full">Tam</string>
     <string name="layer_type_cut">Kesilmiş tuğla</string>
     <string name="layer_type_full">Tam tuğla</string>
@@ -106,9 +106,9 @@
     <string name="layer_list_footer">0 = En alt yatak derzinin alt kenarı. Kümülatif yükseklik, her katın üst kenarına kadar olan mutlak yüksekliği gösterir (1 ondalık basamağa yuvarlanmıştır).</string>
     <string name="export_dialog_title">Dışa Aktar ve Kaydet</string>
     <string name="export_dialog_text">İstediğiniz formatları seçin:</string>
-    <string name="export_pdf">📄 PDF Raporu (Kat listesi ve veriler)</string>
-    <string name="export_svg">🎨 SVG Taslağı (Vektör grafik)</string>
-    <string name="export_csv">📊 CSV Kat listesi (Tablo)</string>
+    <string name="export_pdf">PDF Raporu (Kat listesi ve veriler)</string>
+    <string name="export_svg">SVG Taslağı (Vektör grafik)</string>
+    <string name="export_csv">CSV Kat listesi (Tablo)</string>
     <string name="toast_saved_downloads">İndirilenler klasörüne başarıyla kaydedildi!</string>
     <string name="toast_saved_dir">Kaydedilen yer: %s</string>
     <string name="toast_save_error">Kaydetme hatası: %s</string>
@@ -204,7 +204,7 @@
     <string name="tolerance_standard">Varsayılan</string>
     <string name="tolerance_custom">Özel</string>
     <string name="appearance_title">Görünüm</string>
-    <string name="appearance_current">Mod seçin (Geçerli: %s)</string>
+    <string name="appearance_current">Geçerli: %s</string>
     <string name="appearance_dialog_title">Görünüm seçin</string>
     <string name="appearance_system">Sistem varsayılanı (Otomatik)</string>
     <string name="appearance_system_desc">Sistem ayarlarını izler</string>
@@ -271,6 +271,6 @@ Mevcut proje listesi değiştirilecek. Mevcut dosyalar önce yedeklenir. Devam e
     <string name="export_scope_report">Rapor</string>
     <string name="export_scope_drawing">Çizim</string>
     <string name="export_scope_data">Veriler</string>
-    <string name="export_png">🖼️ PNG taslağı (resim)</string>
-    <string name="export_xlsx">📗 XLSX tablosu (Excel)</string>
+    <string name="export_png">PNG taslağı (resim)</string>
+    <string name="export_xlsx">XLSX tablosu (Excel)</string>
 </resources>

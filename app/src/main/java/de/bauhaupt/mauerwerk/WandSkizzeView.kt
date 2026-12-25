@@ -160,7 +160,7 @@ fun WandSkizzeView(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            val cutSuffix = if (schicht.geschnitten) " (${stringResource(R.string.stone_cut).replace("✂ ", "")})" else ""
+                            val cutSuffix = if (schicht.geschnitten) " (${stringResource(R.string.stone_cut)})" else ""
                             Text(
                                 text = "  ${stringResource(R.string.sketch_layer, String.format(locale, "%02d", schicht.nummer))}$cutSuffix",
                                 fontSize = 12.sp,
