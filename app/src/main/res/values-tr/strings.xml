@@ -245,6 +245,7 @@
     <string name="sketch_measure">Ölçü: %1$s</string>
     <string name="value_instead">(%2$s yerine %1$s)</string>
     <string name="sketch_layer">Katman %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. katman</string>
     <string name="joint_adjustment_note_text">Hedef ölçüye %4$s ulaşmak için derz, standarda göre %1$s mm ayarlandı (%3$s yerine %2$s).</string>
     <string name="layer_type_label">%1$s, %2$s · Katman yüksekliği: %3$s</string>
     <string name="formula_rounding_detail">Gösterilen yuvarlanmış değerlerin toplamı: %1$s cm. İç değerlerin kontrol toplamı: %2$s mm. Yuvarlama farkları birikebilir.</string>

@@ -90,7 +90,25 @@ object UpdateChecker {
         return sichereUrl(direct).toString()
     }
 
+    @Volatile
+    private var pruefungLaeuft = false
+
     fun checkForUpdate(activity: AppCompatActivity) {
+        startePruefung(activity, manuell = false, onStateChanged = null)
+    }
+
+    /** Manuelle Pruefung aus den Einstellungen: Rueckmeldung auch ohne Update oder bei Fehler. */
+    fun checkForUpdateManuell(activity: AppCompatActivity, onStateChanged: ((Boolean) -> Unit)? = null) {
+        startePruefung(activity, manuell = true, onStateChanged = onStateChanged)
+    }
+
+    private fun startePruefung(activity: AppCompatActivity, manuell: Boolean, onStateChanged: ((Boolean) -> Unit)?) {
+        if (pruefungLaeuft) {
+            onStateChanged?.invoke(false)
+            return
+        }
+        pruefungLaeuft = true
+        onStateChanged?.invoke(true)
         activity.lifecycleScope.launch {
             try {
                 val current = activity.packageManager.getPackageInfo(activity.packageName, 0).let {
@@ -135,11 +153,19 @@ object UpdateChecker {
                     dialog.setOnDismissListener { activity.lifecycle.removeObserver(observer) }
                     dialog.show()
                   }
+                } else if (manuell && !activity.isFinishing && !activity.isDestroyed) {
+                    Toast.makeText(activity, R.string.update_check_current, Toast.LENGTH_LONG).show()
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
                 // Offline, invalid metadata or unsupported host: app remains usable.
+                if (manuell && !activity.isFinishing && !activity.isDestroyed) {
+                    Toast.makeText(activity, R.string.update_check_failed, Toast.LENGTH_LONG).show()
+                }
+            } finally {
+                pruefungLaeuft = false
+                onStateChanged?.invoke(false)
             }
         }
     }

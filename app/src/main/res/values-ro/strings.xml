@@ -142,7 +142,7 @@
     <string name="hilfe_title">Ajutor și documentație</string>
     <string name="hilfe_header">Ajutor și manual</string>
     <string name="hilfe_sec1_title">1. Instrucțiuni de utilizare</string>
-    <string name="hilfe_sec1_text">Pe ecranul de start, selectează grosimea peretelui, formatul corespunzător al cărămizii și tipul de înălțime.</string>
+    <string name="hilfe_sec1_text">Pe ecranul de start, selectează grosimea peretelui, formatul corespunzător al cărămizii și tipul de înălțime. În schiță, atinge un strat pentru detalii – linia de cotă din stânga arată înălțimea până la marginea superioară a fiecărui strat. Aplicația verifică automat actualizările la pornire; le poți verifica și manual în Setări.</string>
     <string name="hilfe_sec2_title">2. Reguli rosturi și toleranțe</string>
     <string name="hilfe_sec2_text">Calculul prioritizează straturile pline cu rost standard. Dacă este necesară o tăiere, tăierea minimă este de 3,0 cm (30 mm). Abaterea admisibilă a rostului depinde de valorile de toleranță setate în aplicație (presetate: zidărie aparentă ±1,5 mm, zidărie umplutură ±4,0 mm; se pot modifica în setări). DIN 4172 reglementează coordonarea dimensională în construcții, nu aceste valori de toleranță.</string>
     <string name="hilfe_sec3_title">3. Exemple de calcul</string>
@@ -231,6 +231,12 @@
     <string name="recovery_success">Copia de siguranță a fost restabilită.</string>
     <string name="export_progress">Pregătirea exportului …</string>
     <string name="project_update_confirm">Proiectul existent va fi actualizat cu aceste date și noul rezultat.</string>
+    <string name="update_title">Actualizarea aplicației</string>
+    <string name="update_current_version">Versiunea instalată: %s</string>
+    <string name="update_check_button">Verifică actualizările</string>
+    <string name="update_checking">Se verifică …</string>
+    <string name="update_check_current">Nu este disponibilă o versiune mai nouă.</string>
+    <string name="update_check_failed">Verificarea actualizărilor a eșuat. Verificați conexiunea la internet.</string>
     <string name="update_available_title">Actualizare disponibilă (versiunea %1$s)</string>
     <string name="update_available_message">Este disponibilă o nouă versiune MauerWerk.</string>
     <string name="update_now">Actualizează</string>
@@ -239,8 +245,9 @@
     <string name="sketch_measure">Dimensiune: %1$s</string>
     <string name="value_instead">(%1$s în loc de %2$s)</string>
     <string name="sketch_layer">Stratul %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. strat</string>
     <string name="joint_adjustment_note_text">Calculul a ajustat rostul cu %1$s mm față de standard (%2$s în loc de %3$s), pentru a atinge dimensiunea %4$s.</string>
-    <string name="layer_type_label">Tip: %1$s · Înălțimea stratului: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Înălțimea stratului: %3$s</string>
     <string name="formula_rounding_detail">Suma valorilor afișate rotunjite: %1$s cm. Suma de control a valorilor interne: %2$s mm. Diferențele de rotunjire se pot acumula.</string>
     <string name="export_cache_hint">Fișierele partajate sunt stocate temporar și pot fi șterse de Android. Pentru o copie permanentă, salvați local.</string>
     <string name="recovery_manage">Gestionare copii</string>

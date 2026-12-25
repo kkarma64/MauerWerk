@@ -152,7 +152,7 @@
     <string name="hilfe_title">Hilfe &amp; Dokumentation</string>
     <string name="hilfe_header">Hilfe &amp; Handbuch</string>
     <string name="hilfe_sec1_title">1. Bedienungsanleitung</string>
-    <string name="hilfe_sec1_text">Wähle im Startbildschirm die Wandstärke, das passende Steinformat und die Höhenart (Brüstungsmaß oder Öffnungsmaß). Gib anschließend die gewünschte Zielhöhe und Mauerwerksart ein. Die App berechnet sofort die optimale Schichtanzahl und Lagerfuge.</string>
+    <string name="hilfe_sec1_text">Wähle im Startbildschirm die Wandstärke, das passende Steinformat und die Höhenart (Brüstungsmaß oder Öffnungsmaß). Gib anschließend die gewünschte Zielhöhe und Mauerwerksart ein. Die App berechnet sofort die optimale Schichtanzahl und Lagerfuge. In der Skizze tippst du auf eine Schicht für Details – die Maßlinie links zeigt die Höhe bis zur Oberkante jeder Schicht. Die App prüft beim Start automatisch auf Updates; in den Einstellungen geht das auch manuell.</string>
     <string name="hilfe_sec2_title">2. Fugenregeln &amp; Toleranzen</string>
     <string name="hilfe_sec2_text">Die Berechnung priorisiert volle Schichten mit Standardfuge. Falls ein Schnitt erforderlich ist, liegt der Mindestschnitt bei 3,0 cm (30 mm). Die zulässige Fugenabweichung richtet sich nach den in der App eingestellten Toleranzwerten (voreingestellt: Sichtmauerwerk ±1,5 mm, Hintermauerwerk ±4,0 mm; änderbar in den Einstellungen). DIN 4172 regelt die Maßordnung im Bauwesen, nicht diese Toleranzwerte.</string>
     <string name="hilfe_sec3_title">3. Berechnungsbeispiele</string>
@@ -192,7 +192,7 @@
     <string name="error_min_cut_range">Der Mindestschnitt muss zwischen 10 mm (1 cm) und 70 mm (7 cm) liegen.</string>
 
     <string name="joint_adjustment_note_text">Die Berechnung hat eine leichte Anpassung der Fuge um %1$s mm gegenüber der Standardfuge gewählt (%2$s statt %3$s), um das Zielmaß %4$s genau zu erreichen.</string>
-    <string name="layer_type_label">Typ: %1$s · Schichthöhe: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Schichthöhe: %3$s</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="save_projekt_btn">Projekt speichern</string>
     <string name="save_projekt_title">Projekt speichern</string>
@@ -246,6 +246,12 @@
     <string name="recovery_success">Sicherung wurde wiederhergestellt.</string>
     <string name="export_progress">Export wird erstellt …</string>
     <string name="project_update_confirm">Das bestehende Projekt wird mit diesen Eingaben und dem neuen Ergebnis aktualisiert.</string>
+    <string name="update_title">App-Update</string>
+    <string name="update_current_version">Installierte Version: %s</string>
+    <string name="update_check_button">Auf Update prüfen</string>
+    <string name="update_checking">Prüfe …</string>
+    <string name="update_check_current">Keine neuere Version verfügbar.</string>
+    <string name="update_check_failed">Update-Prüfung fehlgeschlagen. Bitte Internetverbindung prüfen.</string>
     <string name="update_available_title">Update verfügbar (Version %1$s)</string>
     <string name="update_available_message">Eine neue Version von MauerWerk ist verfügbar.</string>
     <string name="update_now">Jetzt aktualisieren</string>
@@ -254,6 +260,7 @@
     <string name="sketch_measure">Maß: %1$s</string>
     <string name="value_instead">(%1$s statt %2$s)</string>
     <string name="sketch_layer">Schicht %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. Schicht</string>
     <string name="formula_rounding_detail">Summe der gerundet angezeigten Einzelwerte: %1$s cm. Kontrollsumme aus internen Werten: %2$s mm. Rundungen können sich aufsummieren.</string>
     <string name="export_cache_hint">Geteilte Dateien liegen im temporären Cache und können von Android gelöscht werden. Für eine dauerhafte Kopie bitte lokal speichern.</string>
     <string name="recovery_manage">Sicherungen verwalten</string>

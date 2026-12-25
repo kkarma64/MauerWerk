@@ -141,7 +141,7 @@
     <string name="hilfe_title">Справка и документация</string>
     <string name="hilfe_header">Справка и руководство</string>
     <string name="hilfe_sec1_title">1. Инструкция по эксплуатации</string>
-    <string name="hilfe_sec1_text">На стартовом экране выберите толщину стены, подходящий формат кирпича и вид высоты (размер парапета или размер проема). Затем введите желаемую целевую высоту и тип кладки. Приложение сразу рассчитает оптимальное количество слоев и постельный шов.</string>
+    <string name="hilfe_sec1_text">На стартовом экране выберите толщину стены, подходящий формат кирпича и вид высоты (размер парапета или размер проема). Затем введите желаемую целевую высоту и тип кладки. Приложение сразу рассчитает оптимальное количество слоев и постельный шов. На эскизе коснитесь слоя, чтобы увидеть подробности – размерная линия слева показывает высоту до верхней грани каждого слоя. Приложение автоматически проверяет обновления при запуске; в Настройках это можно сделать и вручную.</string>
     <string name="hilfe_sec2_title">2. Правила швов и допуски</string>
     <string name="hilfe_sec2_text">Расчёт отдаёт приоритет полным слоям со стандартным швом. Если требуется резка, минимальная резка составляет 3,0 см (30 мм). Допустимое отклонение шва определяется значениями допуска, заданными в приложении (по умолчанию: для лицевой кладки ±1,5 мм, для внутренней кладки ±4,0 мм; можно изменить в настройках). DIN 4172 регулирует размерную координацию в строительстве, а не эти значения допуска.</string>
     <string name="hilfe_sec3_title">3. Примеры расчетов</string>
@@ -152,7 +152,7 @@
     <string name="layer_selected_title">Выбран слой %s</string>
     <string name="layer_type_cut">Разрезанный кирпич</string>
     <string name="layer_type_full">Цельный кирпич</string>
-    <string name="layer_type_label">Тип: %1$s  ·  Высота слоя: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Высота слоя: %3$s</string>
     <string name="ok_rohfussboden">Верхний край чистового пола (0,0 см)</string>
     <string name="legend_full_stone">Цельный кирпич</string>
     <string name="legend_cut_stone">Разрезанный кирпич</string>
@@ -233,6 +233,12 @@
     <string name="recovery_success">Резервная копия восстановлена.</string>
     <string name="export_progress">Подготовка экспорта …</string>
     <string name="project_update_confirm">Существующий проект будет обновлён с этими данными и новым результатом.</string>
+    <string name="update_title">Обновление приложения</string>
+    <string name="update_current_version">Установленная версия: %s</string>
+    <string name="update_check_button">Проверить обновления</string>
+    <string name="update_checking">Проверяю …</string>
+    <string name="update_check_current">Более новой версии нет.</string>
+    <string name="update_check_failed">Не удалось проверить обновления. Проверьте подключение к интернету.</string>
     <string name="update_available_title">Доступно обновление (версия %1$s)</string>
     <string name="update_available_message">Доступна новая версия MauerWerk.</string>
     <string name="update_now">Обновить</string>
@@ -241,6 +247,7 @@
     <string name="sketch_measure">Размер: %1$s</string>
     <string name="value_instead">(%1$s вместо %2$s)</string>
     <string name="sketch_layer">Слой %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. слой</string>
     <string name="formula_rounding_detail">Сумма отображённых округлённых значений: %1$s cm. Контрольная сумма внутренних значений: %2$s mm. Погрешности округления могут накапливаться.</string>
     <string name="export_cache_hint">Общие файлы хранятся во временном кэше и могут быть удалены Android. Для постоянной копии сохраните файл локально.</string>
     <string name="recovery_manage">Управление копиями</string>

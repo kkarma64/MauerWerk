@@ -141,7 +141,7 @@
     <string name="hilfe_title">Pomoć i dokumentacija</string>
     <string name="hilfe_header">Pomoć i priručnik</string>
     <string name="hilfe_sec1_title">1. Upute za upotrebu</string>
-    <string name="hilfe_sec1_text">Na početnom ekranu odaberite debljinu zida, odgovarajući format opeke i vrstu visine (mjera parapeta ili mjera otvora). Zatim unesite željenu ciljnu visinu i vrstu ziđa. Aplikacija odmah izračunava optimalan broj slojeva i ležajnu fugu.</string>
+    <string name="hilfe_sec1_text">Na početnom ekranu odaberite debljinu zida, odgovarajući format opeke i vrstu visine (mjera parapeta ili mjera otvora). Zatim unesite željenu ciljnu visinu i vrstu ziđa. Aplikacija odmah izračunava optimalan broj slojeva i ležajnu fugu. U skici dodirnite sloj za detalje – kotna linija slijeva pokazuje visinu do gornje ivice svakog sloja. Aplikacija automatski provjerava ažuriranja pri pokretanju; to možete učiniti i ručno u Postavkama.</string>
     <string name="hilfe_sec2_title">2. Pravila fuga i tolerancije</string>
     <string name="hilfe_sec2_text">Izračun daje prednost punim slojevima sa standardnom fugom. Ako je rez potreban, minimalni rez iznosi 3,0 cm (30 mm). Dozvoljeno odstupanje fuge slijedi vrijednosti tolerancije podešene u aplikaciji (zadano: vidljivo ziđe ±1,5 mm, noseće ziđe ±4,0 mm; može se promijeniti u postavkama). DIN 4172 regulira dimenzijsku koordinaciju u građevinarstvu, a ne ove vrijednosti tolerancije.</string>
     <string name="hilfe_sec3_title">3. Primjeri izračuna</string>
@@ -152,7 +152,7 @@
     <string name="layer_selected_title">Odabran sloj %s</string>
     <string name="layer_type_cut">Rezana opeka</string>
     <string name="layer_type_full">Puna opeka</string>
-    <string name="layer_type_label">Tip: %1$s  ·  Visina sloja: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Visina sloja: %3$s</string>
     <string name="ok_rohfussboden">Gornji rub grubog poda (0,0 cm)</string>
     <string name="legend_full_stone">Puna opeka</string>
     <string name="legend_cut_stone">Rezana opeka</string>
@@ -233,6 +233,12 @@
     <string name="recovery_success">Sigurnosna kopija je vraćena.</string>
     <string name="export_progress">Priprema izvoza …</string>
     <string name="project_update_confirm">Postojeći projekt bit će ažuriran ovim unosom i novim rezultatom.</string>
+    <string name="update_title">Ažuriranje aplikacije</string>
+    <string name="update_current_version">Instalirana verzija: %s</string>
+    <string name="update_check_button">Provjeri ažuriranje</string>
+    <string name="update_checking">Provjeravam …</string>
+    <string name="update_check_current">Nema novije verzije.</string>
+    <string name="update_check_failed">Provjera ažuriranja nije uspjela. Provjerite internet vezu.</string>
     <string name="update_available_title">Dostupno ažuriranje (verzija %1$s)</string>
     <string name="update_available_message">Dostupna je nova verzija aplikacije MauerWerk.</string>
     <string name="update_now">Ažuriraj</string>
@@ -241,6 +247,7 @@
     <string name="sketch_measure">Mjera: %1$s</string>
     <string name="value_instead">(%1$s umjesto %2$s)</string>
     <string name="sketch_layer">Sloj %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. sloj</string>
     <string name="formula_rounding_detail">Zbir prikazanih zaokruženih vrijednosti: %1$s cm. Kontrolni zbir internih vrijednosti: %2$s mm. Razlike zaokruživanja mogu se sabirati.</string>
     <string name="export_cache_hint">Dijeljene datoteke su u privremenoj memoriji i Android ih može izbrisati. Za trajnu kopiju sačuvajte lokalno.</string>
     <string name="recovery_manage">Upravljanje kopijama</string>

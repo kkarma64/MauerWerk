@@ -152,7 +152,7 @@
     <string name="hilfe_title">Довідка й документація</string>
     <string name="hilfe_header">Довідка та посібник</string>
     <string name="hilfe_sec1_title">1. Інструкція</string>
-    <string name="hilfe_sec1_text">На початковому екрані виберіть товщину стіни, відповідний формат цегли та тип висоти. Потім введіть потрібну висоту і тип кладки. Застосунок розрахує кількість шарів і горизонтальний шов.</string>
+    <string name="hilfe_sec1_text">На початковому екрані виберіть товщину стіни, відповідний формат цегли та тип висоти. Потім введіть потрібну висоту і тип кладки. Застосунок розрахує кількість шарів і горизонтальний шов. На ескізі торкніться шару, щоб переглянути деталі – розмірна лінія ліворуч показує висоту до верхньої межі кожного шару. Застосунок автоматично перевіряє оновлення під час запуску; у Налаштуваннях це також можна зробити вручну.</string>
     <string name="hilfe_sec2_title">2. Правила та допуски швів</string>
     <string name="hilfe_sec2_text">Розрахунок надає перевагу повним шарам зі стандартним швом. Якщо потрібне різання, мінімальний зріз становить 3,0 см (30 мм). Допустиме відхилення шва визначається значеннями допуску, заданими в застосунку (попередньо: для лицьової кладки ±1,5 мм, для несучої кладки ±4,0 мм; можна змінити в налаштуваннях). DIN 4172 регулює розмірну координацію в будівництві, а не ці значення допуску.</string>
     <string name="hilfe_sec3_title">3. Приклади розрахунку</string>
@@ -243,6 +243,12 @@
     <string name="recovery_success">Резервну копію відновлено.</string>
     <string name="export_progress">Підготовка експорту …</string>
     <string name="project_update_confirm">Наявний проєкт буде оновлено цими даними та новим результатом.</string>
+    <string name="update_title">Оновлення застосунку</string>
+    <string name="update_current_version">Встановлена версія: %s</string>
+    <string name="update_check_button">Перевірити оновлення</string>
+    <string name="update_checking">Перевіряю …</string>
+    <string name="update_check_current">Новішої версії немає.</string>
+    <string name="update_check_failed">Не вдалося перевірити оновлення. Перевірте підключення до інтернету.</string>
     <string name="update_available_title">Доступне оновлення (версія %1$s)</string>
     <string name="update_available_message">Доступна нова версія MauerWerk.</string>
     <string name="update_now">Оновити</string>
@@ -250,8 +256,9 @@
     <string name="update_open_error">Не вдалося відкрити посилання на оновлення.</string>
     <string name="sketch_measure">Розмір: %1$s</string>
     <string name="value_instead">(%1$s замість %2$s)</string>
-    <string name="layer_type_label">Тип: %1$s · Висота шару: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Висота шару: %3$s</string>
     <string name="sketch_layer">Шар %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. шар</string>
     <string name="joint_adjustment_note_text">Для досягнення розміру %4$s шов скориговано на %1$s мм відносно стандартного (%2$s замість %3$s).</string>
     <string name="formula_rounding_detail">Сума відображених округлених значень: %1$s cm. Контрольна сума внутрішніх значень: %2$s mm. Похибки округлення можуть накопичуватися.</string>
     <string name="export_cache_hint">Спільні файли зберігаються в тимчасовому кеші, і Android може їх видалити. Для постійної копії збережіть файл локально.</string>

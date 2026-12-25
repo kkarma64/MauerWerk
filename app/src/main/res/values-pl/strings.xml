@@ -142,7 +142,7 @@
     <string name="hilfe_title">Pomoc i dokumentacja</string>
     <string name="hilfe_header">Pomoc i podręcznik</string>
     <string name="hilfe_sec1_title">1. Instrukcja obsługi</string>
-    <string name="hilfe_sec1_text">Na ekranie startowym wybierz grubość ściany, odpowiedni format cegły oraz rodzaj wysokości (wymiar parapetu lub wymiar otworu). Następnie wpisz żądaną wysokość docelową i rodzaj muru. Aplikacja natychmiast obliczy optymalną liczbę warstw i fugę.</string>
+    <string name="hilfe_sec1_text">Na ekranie startowym wybierz grubość ściany, odpowiedni format cegły oraz rodzaj wysokości (wymiar parapetu lub wymiar otworu). Następnie wpisz żądaną wysokość docelową i rodzaj muru. Aplikacja natychmiast obliczy optymalną liczbę warstw i fugę. W szkicu stuknij warstwę, aby zobaczyć szczegóły – linia wymiaru po lewej pokazuje wysokość do górnej krawędzi każdej warstwy. Aplikacja sprawdza aktualizacje automatycznie przy starcie; w ustawieniach możesz zrobić to także ręcznie.</string>
     <string name="hilfe_sec2_title">2. Zasady fug i tolerancje</string>
     <string name="hilfe_sec2_text">Obliczenia priorytetowo traktują pełne warstwy ze standardową fugą. Jeśli konieczne jest cięcie, minimalne cięcie wynosi 3,0 cm (30 mm). Dopuszczalne odchylenie fugi wynika z wartości tolerancji ustawionych w aplikacji (domyślnie: dla muru licowego ±1,5 mm, dla muru wewnętrznego ±4,0 mm; można je zmienić w ustawieniach). Norma DIN 4172 reguluje koordynację wymiarową w budownictwie, a nie te wartości tolerancji.</string>
     <string name="hilfe_sec3_title">3. Przykłady obliczeniowe</string>
@@ -231,6 +231,12 @@
     <string name="recovery_success">Przywrócono kopię zapasową.</string>
     <string name="export_progress">Przygotowywanie eksportu …</string>
     <string name="project_update_confirm">Istniejący projekt zostanie zaktualizowany tymi danymi i nowym wynikiem.</string>
+    <string name="update_title">Aktualizacja aplikacji</string>
+    <string name="update_current_version">Zainstalowana wersja: %s</string>
+    <string name="update_check_button">Sprawdź aktualizacje</string>
+    <string name="update_checking">Sprawdzanie …</string>
+    <string name="update_check_current">Brak nowszej wersji.</string>
+    <string name="update_check_failed">Sprawdzanie aktualizacji nie powiodło się. Sprawdź połączenie z internetem.</string>
     <string name="update_available_title">Dostępna aktualizacja (wersja %1$s)</string>
     <string name="update_available_message">Dostępna jest nowa wersja MauerWerk.</string>
     <string name="update_now">Aktualizuj</string>
@@ -239,8 +245,9 @@
     <string name="sketch_measure">Wymiar: %1$s</string>
     <string name="value_instead">(%1$s zamiast %2$s)</string>
     <string name="sketch_layer">Warstwa %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. warstwa</string>
     <string name="joint_adjustment_note_text">Obliczenie dostosowało spoinę o %1$s mm względem standardu (%2$s zamiast %3$s), aby osiągnąć wymiar %4$s.</string>
-    <string name="layer_type_label">Typ: %1$s · Wysokość warstwy: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Wysokość warstwy: %3$s</string>
     <string name="formula_rounding_detail">Suma wyświetlonych zaokrąglonych wartości: %1$s cm. Suma kontrolna wartości wewnętrznych: %2$s mm. Różnice zaokrągleń mogą się kumulować.</string>
     <string name="export_cache_hint">Udostępnione pliki są w pamięci podręcznej i mogą zostać usunięte przez Androida. Aby zachować kopię, zapisz ją lokalnie.</string>
     <string name="recovery_manage">Zarządzaj kopiami</string>

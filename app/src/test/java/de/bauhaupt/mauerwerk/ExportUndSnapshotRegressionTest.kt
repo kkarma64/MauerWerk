@@ -88,8 +88,8 @@ class ExportUndSnapshotRegressionTest {
                         val h = rect.getAttribute("height").toDouble()
                         assertTrue("außerhalb: $y + $h", y >= 0 && y + h <= viewHeight)
                     }
-                    assertTrue(svg.contains("Schicht 01"))
-                    assertTrue(svg.contains("Maß:"))
+                    assertTrue(svg.contains("1. Schicht"))
+                    assertFalse(svg.contains("Maß:"))
                     assertTrue(svg.contains("Voller Stein"))
                 }
             }

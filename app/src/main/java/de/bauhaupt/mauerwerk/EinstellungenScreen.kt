@@ -1,5 +1,6 @@
 package de.bauhaupt.mauerwerk
 
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.compose.foundation.layout.*
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,6 +38,14 @@ fun EinstellungenScreen(
     var expanded by remember { mutableStateOf(false) }
     var erscheinungDialog by rememberSaveable { mutableStateOf(false) }
     var erscheinung by remember { mutableStateOf(SettingsManager.getErscheinungsbild(context)) }
+    var updateLaeuft by remember { mutableStateOf(false) }
+    val appVersion = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+        } catch (_: Exception) {
+            ""
+        }
+    }
 
     val savedSicht = SettingsManager.getToleranz(context, Mauerwerksart.SICHTMAUERWERK)
     val savedHinter = SettingsManager.getToleranz(context, Mauerwerksart.HINTERMAUERWERK)
@@ -190,6 +200,29 @@ fun EinstellungenScreen(
                     AbschnittTitel(Icons.Default.DarkMode, stringResource(R.string.appearance_title))
                     Text(stringResource(R.string.appearance_current, erscheinungLabel),
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+
+            MauerWerkKarte(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AbschnittTitel(Icons.Default.Update, stringResource(R.string.update_title))
+                    Text(stringResource(R.string.update_current_version, appVersion),
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedButton(
+                        onClick = {
+                            (context as? AppCompatActivity)?.let { activity ->
+                                UpdateChecker.checkForUpdateManuell(activity) { laeuft -> updateLaeuft = laeuft }
+                            }
+                        },
+                        enabled = !updateLaeuft,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        if (updateLaeuft) {
+                            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Text(stringResource(if (updateLaeuft) R.string.update_checking else R.string.update_check_button))
+                    }
                 }
             }
 

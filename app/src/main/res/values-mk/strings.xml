@@ -141,7 +141,7 @@
     <string name="hilfe_title">Помош и документација</string>
     <string name="hilfe_header">Помош и прирачник</string>
     <string name="hilfe_sec1_title">1. Упатство за користење</string>
-    <string name="hilfe_sec1_text">На почетниот екран изберете ја дебелината на ѕидот, соодветниот формат на цигла и видот на висина (мерка на парапет или мерка на отвор). Потоа внесете ја саканата целна висина и тип на ѕидање. Апликацијата веднаш го пресметува оптималниот број слоеви и леглена фуга.</string>
+    <string name="hilfe_sec1_text">На почетниот екран изберете ја дебелината на ѕидот, соодветниот формат на цигла и видот на висина (мерка на парапет или мерка на отвор). Потоа внесете ја саканата целна висина и тип на ѕидање. Апликацијата веднаш го пресметува оптималниот број слоеви и леглена фуга. Во скицата допрете слој за детали – димензионалната линија лево ја покажува висината до горниот раб на секој слој. Апликацијата автоматски проверува ажурирања при стартување; тоа можете да го направите и рачно во Поставки.</string>
     <string name="hilfe_sec2_title">2. Правила за фуги и толеранции</string>
     <string name="hilfe_sec2_text">Пресметката дава предност на полни слоеви со стандардна фуга. Ако е потребно сечење, минималното сечење изнесува 3,0 cm (30 mm). Дозволеното отстапување на фугата се одредува според вредностите на толеранција поставени во апликацијата (подесено однапред: за лице на ѕид ±1,5 mm, за носечки ѕид ±4,0 mm; може да се промени во поставките). DIN 4172 ја регулира димензионалната координација во градежништвото, а не овие вредности на толеранција.</string>
     <string name="hilfe_sec3_title">3. Примери за пресметка</string>
@@ -152,7 +152,7 @@
     <string name="layer_selected_title">Избран е слој %s</string>
     <string name="layer_type_cut">Сечена цигла</string>
     <string name="layer_type_full">Полна цигла</string>
-    <string name="layer_type_label">Тип: %1$s  ·  Висина на слој: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Висина на слој: %3$s</string>
     <string name="ok_rohfussboden">Горен раб на груб под (0,0 cm)</string>
     <string name="legend_full_stone">Полна цигла</string>
     <string name="legend_cut_stone">Сечена цигла</string>
@@ -233,6 +233,12 @@
     <string name="recovery_success">Резервната копија е вратена.</string>
     <string name="export_progress">Подготовка на извоз …</string>
     <string name="project_update_confirm">Постојниот проект ќе се ажурира со овие податоци и новиот резултат.</string>
+    <string name="update_title">Ажурирање на апликацијата</string>
+    <string name="update_current_version">Инсталирана верзија: %s</string>
+    <string name="update_check_button">Провери ажурирање</string>
+    <string name="update_checking">Проверувам …</string>
+    <string name="update_check_current">Нема понова верзија.</string>
+    <string name="update_check_failed">Проверката на ажурирањето не успеа. Проверете ја интернет-врската.</string>
     <string name="update_available_title">Достапно е ажурирање (верзија %1$s)</string>
     <string name="update_available_message">Достапна е нова верзија на MauerWerk.</string>
     <string name="update_now">Ажурирај</string>
@@ -241,6 +247,7 @@
     <string name="sketch_measure">Мерка: %1$s</string>
     <string name="value_instead">(%1$s наместо %2$s)</string>
     <string name="sketch_layer">Слој %1$s</string>
+    <string name="sketch_layer_ordinal">%1$d. слој</string>
     <string name="formula_rounding_detail">Збир на прикажаните заокружени вредности: %1$s cm. Контролен збир на внатрешните вредности: %2$s mm. Разликите од заокружување може да се насоберат.</string>
     <string name="export_cache_hint">Споделените датотеки се чуваат привремено и Android може да ги избрише. За трајна копија зачувајте локално.</string>
     <string name="recovery_manage">Управување со копии</string>

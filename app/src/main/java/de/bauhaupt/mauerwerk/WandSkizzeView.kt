@@ -58,7 +58,7 @@ fun WandSkizzeView(
     val zeilenHoehe = steinHoehe + lagerHoehe
     val massSpalte = 80.dp
     val massLinieX = 58.dp
-    val beschriftungBreite = 54.dp
+    val beschriftungBreite = 62.dp
     val steinFarbeVoll = Color(0xFFC6CDD3)
     val steinFarbeSchnitt = Color(0xFFFFC66D)
     val fugenFarbe = Color(0xFF8B5C00)
@@ -118,7 +118,7 @@ fun WandSkizzeView(
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = stringResource(R.string.layer_type_label, formatName, typStr.lowercase(locale), schichtHoeheStr),
+                            text = stringResource(R.string.layer_type_label, formatName, typStr.replaceFirstChar { it.lowercase(locale) }, schichtHoeheStr),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -285,10 +285,10 @@ fun WandSkizzeView(
                                 contentAlignment = Alignment.CenterStart
                             ) {
                                 Text(
-                                    text = stringResource(R.string.sketch_layer, String.format(locale, "%02d", schicht.nummer)),
+                                    text = stringResource(R.string.sketch_layer_ordinal, schicht.nummer),
                                     modifier = Modifier.padding(start = 6.dp),
                                     fontSize = 10.sp,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     fontWeight = if (istAusgewaehlt) FontWeight.Bold else FontWeight.Medium,
                                     color = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -337,15 +337,38 @@ fun WandSkizzeView(
                 }
             }
 
-            Row(
+            // Legende als 2x2-Raster: links geschnitten/voll, rechts obere Fuge/Lagerfuge
+            Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                LegendenPunkt(farbe = steinFarbeVoll, text = stringResource(R.string.legend_full_stone))
-                LegendenPunkt(farbe = steinFarbeSchnitt, text = stringResource(R.string.legend_cut_stone))
-                LegendenPunkt(farbe = fugenFarbe, text = stringResource(R.string.legend_bed_joint))
-                if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
-                    LegendenPunkt(farbe = obereFugenFarbe, text = stringResource(R.string.legend_upper_joint))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(Modifier.weight(1f)) {
+                        LegendenPunkt(farbe = steinFarbeSchnitt, text = stringResource(R.string.legend_cut_stone))
+                    }
+                    Box(Modifier.weight(1f)) {
+                        if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
+                            LegendenPunkt(farbe = obereFugenFarbe, text = stringResource(R.string.legend_upper_joint))
+                        } else {
+                            LegendenPunkt(farbe = fugenFarbe, text = stringResource(R.string.legend_bed_joint))
+                        }
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(Modifier.weight(1f)) {
+                        LegendenPunkt(farbe = steinFarbeVoll, text = stringResource(R.string.legend_full_stone))
+                    }
+                    if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
+                        Box(Modifier.weight(1f)) {
+                            LegendenPunkt(farbe = fugenFarbe, text = stringResource(R.string.legend_bed_joint))
+                        }
+                    }
                 }
             }
         }

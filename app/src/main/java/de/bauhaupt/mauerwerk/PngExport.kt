@@ -2,6 +2,7 @@ package de.bauhaupt.mauerwerk
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -10,7 +11,9 @@ import java.util.Locale
 
 /**
  * Wand-Skizze als PNG (Phase 3), mit denselben Farben und Beschriftungen
- * wie die exportierte SVG (SvgExport) und die App-Skizze (WandSkizzeView).
+ * wie die exportierte SVG (SvgExport) und die App-Skizze (WandSkizzeView):
+ * halbsteiniger Verband, Masslinie mit Masshilfslinien links,
+ * Schichtnummern rechts, Masszahlen nur als Wert + cm.
  * Bewusst per Hand mit Android-Canvas gezeichnet (kein SVG-Rasterizer
  * als neue Abhaengigkeit). Schematisch, nicht massstaeblich.
  */
@@ -31,8 +34,11 @@ object PngExport {
         val cardX = 48f
         val cardY = 168f
         val cardW = 1104f
-        val wallX = 160f
-        val wallW = 880f
+        val wallX = 290f
+        val wallW = 630f
+        val dimX = 190f
+        val labelX = wallX + wallW + 20f
+        val brickW = wallW / 3f
         val obereH = if (eingabe.hoehenart == Hoehenart.OEFFNUNG) 48f else 0f
         val steinH = 76f
         val lagerH = 12f
@@ -52,6 +58,17 @@ object PngExport {
             style = Paint.Style.STROKE
             strokeWidth = 2f
             color = farbe("#444f58")
+        }
+        val massPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+            color = farbe("#444f58")
+        }
+        val hilfsPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 2f
+            color = farbe("#8a9199")
+            pathEffect = DashPathEffect(floatArrayOf(10f, 8f), 0f)
         }
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = farbe("#17212a") }
         val fettPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -86,32 +103,55 @@ object PngExport {
             y += obereH
         }
 
+        // Masslinie links mit Masshilfslinien zu OK jeder Schicht
+        canvas.drawLine(dimX, wallY, dimX, groundY, massPaint)
+        fun massZuLinie(yy: Float, wertMm: Double) {
+            canvas.drawLine(dimX - 12f, yy, dimX + 12f, yy, massPaint)
+            canvas.drawLine(dimX + 16f, yy, wallX - 10f, yy, hilfsPaint)
+            textPaint.textSize = 22f
+            textPaint.textAlign = Paint.Align.RIGHT
+            textPaint.color = farbe("#444f58")
+            canvas.drawText(cm(wertMm), dimX - 20f, yy - 8f, textPaint)
+            textPaint.textAlign = Paint.Align.LEFT
+            textPaint.color = farbe("#17212a")
+        }
+        if (eingabe.hoehenart == Hoehenart.OEFFNUNG) massZuLinie(wallY, gesamthoehe)
+
         zeilen.forEach { (schicht, kumHoehe) ->
+            massZuLinie(y, kumHoehe)
             val fuellung = if (schicht.geschnitten) "#ffc66d" else "#c6cdd3"
             fuellPaint.color = farbe(fuellung)
             canvas.drawRect(RectF(wallX, y, wallX + wallW, y + steinH), fuellPaint)
             canvas.drawRect(RectF(wallX, y, wallX + wallW, y + steinH), konturPaint)
+            val grenzen = if (schicht.nummer % 2 == 0) listOf(0.5f, 1.5f, 2.5f) else listOf(1f, 2f)
+            grenzen.forEach { anteil ->
+                val gx = wallX + brickW * anteil
+                canvas.drawLine(gx, y, gx, y + steinH, konturPaint)
+            }
             val nummer = String.format(Locale.ROOT, "%02d", schicht.nummer)
-            val schnittText = if (schicht.geschnitten) " (Geschnitten)" else ""
             textPaint.textSize = 24f
-            canvas.drawText("Schicht $nummer$schnittText", wallX + 16f, y + 48f, textPaint)
-            fettPaint.textSize = 24f
-            fettPaint.textAlign = Paint.Align.RIGHT
-            canvas.drawText("Ma\u00df: ${cm(kumHoehe)}", wallX + wallW - 16f, y + 48f, fettPaint)
-            fettPaint.textAlign = Paint.Align.LEFT
+            textPaint.color = farbe("#17212a")
+            canvas.drawText("${schicht.nummer}. Schicht", labelX, y + 40f, textPaint)
+            if (schicht.geschnitten) {
+                textPaint.textSize = 20f
+                textPaint.color = farbe("#8b5c00")
+                canvas.drawText("(Geschnitten)", labelX, y + 68f, textPaint)
+                textPaint.color = farbe("#17212a")
+            }
             y += steinH
             fuellPaint.color = farbe("#8b5c00")
             canvas.drawRect(RectF(wallX, y, wallX + wallW, y + lagerH), fuellPaint)
             canvas.drawRect(RectF(wallX, y, wallX + wallW, y + lagerH), konturPaint)
             y += lagerH
         }
+        massZuLinie(groundY, 0.0)
 
         fuellPaint.color = farbe("#17212a")
-        canvas.drawRect(RectF(108f, groundY, 1092f, groundY + 56f), fuellPaint)
+        canvas.drawRect(RectF(wallX - 40f, groundY, wallX + wallW + 40f, groundY + 56f), fuellPaint)
         fettPaint.color = farbe("#ffffff")
         fettPaint.textSize = 20f
         fettPaint.textAlign = Paint.Align.CENTER
-        canvas.drawText("OK Rohfu\u00dfboden (0,0 cm)", 600f, groundY + 38f, fettPaint)
+        canvas.drawText("OK Rohfu\u00dfboden (0,0 cm)", wallX + wallW / 2f, groundY + 38f, fettPaint)
         fettPaint.textAlign = Paint.Align.LEFT
         fettPaint.color = farbe("#17212a")
 
