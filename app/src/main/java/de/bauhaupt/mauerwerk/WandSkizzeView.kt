@@ -1,5 +1,6 @@
 package de.bauhaupt.mauerwerk
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,13 +11,23 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
 
+/**
+ * Interaktive Wand-Skizze als Zeichnung: halbsteiniger Verband, Masslinie
+ * mit Masshilfslinien links (OK Rohfussboden bis OK jeder Schicht) und
+ * Schichtnummern rechts. Kopfbereich (Titel + Info-Rahmen) bleibt beim
+ * Scrollen fixiert; nur die Zeichnung scrollt.
+ */
 @Composable
 fun WandSkizzeView(
     ergebnis: BerechnungsErgebnis,
@@ -33,15 +44,37 @@ fun WandSkizzeView(
     }.reversed()
 
     val gesamthoeheMm = laufendeHoehe + if (eingabe.hoehenart == Hoehenart.OEFFNUNG) eingabe.obereFugeMm else 0
+    val formatName = when (eingabe.format) {
+        SteinFormat.DF -> "DF"
+        SteinFormat.NF -> "NF"
+        SteinFormat.ZWEI_DF -> "2DF"
+        SteinFormat.DREI_DF -> "3DF"
+        SteinFormat.VIER_DF -> "4DF"
+        SteinFormat.FUENF_DF -> "5DF"
+    }
+
+    val steinHoehe = 42.dp
+    val lagerHoehe = 6.dp
+    val zeilenHoehe = steinHoehe + lagerHoehe
+    val massSpalte = 80.dp
+    val massLinieX = 58.dp
+    val beschriftungBreite = 54.dp
+    val steinFarbeVoll = Color(0xFFC6CDD3)
+    val steinFarbeSchnitt = Color(0xFFFFC66D)
+    val fugenFarbe = Color(0xFF8B5C00)
+    val konturFarbe = Color(0xFF444F58)
+    val obereFugenFarbe = Color(0xFF376748)
+    val bodenFarbe = Color(0xFF17212A)
+    val auswahlFarbe = MaterialTheme.colorScheme.primary
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Fixierter Kopfbereich (scrollt nicht mit)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -85,7 +118,7 @@ fun WandSkizzeView(
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = stringResource(R.string.layer_type_label, typStr, schichtHoeheStr),
+                            text = stringResource(R.string.layer_type_label, formatName, typStr.lowercase(locale), schichtHoeheStr),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -114,97 +147,206 @@ fun WandSkizzeView(
             }
         }
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        // Nur die Zeichnung scrollt
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(0.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
             ) {
-                if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth(0.85f)
-                            .height(24.dp)
-                            .background(Color(0xFF376748))
-                            .border(1.dp, Color(0xFF444F58)),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("  " + stringResource(R.string.upper_joint_row), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                        Text("${formatiereCm(eingabe.obereFugeMm.toDouble())}  ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp)
+                ) {
+                    if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
+                        val massFarbe = MaterialTheme.colorScheme.onSurfaceVariant
+                        Row(
+                            modifier = Modifier.fillMaxWidth().height(24.dp)
+                        ) {
+                            Box(Modifier.width(massSpalte).fillMaxHeight()) {
+                                Canvas(Modifier.fillMaxSize()) {
+                                    val x = massLinieX.toPx()
+                                    val tick = 6.dp.toPx()
+                                    drawLine(massFarbe, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.5.dp.toPx())
+                                    drawLine(massFarbe, Offset(x - tick, 1.dp.toPx()), Offset(x + tick, 1.dp.toPx()), strokeWidth = 1.5.dp.toPx())
+                                    drawLine(
+                                        massFarbe.copy(alpha = 0.55f),
+                                        Offset(x + tick + 2.dp.toPx(), 1.dp.toPx()),
+                                        Offset(size.width - 2.dp.toPx(), 1.dp.toPx()),
+                                        strokeWidth = 1.dp.toPx(),
+                                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()), 0f)
+                                    )
+                                }
+                                Text(
+                                    text = formatiresMm(gesamthoeheMm),
+                                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = massSpalte - massLinieX + 8.dp),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = massFarbe,
+                                    maxLines = 1
+                                )
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .background(obereFugenFarbe)
+                                    .border(1.dp, konturFarbe),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("  " + stringResource(R.string.upper_joint_row), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text("${formatiereCm(eingabe.obereFugeMm.toDouble())}  ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                            }
+                            Box(Modifier.width(beschriftungBreite).fillMaxHeight())
+                        }
                     }
-                }
 
-                schichtenMitKumuliert.forEach { (schicht, _, kumHoehe) ->
-                    val istAusgewaehlt = ausgewaehlteSchichtNr == schicht.nummer
-                    val steinFarbe = if (schicht.geschnitten) Color(0xFFFFC66D) else Color(0xFFC6CDD3)
-                    val borderColor = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else Color(0xFF444F58)
-                    val borderWidth = if (istAusgewaehlt) 3.dp else 1.dp
+                    schichtenMitKumuliert.forEach { (schicht, _, kumHoehe) ->
+                        val istAusgewaehlt = ausgewaehlteSchichtNr == schicht.nummer
+                        val massFarbe = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
 
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth(0.85f)
-                            .clickable { ausgewaehlteSchichtNr = schicht.nummer }
-                    ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(38.dp)
-                                .background(steinFarbe)
-                                .border(borderWidth, borderColor),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .height(zeilenHoehe)
+                                .background(
+                                    if (istAusgewaehlt) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                                    else Color.Transparent
+                                )
+                                .clickable { ausgewaehlteSchichtNr = schicht.nummer }
                         ) {
-                            val cutSuffix = if (schicht.geschnitten) " (${stringResource(R.string.stone_cut)})" else ""
+                            // Massspalte links: Masslinie, Querstrich an OK der Schicht,
+                            // gestrichelte Masshilfslinie zur Wand und Masszahl (nur Wert + cm)
+                            Box(Modifier.width(massSpalte).fillMaxHeight()) {
+                                Canvas(Modifier.fillMaxSize()) {
+                                    val x = massLinieX.toPx()
+                                    val tick = 6.dp.toPx()
+                                    drawLine(massFarbe, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.5.dp.toPx())
+                                    drawLine(massFarbe, Offset(x - tick, 1.dp.toPx()), Offset(x + tick, 1.dp.toPx()), strokeWidth = 1.5.dp.toPx())
+                                    drawLine(
+                                        massFarbe.copy(alpha = 0.55f),
+                                        Offset(x + tick + 2.dp.toPx(), 1.dp.toPx()),
+                                        Offset(size.width - 2.dp.toPx(), 1.dp.toPx()),
+                                        strokeWidth = 1.dp.toPx(),
+                                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()), 0f)
+                                    )
+                                }
+                                Text(
+                                    text = formatiresMm(kumHoehe),
+                                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 3.dp, end = massSpalte - massLinieX + 8.dp),
+                                    fontSize = 10.sp,
+                                    fontWeight = if (istAusgewaehlt) FontWeight.Bold else FontWeight.Medium,
+                                    color = massFarbe,
+                                    maxLines = 1
+                                )
+                            }
+
+                            // Wand: halbsteiniger Verband, abwechselnd versetzt
+                            Box(Modifier.weight(1f).fillMaxHeight()) {
+                                Canvas(Modifier.fillMaxSize()) {
+                                    val brickH = steinHoehe.toPx()
+                                    drawRect(fugenFarbe, Offset(0f, brickH), Size(size.width, lagerHoehe.toPx()))
+                                    val fuellung = if (schicht.geschnitten) steinFarbeSchnitt else steinFarbeVoll
+                                    val brickW = size.width / 3f
+                                    val gap = 2.dp.toPx()
+                                    val versatz = if (schicht.nummer % 2 == 0) brickW / 2f else 0f
+                                    var bx = -versatz
+                                    while (brickW > 0f && bx < size.width) {
+                                        val left = maxOf(bx, 0f) + if (bx > 0f) gap / 2f else 0f
+                                        val right = minOf(bx + brickW, size.width) - if (bx + brickW < size.width) gap / 2f else 0f
+                                        if (right > left) {
+                                            drawRect(fuellung, Offset(left, 0f), Size(right - left, brickH))
+                                            drawRect(konturFarbe, Offset(left, 0f), Size(right - left, brickH), style = Stroke(1.dp.toPx()))
+                                        }
+                                        bx += brickW
+                                    }
+                                    if (istAusgewaehlt) {
+                                        val s = 3.dp.toPx()
+                                        drawRect(
+                                            color = auswahlFarbe,
+                                            topLeft = Offset(s / 2, s / 2),
+                                            size = Size(size.width - s, size.height - s),
+                                            style = Stroke(s)
+                                        )
+                                    }
+                                }
+                            }
+
+                            // Schichtnummer rechts
+                            Box(
+                                modifier = Modifier.width(beschriftungBreite).fillMaxHeight(),
+                                contentAlignment = Alignment.CenterStart
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.sketch_layer, String.format(locale, "%02d", schicht.nummer)),
+                                    modifier = Modifier.padding(start = 6.dp),
+                                    fontSize = 10.sp,
+                                    maxLines = 1,
+                                    fontWeight = if (istAusgewaehlt) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth().height(28.dp)
+                    ) {
+                        val massFarbe = MaterialTheme.colorScheme.onSurfaceVariant
+                        Box(Modifier.width(massSpalte).fillMaxHeight()) {
+                            Canvas(Modifier.fillMaxSize()) {
+                                val x = massLinieX.toPx()
+                                val tick = 6.dp.toPx()
+                                drawLine(massFarbe, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.5.dp.toPx())
+                                drawLine(massFarbe, Offset(x - tick, 1.dp.toPx()), Offset(x + tick, 1.dp.toPx()), strokeWidth = 1.5.dp.toPx())
+                                drawLine(
+                                    massFarbe.copy(alpha = 0.55f),
+                                    Offset(x + tick + 2.dp.toPx(), 1.dp.toPx()),
+                                    Offset(size.width - 2.dp.toPx(), 1.dp.toPx()),
+                                    strokeWidth = 1.dp.toPx(),
+                                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()), 0f)
+                                )
+                            }
                             Text(
-                                text = "  ${stringResource(R.string.sketch_layer, String.format(locale, "%02d", schicht.nummer))}$cutSuffix",
-                                fontSize = 12.sp,
-                                fontWeight = if (istAusgewaehlt) FontWeight.Bold else FontWeight.Medium,
-                                color = Color.Black
-                            )
-                            Text(
-                                text = stringResource(R.string.sketch_measure, formatiresMm(kumHoehe)) + "  ",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.Black
+                                text = formatiresMm(0.0),
+                                modifier = Modifier.align(Alignment.TopEnd).padding(top = 3.dp, end = massSpalte - massLinieX + 8.dp),
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = massFarbe,
+                                maxLines = 1
                             )
                         }
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .height(6.dp)
-                                .background(Color(0xFF8B5C00))
-                                .border(0.5.dp, Color(0xFF444F58))
-                        )
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .background(bodenFarbe),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(stringResource(R.string.ok_rohfussboden), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                        Box(Modifier.width(beschriftungBreite).fillMaxHeight())
                     }
                 }
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(0.95f)
-                        .height(28.dp)
-                        .background(Color(0xFF17212A)),
-                    contentAlignment = Alignment.TopCenter
-                ) {
-                    Text(stringResource(R.string.ok_rohfussboden), modifier = Modifier.padding(top = 2.dp), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                }
             }
-        }
 
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            LegendenPunkt(farbe = Color(0xFFC6CDD3), text = stringResource(R.string.legend_full_stone))
-            LegendenPunkt(farbe = Color(0xFFFFC66D), text = stringResource(R.string.legend_cut_stone))
-            LegendenPunkt(farbe = Color(0xFF8B5C00), text = stringResource(R.string.legend_bed_joint))
-            if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
-                LegendenPunkt(farbe = Color(0xFF376748), text = stringResource(R.string.legend_upper_joint))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                LegendenPunkt(farbe = steinFarbeVoll, text = stringResource(R.string.legend_full_stone))
+                LegendenPunkt(farbe = steinFarbeSchnitt, text = stringResource(R.string.legend_cut_stone))
+                LegendenPunkt(farbe = fugenFarbe, text = stringResource(R.string.legend_bed_joint))
+                if (eingabe.hoehenart == Hoehenart.OEFFNUNG) {
+                    LegendenPunkt(farbe = obereFugenFarbe, text = stringResource(R.string.legend_upper_joint))
+                }
             }
         }
     }

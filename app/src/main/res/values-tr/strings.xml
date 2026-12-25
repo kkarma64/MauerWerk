@@ -142,7 +142,7 @@
     <string name="hilfe_title">Yardım ve Belgelendirme</string>
     <string name="hilfe_header">Yardım ve El Kitabı</string>
     <string name="hilfe_sec1_title">1. Kullanım Talimatları</string>
-    <string name="hilfe_sec1_text">Başlangıç ekranında duvar kalınlığını, uygun tuğla formatını ve yükseklik türünü (parapet ölçüsü veya açıklık ölçüsü) seçin. Ardından istenen yüksekliği ve duvar türünü girin.</string>
+    <string name="hilfe_sec1_text">Başlangıç ekranında duvar kalınlığını, uygun tuğla formatını ve yükseklik türünü (parapet ölçüsü veya açıklık ölçüsü) seçin. Ardından istenen yüksekliği ve duvar türünü girin. Taslakta ayrıntılar için bir katmana dokunun – soldaki ölçü çizgisi her katmanın üstüne olan yüksekliği gösterir. Uygulama başlangıçta güncellemeleri otomatik denetler; Ayarlar\'dan da el ile denetleyebilirsiniz.</string>
     <string name="hilfe_sec2_title">2. Derz Kuralları ve Toleranslar</string>
     <string name="hilfe_sec2_text">Hesaplama, standart derzli tam katlara öncelik verir. Kesim gerekirse, minimum kesim 3,0 cm\'dir (30 mm). İzin verilen derz sapması, uygulamada ayarlanan tolerans değerlerine göre belirlenir (önceden ayarlanmış: yüzey tuğlası ±1,5 mm, iç duvar ±4,0 mm; ayarlardan değiştirilebilir). DIN 4172, inşaatlarda boyut koordinasyonunu düzenler, bu tolerans değerlerini değil.</string>
     <string name="hilfe_sec3_title">3. Hesaplama Örnekleri</string>
@@ -231,6 +231,12 @@
     <string name="recovery_success">Yedek geri yüklendi.</string>
     <string name="export_progress">Dışa aktarma hazırlanıyor …</string>
     <string name="project_update_confirm">Mevcut proje bu giriş ve yeni sonuçla güncellenecek.</string>
+    <string name="update_title">Uygulama güncellemesi</string>
+    <string name="update_current_version">Yüklü sürüm: %s</string>
+    <string name="update_check_button">Güncellemeleri denetle</string>
+    <string name="update_checking">Denetleniyor …</string>
+    <string name="update_check_current">Daha yeni bir sürüm yok.</string>
+    <string name="update_check_failed">Güncelleme denetimi başarısız oldu. Lütfen internet bağlantınızı denetleyin.</string>
     <string name="update_available_title">Güncelleme mevcut (sürüm %1$s)</string>
     <string name="update_available_message">MauerWerk için yeni bir sürüm mevcut.</string>
     <string name="update_now">Güncelle</string>
@@ -240,7 +246,7 @@
     <string name="value_instead">(%2$s yerine %1$s)</string>
     <string name="sketch_layer">Katman %1$s</string>
     <string name="joint_adjustment_note_text">Hedef ölçüye %4$s ulaşmak için derz, standarda göre %1$s mm ayarlandı (%3$s yerine %2$s).</string>
-    <string name="layer_type_label">Tür: %1$s · Katman yüksekliği: %2$s</string>
+    <string name="layer_type_label">%1$s, %2$s · Katman yüksekliği: %3$s</string>
     <string name="formula_rounding_detail">Gösterilen yuvarlanmış değerlerin toplamı: %1$s cm. İç değerlerin kontrol toplamı: %2$s mm. Yuvarlama farkları birikebilir.</string>
     <string name="export_cache_hint">Paylaşılan dosyalar geçici önbellekte tutulur ve Android tarafından silinebilir. Kalıcı bir kopya için yerel olarak kaydedin.</string>
     <string name="recovery_manage">Yedekleri yönet</string>
