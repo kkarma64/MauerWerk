@@ -137,17 +137,17 @@ fun SteinformatScreen(
                 ) {
                     Surface(
                         modifier = Modifier
-                            .fillMaxWidth(0.95f)
-                            .wrapContentHeight()
-                            .padding(16.dp),
+                            .fillMaxWidth()
+                            .fillMaxHeight(0.92f)
+                            .padding(8.dp),
                         shape = MaterialTheme.shapes.large,
                         color = MaterialTheme.colorScheme.surface
                     ) {
                         Column(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                                .fillMaxSize()
+                                .padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.svg_dialog_title),
@@ -158,7 +158,7 @@ fun SteinformatScreen(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(420.dp)
+                                    .weight(1f)
                                     .background(Color.White)
                             ) {
                                 if (svgVerfuegbar == null) {

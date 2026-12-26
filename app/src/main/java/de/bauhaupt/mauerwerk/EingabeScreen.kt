@@ -256,7 +256,7 @@ fun MauerwerksartButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 120.dp),
+        modifier = modifier.heightIn(min = 76.dp),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (istAusgewaehlt) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
         ),
@@ -265,7 +265,7 @@ fun MauerwerksartButton(
             color = if (istAusgewaehlt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
         )
     ) {
-        Text(text = text, textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+        Text(text = text, textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
     }
 }
 
