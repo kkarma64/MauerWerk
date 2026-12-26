@@ -25,7 +25,7 @@ Eingabe (Zielhöhe, Mauerwerksart, obere Fuge) → Ergebnis.
 |---|---|
 | <img src="docs/screenshots/09-ergebnis-skizze.png" alt="Ergebnis Skizze" width="320"> | <img src="docs/screenshots/10-einstellungen.png" alt="Einstellungen" width="320"> |
 
-Weitere Bilder (Steinformat-Übersicht, Höhenmaße nach DIN 4172, Hilfe &
+Weitere Bilder (Steinformat-Übersicht, Schichtliste, Höhenmaße nach DIN 4172, Hilfe &
 Dokumentation) liegen im Ordner [`docs/screenshots`](docs/screenshots).
 
 ## Funktionen
