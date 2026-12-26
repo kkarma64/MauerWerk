@@ -588,7 +588,7 @@ fun MauerwerkSymbol(rasterUrsprung: Offset, modifier: Modifier = Modifier) {
             val wallRight = wallLeft + wallWidth
             val brickWidth = 2f * step
             val markerX = wallRight + markerAbstand
-            val topY = localGridY + ceil((stroke / 2f - localGridY) / step) * step
+            val topY = localGridY + ceil((stroke / 2f - localGridY) / step) * step + step
 
             for (row in 0 until rows) {
                 val y = topY + row * step
