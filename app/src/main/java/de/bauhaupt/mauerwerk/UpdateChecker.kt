@@ -24,7 +24,8 @@ import java.net.URLEncoder
 import java.util.Locale
 
 object UpdateChecker {
-    private const val VERSION_URL = "https://e.pcloud.link/publink/show?code=XZJFp07ZKHP1fH5aGFQwTJVenfXF7VDT9fG7"
+    // Versionsdatei im GitHub-Repo (wird mit jeder Release-Version mitgepflegt).
+    private const val VERSION_URL = "https://raw.githubusercontent.com/kkarma64/MauerWerk/main/version.json"
     private const val MAX_BYTES = 64 * 1024
     private const val TIMEOUT_MS = 8000
     private const val GESAMTZEIT_MS = 25_000L
